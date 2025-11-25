@@ -1,7 +1,7 @@
-module umu.tds.Practica.Final {
+module tu.modulo {
     requires javafx.controls;
     requires javafx.fxml;
-
-    opens umu.tds.Practica.Final to javafx.fxml;
-    exports umu.tds.Practica.Final;
+    
+    opens vista to javafx.fxml;
+    exports launcher;
 }
