@@ -20,6 +20,56 @@ public class Usuario {
 		this.cuentas = new LinkedList<CuentaGasto>();
 		this.premium = false;
 	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public LinkedList<Gasto> getGastos() {
+		return gastos;
+	}
+
+	public void setGastos(LinkedList<Gasto> gastos) {
+		this.gastos = gastos;
+	}
+
+	public LinkedList<Alerta> getAlertas() {
+		return alertas;
+	}
+
+	public void setAlertas(LinkedList<Alerta> alertas) {
+		this.alertas = alertas;
+	}
+
+	public LinkedList<CuentaGasto> getCuentas() {
+		return cuentas;
+	}
+
+	public void setCuentas(LinkedList<CuentaGasto> cuentas) {
+		this.cuentas = cuentas;
+	}
+
+	public boolean isPremium() {
+		return premium;
+	}
+
+	public void setPremium(boolean premium) {
+		this.premium = true;
+	}
+	
+	
 	
 	
 	

@@ -15,6 +15,51 @@ public class Alerta {
 		this.categoria = categoria;
 		this.activa = true;
 	}
+
+
+	public Tipo getTipo() {
+		return tipo;
+	}
+
+
+	public void setTipo(Tipo tipo) {
+		this.tipo = tipo;
+	}
+
+
+	public double getLimite() {
+		return limite;
+	}
+
+
+	public void setLimite(double limite) {
+		this.limite = limite;
+	}
+
+
+	public Categoria getCategoria() {
+		return categoria;
+	}
+
+
+	public void setCategoria(Categoria categoria) {
+		this.categoria = categoria;
+	}
+
+
+	public boolean isActiva() {
+		return activa;
+	}
+
+
+	public void setActiva(boolean activa) {
+		this.activa = true;
+	}
+	
+	public void setNoActiva(boolean activa) {
+		this.activa = false;
+	}
+	
 	
 	
 	
