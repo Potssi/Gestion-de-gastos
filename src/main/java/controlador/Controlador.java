@@ -1,5 +1,57 @@
 package controlador;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import modelo.Usuario;
+
 public class Controlador {
+	
+	private static Controlador unicaInsatancia = new Controlador();
+	private Usuario usuarioActual;
+	private Map<String, Usuario> usuarios; // Para almacenar usuarios temporalmente
+	
+	private Controlador() {
+		usuarioActual = null;
+		usuarios = new HashMap<>(); //eliminar esto cuando este la persistencia
+	}
+	
+	public static Controlador getInstancia() {
+		return unicaInsatancia;
+	}
+	
+	public Usuario getUsuarioActual() {
+		return usuarioActual;
+	}
+
+	public void setUsuarioActual(Usuario usuario) {
+		this.usuarioActual = usuario;
+	}
+	
+	public void crearUsuario(String nombre, String password) {
+		Usuario nuevoUsuario = new Usuario(nombre, password);
+        usuarios.put(nombre, nuevoUsuario);
+	}
+	
+	public Usuario validarUsuario(String nombre, String password) {
+		Usuario usuario = usuarios.get(nombre);
+		
+		if(usuario != null && usuario.validarPasswd(password)) {
+			return usuario;
+		}
+		return null;
+		//return repoUsuarios.validarUsuario(password);
+	}
+	
+	 public boolean logIn(String nombre, String passwd) {
+	        Usuario usuario = validarUsuario(nombre, passwd);
+	        
+	        if(usuario == null) {
+	            return false;
+	        } else {
+	            setUsuarioActual(usuario);
+	            return true;
+	        }
+	    }
 
 }

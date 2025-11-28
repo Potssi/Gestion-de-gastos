@@ -70,6 +70,13 @@ public class Usuario {
 	}
 	
 	
+	public boolean validarPasswd(String passwd) {
+		boolean res = false;
+		if (passwd.equals(this.password))
+			res = true;
+		return res;
+	}
+	
 	
 	
 	

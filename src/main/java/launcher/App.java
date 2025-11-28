@@ -1,5 +1,6 @@
 package launcher;
 
+import controlador.Controlador;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -10,6 +11,12 @@ public class App extends Application {
     
     @Override
     public void start(Stage primaryStage) throws Exception {
+    	
+    	//////////////////// cuando este la persistencia esto se quita
+    	Controlador controlador = Controlador.getInstancia();
+    	controlador.crearUsuario("Lucia", "1234");
+    	////////////////////////
+    	///
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
         Parent root = loader.load();
         

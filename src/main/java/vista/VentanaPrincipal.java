@@ -15,6 +15,7 @@ public class VentanaPrincipal {
     @FXML
     private void initialize() {
         // Configuración inicial si es necesaria
+    	// Aquí puedes cargar datos del usuario actual si es necesario
     }
     
     @FXML
