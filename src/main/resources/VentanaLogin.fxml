@@ -1,54 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 
 <StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaLogin">
-   <GridPane alignment="CENTER" prefWidth="400.0" prefHeight="300.0">
-      <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+   <GridPane alignment="CENTER" prefHeight="300.0" prefWidth="400.0">
+      <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
       <vgap>20</vgap>
       <hgap>10</hgap>
       
       <!-- Título -->
-      <Label text="VENTANA LOGIN" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="2" 
-             GridPane.halignment="CENTER">
+      <Label text="VENTANA LOGIN" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="0">
          <font>
             <Font name="Monospaced Bold" size="24.0" />
          </font>
       </Label>
       
       <!-- Usuario -->
-      <Label text="Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="1" 
-             GridPane.halignment="RIGHT">
+      <Label text="Usuario:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
          <font>
             <Font name="Monospaced Bold" size="14.0" />
          </font>
       </Label>
-      <TextField fx:id="usuario" GridPane.columnIndex="1" GridPane.rowIndex="1" 
-                 prefWidth="150.0" />
+      <TextField fx:id="usuario" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <font>
+            <Font name="Monospaced Bold" size="12.0" />
+         </font></TextField>
       
       <!-- Contraseña -->
-      <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="2" 
-             GridPane.halignment="RIGHT">
+      <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
          <font>
             <Font name="Monospaced Bold" size="14.0" />
          </font>
       </Label>
-      <PasswordField fx:id="paswword" GridPane.columnIndex="1" GridPane.rowIndex="2" 
-                     prefWidth="150.0" />
+      <PasswordField fx:id="paswword" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
       
       <!-- Botón -->
-      <Button fx:id="btnIrPrincipal" text="Iniciar Sesión" 
-              GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2" 
-              GridPane.halignment="CENTER" 
-              onAction="#irAVentanaPrincipal" 
-              prefWidth="120.0" prefHeight="35.0"/>
+      <Button fx:id="btnIrPrincipal" onAction="#irAVentanaPrincipal" prefHeight="35.0" prefWidth="120.0" text="Iniciar Sesión" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font></Button>
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
               
    </GridPane>
 </StackPane>

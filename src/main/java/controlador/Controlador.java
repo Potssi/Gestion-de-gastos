@@ -1,8 +1,12 @@
 package controlador;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+import modelo.Categoria;
+import modelo.Gasto;
 import modelo.Usuario;
 
 public class Controlador {
@@ -10,10 +14,13 @@ public class Controlador {
 	private static Controlador unicaInsatancia = new Controlador();
 	private Usuario usuarioActual;
 	private Map<String, Usuario> usuarios; // Para almacenar usuarios temporalmente
+	private Map<String, Categoria> categorias; // Para almacenar categorias temporalmente
 	
 	private Controlador() {
 		usuarioActual = null;
 		usuarios = new HashMap<>(); //eliminar esto cuando este la persistencia
+		categorias = new HashMap<>(); // Inicializar categorías
+	    
 	}
 	
 	public static Controlador getInstancia() {
@@ -53,5 +60,23 @@ public class Controlador {
 	            return true;
 	        }
 	    }
-
+	 
+	 public void crearCategoria(String nombre, String descripcion) {
+			Categoria categoria = new Categoria(nombre, descripcion);
+	        categorias.put(nombre, categoria);
+		}
+	 
+	 public void crearGasto(double cantidad, Categoria categoria, String descripcion) {
+	        Gasto gasto = new Gasto(cantidad, categoria, descripcion);
+	        
+	        // Simplemente añadimos el gasto a la lista del usuario actual
+	        if (usuarioActual != null) {
+	            usuarioActual.getGastos().add(gasto);
+	            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
+	        }
+	    }
+	 
+	 public Map<String, Categoria> getCategorias() {
+	        return categorias;
+	    }
 }

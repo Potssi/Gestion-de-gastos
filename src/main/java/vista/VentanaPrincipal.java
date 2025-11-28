@@ -1,41 +1,57 @@
 package vista;
 
+import controlador.Controlador;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 public class VentanaPrincipal {
     
     @FXML
-    private Button btnVolverLogin;
+    private Label lblBienvenida;
+    
+    private Controlador controlador;
     
     @FXML
     private void initialize() {
-        // Configuración inicial si es necesaria
-    	// Aquí puedes cargar datos del usuario actual si es necesario
+        controlador = Controlador.getInstancia();
+        
+        // Mostrar el nombre del usuario actual
+        if (controlador.getUsuarioActual() != null) {
+            lblBienvenida.setText("¡Bienvenido " + controlador.getUsuarioActual().getNombre() + "!");
+        }
     }
     
     @FXML
-    private void volverALogin() {
+    private void abrirNuevoGasto() {
+    	 System.out.println("Abriendo estadísticas...");
+    	/*
         try {
-            // Cerrar la ventana actual
-            Stage stage = (Stage) btnVolverLogin.getScene().getWindow();
-            stage.close();
-            
-            // Abrir VentanaLogin
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaNuevoGasto.fxml"));
             Parent root = loader.load();
             
-            Stage loginStage = new Stage();
-            loginStage.setTitle("Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            Stage nuevoGastoStage = new Stage();
+            nuevoGastoStage.setTitle("Nuevo Gasto");
+            nuevoGastoStage.setScene(new Scene(root));
+            nuevoGastoStage.show();
             
         } catch (Exception e) {
             e.printStackTrace();
-        }
+        }*/
+    }
+    
+    @FXML
+    private void verEstadisticas() {
+        // TODO: Implementar ventana de estadísticas
+        System.out.println("Abriendo estadísticas...");
+    }
+    
+    @FXML
+    private void abrirConfiguracion() {
+        // TODO: Implementar ventana de configuración
+        System.out.println("Abriendo configuración...");
     }
 }
