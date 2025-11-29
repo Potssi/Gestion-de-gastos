@@ -10,12 +10,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
- <?import javafx.scene.control.TextField?> 
-<?import javafx.scene.layout.ColumnConstraints?>
- <?import javafx.scene.layout.GridPane?>
- <?import javafx.scene.layout.RowConstraints?>
-
-
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaPrincipal">
    
    <!-- Top: Título -->
@@ -32,7 +26,7 @@
    
    <!-- Center: Contenido principal -->
    <center>
-      <VBox alignment="CENTER" prefWidth="461.0" spacing="20">
+      <VBox alignment="CENTER" prefHeight="506.0" prefWidth="580.0" spacing="20">
          <padding><Insets bottom="40" left="40" right="40" top="40" /></padding>
          <children>
             <Label text="Gastos">
@@ -48,8 +42,11 @@
                      <Font name="Monospaced Regular" size="12.0" />
                   </font>
                </Label>
-               <ComboBox fx:id="comboFiltroCategorias" prefWidth="150" />
-               <Button text="Mostrar Todos" onAction="#mostrarTodosLosGastos" />
+               <ComboBox fx:id="comboFiltroCategorias" prefWidth="150" style="-fx-font-family: 'Monospaced Regular'; -fx-font-size: 12px;" />
+               <Button onAction="#mostrarTodosLosGastos" text="Mostrar Todos">
+                  <font>
+                     <Font name="Monospaced Regular" size="12.0" />
+                  </font></Button>
             </HBox>
             
             <!-- Lista de gastos -->
@@ -67,19 +64,19 @@
    
    <!-- Bottom: Botones -->
    <bottom>
-      <HBox alignment="CENTER" spacing="20" style="-fx-background-color: #f0f0f0;">
+      <HBox alignment="CENTER" prefHeight="10.0" prefWidth="580.0" spacing="20" style="-fx-background-color: #f0f0f0;">
          <padding><Insets bottom="15" left="20" right="20" top="15" /></padding>
-         <Button prefWidth="120" text="Nuevo Gasto" onAction="#abrirInsertarGasto">
+         <Button onAction="#abrirInsertarGasto" prefWidth="120" text="Nuevo Gasto">
             <font>
                <Font name="Monospaced Regular" size="12.0" />
             </font>
          </Button>
-         <Button prefWidth="120" text="Ver Estadísticas" onAction="#verEstadisticas">
+         <Button onAction="#verEstadisticas" prefHeight="23.0" prefWidth="138.0" text="Ver Estadísticas">
             <font>
                <Font name="Monospaced Regular" size="12.0" />
             </font>
          </Button>
-         <Button prefWidth="120" text="Configuración" onAction="#abrirConfiguracion">
+         <Button onAction="#abrirConfiguracion" prefWidth="120" text="Configuración">
             <font>
                <Font name="Monospaced Regular" size="12.0" />
             </font>
