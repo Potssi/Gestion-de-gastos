@@ -79,4 +79,21 @@ public class Controlador {
 	 public Map<String, Categoria> getCategorias() {
 	        return categorias;
 	    }
+	 
+	 public List<Gasto> getGastos() {
+	        if (usuarioActual != null) {
+	            return usuarioActual.getGastos();
+	        }
+	        return new java.util.ArrayList<>(); // Lista vacía si no hay usuario
+	    }
+	    
+	    public List<Gasto> getGastosPorCategoria(String nombreCategoria) {
+	        if (usuarioActual == null) {
+	            return new java.util.ArrayList<>();
+	        }
+	        
+	        return usuarioActual.getGastos().stream()
+	            .filter(gasto -> gasto.getCategoria().getNombre().equals(nombreCategoria))
+	            .collect(java.util.stream.Collectors.toList());
+	    }
 }
