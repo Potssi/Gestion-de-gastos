@@ -96,4 +96,22 @@ public class Controlador {
 	            .filter(gasto -> gasto.getCategoria().getNombre().equals(nombreCategoria))
 	            .collect(java.util.stream.Collectors.toList());
 	    }
+	    
+	    public boolean borrarGasto(Gasto gasto) {
+	        if (usuarioActual != null) {
+	            return usuarioActual.getGastos().remove(gasto);
+	        }
+	        return false;
+	    }
+	    
+	    public boolean actualizarGasto(Gasto gastoOriginal, Gasto gastoActualizado) {
+	        if (usuarioActual != null) {
+	            int index = usuarioActual.getGastos().indexOf(gastoOriginal);
+	            if (index != -1) {
+	                usuarioActual.getGastos().set(index, gastoActualizado);
+	                return true;
+	            }
+	        }
+	        return false;
+	    }
 }

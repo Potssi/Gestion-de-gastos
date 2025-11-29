@@ -7,11 +7,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import modelo.Gasto;
+import modelo.Categoria;
 
 public class VentanaPrincipal {
     
@@ -19,7 +23,7 @@ public class VentanaPrincipal {
     private Label lblBienvenida;
     
     @FXML
-    private ListView<String> listaGastos;
+    private ListView<Gasto> listaGastos; 
     
     @FXML
     private ComboBox<String> comboFiltroCategorias;
@@ -28,13 +32,16 @@ public class VentanaPrincipal {
     private Label lblTotal;
     
     private Controlador controlador;
-    private ObservableList<String> gastosObservableList;
+    private ObservableList<Gasto> gastosObservableList;
     
     @FXML
     private void initialize() {
         controlador = Controlador.getInstancia();
         gastosObservableList = FXCollections.observableArrayList();
         listaGastos.setItems(gastosObservableList);
+        
+        // Configurar la celda personalizada
+        listaGastos.setCellFactory(param -> new GastoListCell(this));
         
         // Mostrar el nombre del usuario actual
         if (controlador.getUsuarioActual() != null) {
@@ -96,7 +103,7 @@ public class VentanaPrincipal {
             actualizarListaGastos(gastosFiltrados);
         }
     }
-    
+    /*
     private void actualizarListaGastos(java.util.List<Gasto> gastos) {
         gastosObservableList.clear();
         double total = 0.0;
@@ -122,6 +129,68 @@ public class VentanaPrincipal {
         
         // Actualizar el total
         lblTotal.setText(String.format("Total: %.2f€", total));
+    }*/
+    
+    private void actualizarListaGastos(java.util.List<Gasto> gastos) {
+        gastosObservableList.setAll(gastos);
+        calcularTotal();
+    }
+    
+    private void calcularTotal() {
+        double total = gastosObservableList.stream()
+            .mapToDouble(Gasto::getCantidad)
+            .sum();
+        lblTotal.setText(String.format("Total: %.2f€", total));
+    }
+    
+    // Método para editar gasto (llamado desde la celda)
+    public void editarGasto(Gasto gasto) {
+        try {
+            // Cargar la ventana de edición
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaEditarGasto.fxml"));
+            Parent root = loader.load();
+            
+            // Obtener el controlador y pasar el gasto a editar
+            VentanaEditarGasto controller = loader.getController();
+            controller.setGastoAEditar(gasto);
+            
+            Stage stage = new Stage();
+            stage.setTitle("Editar Gasto");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+            
+            // Actualizar la lista después de editar
+            mostrarTodosLosGastos();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de edición", Alert.AlertType.ERROR);
+        }
+    }
+    
+    // Método para borrar gasto (llamado desde la celda)
+    public void borrarGasto(Gasto gasto) {
+        // Mostrar confirmación antes de borrar
+        Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Confirmar borrado");
+        alert.setHeaderText("¿Estás seguro de que quieres borrar este gasto?");
+        alert.setContentText(String.format("Gasto: %.2f€ - %s - %s", 
+            gasto.getCantidad(), 
+            gasto.getCategoria().getNombre(),
+            gasto.getDescripcion() != null ? gasto.getDescripcion() : ""));
+        
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                // Borrar el gasto
+                boolean exito = controlador.borrarGasto(gasto);
+                if (exito) {
+                    mostrarAlerta("Éxito", "Gasto borrado correctamente", AlertType.INFORMATION);
+                    mostrarTodosLosGastos(); // Actualizar la lista
+                } else {
+                    mostrarAlerta("Error", "No se pudo borrar el gasto", Alert.AlertType.ERROR);
+                }
+            }
+        });
     }
     
     @FXML
@@ -141,7 +210,7 @@ public class VentanaPrincipal {
             
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta("Error", "No se pudo abrir la ventana de nuevo gasto");
+            mostrarAlerta("Error", "No se pudo abrir la ventana de nuevo gasto", Alert.AlertType.ERROR);
         }
     }
     
@@ -157,9 +226,8 @@ public class VentanaPrincipal {
         System.out.println("Abriendo configuración...");
     }
     
-    private void mostrarAlerta(String titulo, String mensaje) {
-        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
-            javafx.scene.control.Alert.AlertType.ERROR);
+    private void mostrarAlerta(String titulo, String mensaje, Alert.AlertType tipo) {
+        Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
