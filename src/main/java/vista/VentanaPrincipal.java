@@ -26,21 +26,21 @@ public class VentanaPrincipal {
     }
     
     @FXML
-    private void abrirNuevoGasto() {
-    	 System.out.println("Abriendo estadísticas...");
-    	/*
+    private void abrirInsertarGasto() {
         try {
-        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaNuevoGasto.fxml"));
+      
+            // Abrir Ventana nuevo gasto
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaInsertarGasto.fxml"));
             Parent root = loader.load();
             
-            Stage nuevoGastoStage = new Stage();
-            nuevoGastoStage.setTitle("Nuevo Gasto");
-            nuevoGastoStage.setScene(new Scene(root));
-            nuevoGastoStage.show();
+            Stage principalStage = new Stage();
+            principalStage.setTitle("Insertar Nuevo Gasto");
+            principalStage.setScene(new Scene(root));
+            principalStage.show();
             
         } catch (Exception e) {
             e.printStackTrace();
-        }*/
+        }
     }
     
     @FXML

@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaLogin">
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaLogin">
    <GridPane alignment="CENTER" prefHeight="300.0" prefWidth="400.0">
       <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
       <vgap>20</vgap>
