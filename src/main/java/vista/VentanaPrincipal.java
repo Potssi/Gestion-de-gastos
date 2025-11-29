@@ -15,7 +15,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import modelo.Gasto;
-import modelo.Categoria;
 
 public class VentanaPrincipal {
     
@@ -219,6 +218,64 @@ public class VentanaPrincipal {
         // TODO: Implementar ventana de estadísticas
         System.out.println("Abriendo estadísticas...");
     }
+    
+    @FXML
+    private void abrirCrearCategoria() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaCrearCategoria.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Crear Nueva Categoría");
+            stage.setScene(new Scene(root, 400, 300));
+            stage.showAndWait();
+            
+            // Actualizar las categorías después de crear una nueva
+            cargarCategorias();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de crear categoría", AlertType.ERROR);
+        }
+    }
+    
+    @FXML
+    private void gestionarCategorias() {
+        // TODO: Implementar ventana de gestión de categorías
+        mostrarAlerta("En desarrollo", "La gestión de categorías estará disponible pronto", AlertType.INFORMATION);
+    }
+    
+    @FXML
+    private void cerrarSesion() {
+        // Mostrar confirmación antes de cerrar sesión
+        Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Cerrar Sesión");
+        alert.setHeaderText("¿Estás seguro de que quieres cerrar sesión?");
+        
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                try {
+                    // Cerrar la ventana actual
+                    Stage stage = (Stage) lblBienvenida.getScene().getWindow();
+                    stage.close();
+                    
+                    // Abrir la ventana de login
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
+                    Parent root = loader.load();
+                    
+                    Stage loginStage = new Stage();
+                    loginStage.setTitle("Login - Gestor de Gastos");
+                    loginStage.setScene(new Scene(root));
+                    loginStage.show();
+                    
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    mostrarAlerta("Error", "No se pudo cerrar sesión correctamente", AlertType.ERROR);
+                }
+            }
+        });
+    }
+    
     
     @FXML
     private void abrirConfiguracion() {

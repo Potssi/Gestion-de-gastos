@@ -5,6 +5,8 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -76,11 +78,16 @@
                <Font name="Monospaced Regular" size="12.0" />
             </font>
          </Button>
-         <Button onAction="#abrirConfiguracion" prefWidth="120" text="Configuración">
+          <MenuButton popupSide="TOP" prefHeight="23.0" prefWidth="127.0" text="Configuración">
             <font>
                <Font name="Monospaced Regular" size="12.0" />
             </font>
-         </Button>
+            <items>
+               <MenuItem onAction="#abrirCrearCategoria" text="Crear Nueva Categoría" />
+               <MenuItem onAction="#gestionarCategorias" text="Gestionar Categorías" />
+               <MenuItem onAction="#cerrarSesion" text="Cerrar Sesión" />
+            </items>
+         </MenuButton>
       </HBox>
    </bottom>
    
