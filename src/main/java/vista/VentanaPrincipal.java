@@ -102,33 +102,6 @@ public class VentanaPrincipal {
             actualizarListaGastos(gastosFiltrados);
         }
     }
-    /*
-    private void actualizarListaGastos(java.util.List<Gasto> gastos) {
-        gastosObservableList.clear();
-        double total = 0.0;
-        
-        if (gastos.isEmpty()) {
-            gastosObservableList.add("No hay gastos registrados");
-        } else {
-            for (Gasto gasto : gastos) {
-                String fecha = gasto.getFecha() != null ? 
-                    gasto.getFecha().toString() : "Sin fecha";
-                
-                String item = String.format("%.2f€ - %s - %s - %s", 
-                    gasto.getCantidad(),
-                    gasto.getCategoria().getNombre(),
-                    gasto.getDescripcion() != null && !gasto.getDescripcion().isEmpty() ? 
-                        gasto.getDescripcion() : "Sin descripción",
-                    fecha);
-                
-                gastosObservableList.add(item);
-                total += gasto.getCantidad();
-            }
-        }
-        
-        // Actualizar el total
-        lblTotal.setText(String.format("Total: %.2f€", total));
-    }*/
     
     private void actualizarListaGastos(java.util.List<Gasto> gastos) {
         gastosObservableList.setAll(gastos);
@@ -215,8 +188,19 @@ public class VentanaPrincipal {
     
     @FXML
     private void verEstadisticas() {
-        // TODO: Implementar ventana de estadísticas
-        System.out.println("Abriendo estadísticas...");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaEstadisticas.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Estadísticas de Gastos");
+            stage.setScene(new Scene(root, 700, 600));
+            stage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de estadísticas", AlertType.ERROR);
+        }
     }
     
     @FXML

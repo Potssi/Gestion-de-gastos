@@ -5,7 +5,10 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
+import modelo.Categoria;
+import modelo.Gasto;
 
 public class App extends Application {
     
@@ -18,6 +21,10 @@ public class App extends Application {
     	controlador.crearCategoria("comida", "tanto compras como salir a comer");
     	controlador.crearCategoria("transporte", "gasolina cochee, bus, tranvia,...");
     	controlador.crearCategoria("entretenimiento", "cine, conciertos, hobbies");
+    	
+    	
+    	controlador.crearCategoria("gato", "cosas para mi gato");
+    	controlador.crearCategoria("cosplay", "gastos de materiales, pelucas, etc");
     	////////////////////////
     	///
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
