@@ -7,14 +7,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import modelo.Gasto;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class VentanaPrincipal {
     
@@ -22,7 +22,7 @@ public class VentanaPrincipal {
     private Label lblBienvenida;
     
     @FXML
-    private ListView<Gasto> listaGastos; 
+    private ListView<Gasto> listaGastos;
     
     @FXML
     private ComboBox<String> comboFiltroCategorias;
@@ -30,14 +30,21 @@ public class VentanaPrincipal {
     @FXML
     private Label lblTotal;
     
+    @FXML
+    private VBox vboxMeses;
+    
     private Controlador controlador;
     private ObservableList<Gasto> gastosObservableList;
+    private List<CheckBox> checkBoxMeses;
+    private Set<Integer> mesesSeleccionados;
     
     @FXML
     private void initialize() {
         controlador = Controlador.getInstancia();
         gastosObservableList = FXCollections.observableArrayList();
         listaGastos.setItems(gastosObservableList);
+        checkBoxMeses = new ArrayList<>();
+        mesesSeleccionados = new HashSet<>();
         
         // Configurar la celda personalizada
         listaGastos.setCellFactory(param -> new GastoListCell(this));
@@ -47,17 +54,22 @@ public class VentanaPrincipal {
             lblBienvenida.setText("¡Bienvenido " + controlador.getUsuarioActual().getNombre() + "!");
         }
         
-        // Configurar el ComboBox de categorías
-        cargarCategorias();
+        // Configurar filtros
+        configurarFiltros();
         
         // Mostrar todos los gastos inicialmente
         mostrarTodosLosGastos();
-        
-        // Configurar listener para cuando se seleccione una categoría
-        comboFiltroCategorias.setOnAction(e -> filtrarGastosPorCategoria());
     }
     
-    private void cargarCategorias() {
+    private void configurarFiltros() {
+        // Configurar categorías
+        configurarFiltroCategorias();
+        
+        // Configurar meses
+        configurarFiltroMeses();
+    }
+    
+    private void configurarFiltroCategorias() {
         ObservableList<String> categorias = FXCollections.observableArrayList();
         categorias.add("Todas las categorías"); // Opción por defecto
         
@@ -81,31 +93,100 @@ public class VentanaPrincipal {
         }
         
         comboFiltroCategorias.setItems(categorias);
-        comboFiltroCategorias.setValue("Todas las categorías"); // Valor por defecto
+        comboFiltroCategorias.setValue("Todas las categorías");
+    }
+    
+    private void configurarFiltroMeses() {
+        vboxMeses.getChildren().clear();
+        checkBoxMeses.clear();
+        
+        String[] nombresMeses = {
+            "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+            "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+        };
+        
+        HBox filaActual = new HBox(10);
+        
+        for (int i = 0; i < nombresMeses.length; i++) {
+            CheckBox checkBox = new CheckBox(nombresMeses[i]);
+            checkBox.setStyle("-fx-font-family: 'Monospaced Regular'; -fx-font-size: 12px;");
+            checkBox.setUserData(i + 1); // Guardar número del mes (1-12)
+            
+            final int mes = i + 1;
+            checkBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+                if (newValue) {
+                    mesesSeleccionados.add(mes);
+                } else {
+                    mesesSeleccionados.remove(mes);
+                }
+            });
+            
+            checkBoxMeses.add(checkBox);
+            
+            // Organizar en filas de 4 meses
+            if (i % 6 == 0 && i != 0) {
+                vboxMeses.getChildren().add(filaActual);
+                filaActual = new HBox(10);
+            }
+            filaActual.getChildren().add(checkBox);
+        }
+        
+        // Añadir la última fila si tiene elementos
+        if (!filaActual.getChildren().isEmpty()) {
+            vboxMeses.getChildren().add(filaActual);
+        }
+    }
+    
+    @FXML
+    private void aplicarFiltros() {
+        List<Gasto> gastosFiltrados = controlador.getGastos();
+        
+        // Aplicar filtro de categorías
+        String categoriaSeleccionada = comboFiltroCategorias.getValue();
+        if (categoriaSeleccionada != null && !"Todas las categorías".equals(categoriaSeleccionada)) {
+            gastosFiltrados = gastosFiltrados.stream()
+                .filter(gasto -> gasto.getCategoria().getNombre().equals(categoriaSeleccionada))
+                .collect(Collectors.toList());
+        }
+        
+        // Aplicar filtro de meses (si hay meses seleccionados)
+        if (!mesesSeleccionados.isEmpty()) {
+            gastosFiltrados = gastosFiltrados.stream()
+                .filter(gasto -> mesesSeleccionados.contains(gasto.getMes()))
+                .collect(Collectors.toList());
+        }
+        
+        actualizarListaGastos(gastosFiltrados);
+    }
+    
+    @FXML
+    private void limpiarFiltros() {
+        // Limpiar selección de categorías
+        comboFiltroCategorias.setValue("Todas las categorías");
+        
+        // Limpiar selección de meses
+        for (CheckBox checkBox : checkBoxMeses) {
+            checkBox.setSelected(false);
+        }
+        mesesSeleccionados.clear();
+        
+        // Mostrar todos los gastos
+        mostrarTodosLosGastos();
     }
     
     @FXML
     private void mostrarTodosLosGastos() {
-        comboFiltroCategorias.setValue("Todas las categorías");
         actualizarListaGastos(controlador.getGastos());
     }
     
-    @FXML
-    private void filtrarGastosPorCategoria() {
-        String categoriaSeleccionada = comboFiltroCategorias.getValue();
-        
-        if (categoriaSeleccionada == null || "Todas las categorías".equals(categoriaSeleccionada)) {
-            mostrarTodosLosGastos();
-        } else {
-            // Filtrar gastos por categoría usando el nuevo método del controlador
-            java.util.List<Gasto> gastosFiltrados = controlador.getGastosPorCategoria(categoriaSeleccionada);
-            actualizarListaGastos(gastosFiltrados);
-        }
-    }
-    
-    private void actualizarListaGastos(java.util.List<Gasto> gastos) {
+    private void actualizarListaGastos(List<Gasto> gastos) {
         gastosObservableList.setAll(gastos);
         calcularTotal();
+        
+        // Mostrar mensaje si no hay gastos
+        if (gastos.isEmpty()) {
+            mostrarAlerta("Información", "No hay gastos que coincidan con los filtros aplicados.", Alert.AlertType.INFORMATION);
+        }
     }
     
     private void calcularTotal() {
@@ -115,7 +196,7 @@ public class VentanaPrincipal {
         lblTotal.setText(String.format("Total: %.2f€", total));
     }
     
-    // Método para editar gasto (llamado desde la celda)
+    // Método para editar gasto
     public void editarGasto(Gasto gasto) {
         try {
             // Cargar la ventana de edición
@@ -132,7 +213,7 @@ public class VentanaPrincipal {
             stage.showAndWait();
             
             // Actualizar la lista después de editar
-            mostrarTodosLosGastos();
+            aplicarFiltros(); // Reaplicar filtros para mantener la vista consistente
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -140,10 +221,10 @@ public class VentanaPrincipal {
         }
     }
     
-    // Método para borrar gasto (llamado desde la celda)
+    // Método para borrar gasto
     public void borrarGasto(Gasto gasto) {
         // Mostrar confirmación antes de borrar
-        Alert alert = new Alert(AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmar borrado");
         alert.setHeaderText("¿Estás seguro de que quieres borrar este gasto?");
         alert.setContentText(String.format("Gasto: %.2f€ - %s - %s", 
@@ -156,8 +237,8 @@ public class VentanaPrincipal {
                 // Borrar el gasto
                 boolean exito = controlador.borrarGasto(gasto);
                 if (exito) {
-                    mostrarAlerta("Éxito", "Gasto borrado correctamente", AlertType.INFORMATION);
-                    mostrarTodosLosGastos(); // Actualizar la lista
+                    mostrarAlerta("Éxito", "Gasto borrado correctamente", Alert.AlertType.INFORMATION);
+                    aplicarFiltros(); // Reaplicar filtros para actualizar la vista
                 } else {
                     mostrarAlerta("Error", "No se pudo borrar el gasto", Alert.AlertType.ERROR);
                 }
@@ -174,11 +255,11 @@ public class VentanaPrincipal {
             Stage stage = new Stage();
             stage.setTitle("Insertar Nuevo Gasto");
             stage.setScene(new Scene(root));
-            stage.showAndWait(); // Usar showAndWait para esperar hasta que se cierre
+            stage.showAndWait();
             
-            // Cuando se cierra la ventana de insertar gasto, actualizar la lista
-            mostrarTodosLosGastos();
-            cargarCategorias(); // Por si se añadió una nueva categoría
+            // Actualizar después de insertar
+            aplicarFiltros(); // Reaplicar filtros
+            configurarFiltroCategorias(); // Por si se añadió una nueva categoría
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -199,7 +280,7 @@ public class VentanaPrincipal {
             
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta("Error", "No se pudo abrir la ventana de estadísticas", AlertType.ERROR);
+            mostrarAlerta("Error", "No se pudo abrir la ventana de estadísticas", Alert.AlertType.ERROR);
         }
     }
     
@@ -215,35 +296,31 @@ public class VentanaPrincipal {
             stage.showAndWait();
             
             // Actualizar las categorías después de crear una nueva
-            cargarCategorias();
+            configurarFiltroCategorias();
             
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta("Error", "No se pudo abrir la ventana de crear categoría", AlertType.ERROR);
+            mostrarAlerta("Error", "No se pudo abrir la ventana de crear categoría", Alert.AlertType.ERROR);
         }
     }
     
     @FXML
     private void gestionarCategorias() {
-        // TODO: Implementar ventana de gestión de categorías
-        mostrarAlerta("En desarrollo", "La gestión de categorías estará disponible pronto", AlertType.INFORMATION);
+        mostrarAlerta("En desarrollo", "La gestión de categorías estará disponible pronto", Alert.AlertType.INFORMATION);
     }
     
     @FXML
     private void cerrarSesion() {
-        // Mostrar confirmación antes de cerrar sesión
-        Alert alert = new Alert(AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Cerrar Sesión");
         alert.setHeaderText("¿Estás seguro de que quieres cerrar sesión?");
         
         alert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    // Cerrar la ventana actual
                     Stage stage = (Stage) lblBienvenida.getScene().getWindow();
                     stage.close();
                     
-                    // Abrir la ventana de login
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
                     Parent root = loader.load();
                     
@@ -254,17 +331,10 @@ public class VentanaPrincipal {
                     
                 } catch (Exception e) {
                     e.printStackTrace();
-                    mostrarAlerta("Error", "No se pudo cerrar sesión correctamente", AlertType.ERROR);
+                    mostrarAlerta("Error", "No se pudo cerrar sesión correctamente", Alert.AlertType.ERROR);
                 }
             }
         });
-    }
-    
-    
-    @FXML
-    private void abrirConfiguracion() {
-        // TODO: Implementar ventana de configuración
-        System.out.println("Abriendo configuración...");
     }
     
     private void mostrarAlerta(String titulo, String mensaje, Alert.AlertType tipo) {

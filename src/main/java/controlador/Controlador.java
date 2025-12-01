@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import modelo.Categoria;
 import modelo.Gasto;
@@ -87,31 +89,52 @@ public class Controlador {
 	        return new java.util.ArrayList<>(); // Lista vacía si no hay usuario
 	    }
 	    
-	    public List<Gasto> getGastosPorCategoria(String nombreCategoria) {
-	        if (usuarioActual == null) {
-	            return new java.util.ArrayList<>();
-	        }
+	  public List<Gasto> getGastosPorCategoria(String nombreCategoria) {
+	      if (usuarioActual == null) {
+	          return new java.util.ArrayList<>();
+	      }
 	        
-	        return usuarioActual.getGastos().stream()
-	            .filter(gasto -> gasto.getCategoria().getNombre().equals(nombreCategoria))
-	            .collect(java.util.stream.Collectors.toList());
-	    }
+	      return usuarioActual.getGastos().stream()
+	          .filter(gasto -> gasto.getCategoria().getNombre().equals(nombreCategoria))
+	          .collect(java.util.stream.Collectors.toList());
+	  }
 	    
-	    public boolean borrarGasto(Gasto gasto) {
-	        if (usuarioActual != null) {
-	            return usuarioActual.getGastos().remove(gasto);
-	        }
-	        return false;
-	    }
+	  public List<Gasto> getGastosPorMeses(Set<Integer> meses) {
+	      if (usuarioActual == null) {
+	          return new ArrayList<>();
+	      }
+	        
+	      return usuarioActual.getGastos().stream()
+	          .filter(gasto -> meses.contains(gasto.getMes()))
+	          .collect(Collectors.toList());
+	  }
 	    
-	    public boolean actualizarGasto(Gasto gastoOriginal, Gasto gastoActualizado) {
-	        if (usuarioActual != null) {
-	            int index = usuarioActual.getGastos().indexOf(gastoOriginal);
-	            if (index != -1) {
-	                usuarioActual.getGastos().set(index, gastoActualizado);
-	                return true;
-	            }
-	        }
-	        return false;
-	    }
+	  public List<Gasto> getGastosPorCategoriaYMeses(String categoria, Set<Integer> meses) {
+	      if (usuarioActual == null) {
+	          return new ArrayList<>();
+	      }
+	        
+	      return usuarioActual.getGastos().stream()
+	          .filter(gasto -> (categoria == null || gasto.getCategoria().getNombre().equals(categoria)) &&
+	                          (meses.isEmpty() || meses.contains(gasto.getMes())))
+	          .collect(Collectors.toList());
+	  }
+	    
+	  public boolean borrarGasto(Gasto gasto) {
+	      if (usuarioActual != null) {
+	          return usuarioActual.getGastos().remove(gasto);
+	      }
+	      return false;
+	  }
+	  
+	  public boolean actualizarGasto(Gasto gastoOriginal, Gasto gastoActualizado) {
+	      if (usuarioActual != null) {
+	          int index = usuarioActual.getGastos().indexOf(gastoOriginal);
+	          if (index != -1) {
+	              usuarioActual.getGastos().set(index, gastoActualizado);
+	              return true;
+	          }
+	      }
+	      return false;
+	  }
 }
