@@ -17,6 +17,15 @@ public class Gasto {
 		this.categoria = categoria;
 		this.descripcion = descripcion;
 	}
+	
+	 // Constructor para gasto con fecha específica
+    public Gasto(double cantidad, LocalDate fecha, Categoria categoria, String descripcion) {
+        super();
+        this.cantidad = cantidad;
+        this.fecha = fecha;
+        this.categoria = categoria;
+        this.descripcion = descripcion;
+    }
 
 	public double getCantidad() {
 		return cantidad;

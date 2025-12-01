@@ -1,5 +1,6 @@
 package controlador;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -137,4 +138,57 @@ public class Controlador {
 	      }
 	      return false;
 	  }
+	  
+	  
+	  
+	  
+	  
+	  
+	  ////////////////////////////////////////////////////////////
+	  public Categoria getCategoriaPorNombre(String nombre) {
+		    return categorias.get(nombre);
+		}
+
+		public Usuario getUsuarioPorNombre(String nombre) {
+		    return usuarios.get(nombre);
+		}
+		
+		 public void crearGasto(double cantidad, LocalDate fecha, Categoria categoria, String descripcion) {
+		        Gasto gasto = new Gasto(cantidad, fecha, categoria, descripcion);
+		        
+		        // Simplemente añadimos el gasto a la lista del usuario actual
+		        if (usuarioActual != null) {
+		            usuarioActual.getGastos().add(gasto);
+		            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
+		        }
+		    }
+		
+		public void inicializarDatosDemo() {
+		    crearUsuario("Lucia", "1234");
+		    crearCategoria("comida", "tanto compras como salir a comer");
+		    crearCategoria("transporte", "gasolina cochee, bus, tranvia,...");
+		    crearCategoria("entretenimiento", "cine, conciertos, hobbies");
+		    crearCategoria("gato", "cosas para mi gato");
+		    crearCategoria("cosplay", "gastos de materiales, pelucas, etc");
+		    
+		    Usuario lucia = getUsuarioPorNombre("Lucia");
+		    setUsuarioActual(lucia);
+		    
+		    LocalDate enero2023 = LocalDate.of(2023, 1, 10);
+		    LocalDate octubre2024 = LocalDate.of(2024, 10, 31);
+		    
+		    // Agregar gastos
+		    crearGasto(25.50,enero2023, getCategoriaPorNombre("comida"), "Cena en restaurante italiano");
+		    crearGasto(45.30, getCategoriaPorNombre("comida"), "Compra semanal en supermercado");
+		    crearGasto(40.00,enero2023, getCategoriaPorNombre("transporte"), "Gasolina del coche");
+		    crearGasto(24.00,octubre2024, getCategoriaPorNombre("entretenimiento"), "Entradas de cine");
+		    crearGasto(35.00, getCategoriaPorNombre("gato"), "Comida para gato premium");
+		    crearGasto(45.00, getCategoriaPorNombre("cosplay"), "Tela para traje nuevo");
+		    
+		    // ... más gastos según necesites
+		    
+		    setUsuarioActual(null);
+		}
+	  
+	  
 }

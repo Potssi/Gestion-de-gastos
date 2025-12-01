@@ -17,14 +17,7 @@ public class App extends Application {
     	
     	//////////////////// cuando este la persistencia esto se quita
     	Controlador controlador = Controlador.getInstancia();
-    	controlador.crearUsuario("Lucia", "1234");
-    	controlador.crearCategoria("comida", "tanto compras como salir a comer");
-    	controlador.crearCategoria("transporte", "gasolina cochee, bus, tranvia,...");
-    	controlador.crearCategoria("entretenimiento", "cine, conciertos, hobbies");
-    	
-    	
-    	controlador.crearCategoria("gato", "cosas para mi gato");
-    	controlador.crearCategoria("cosplay", "gastos de materiales, pelucas, etc");
+    	controlador.inicializarDatosDemo(); // Una sola llamada
     	////////////////////////
     	///
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
