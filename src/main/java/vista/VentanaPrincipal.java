@@ -33,6 +33,9 @@ public class VentanaPrincipal {
     @FXML
     private VBox vboxMeses;
     
+    @FXML
+    private Button btnNotificaciones;
+    
     private Controlador controlador;
     private ObservableList<Gasto> gastosObservableList;
     private List<CheckBox> checkBoxMeses;
@@ -59,8 +62,14 @@ public class VentanaPrincipal {
         
         // Mostrar todos los gastos inicialmente
         mostrarTodosLosGastos();
+        
+        //actializar notificaciones
+        actualizarContadorNotificaciones();
+        
+        // Verificar alertas al iniciar
+        verificarAlertasInicial();
     }
-    
+    /////////////////////////////////////////////////////FILTROS////////////////////////////////
     private void configurarFiltros() {
         // Configurar categorías
         configurarFiltroCategorias();
@@ -174,6 +183,8 @@ public class VentanaPrincipal {
         mostrarTodosLosGastos();
     }
     
+    /////////////////////////////////////GASTOS/////////////////////////////////////////
+    
     @FXML
     private void mostrarTodosLosGastos() {
         actualizarListaGastos(controlador.getGastos());
@@ -215,6 +226,12 @@ public class VentanaPrincipal {
             // Actualizar la lista después de editar
             aplicarFiltros(); // Reaplicar filtros para mantener la vista consistente
             
+            // Verificar alertas después de añadir gasto
+            controlador.verificarAlertas();
+            
+            // Actualizar contador de notificaciones
+            actualizarContadorNotificaciones();
+            
         } catch (Exception e) {
             e.printStackTrace();
             mostrarAlerta("Error", "No se pudo abrir la ventana de edición", Alert.AlertType.ERROR);
@@ -239,12 +256,21 @@ public class VentanaPrincipal {
                 if (exito) {
                     mostrarAlerta("Éxito", "Gasto borrado correctamente", Alert.AlertType.INFORMATION);
                     aplicarFiltros(); // Reaplicar filtros para actualizar la vista
+                    
+                    // Verificar alertas después de añadir gasto
+                    controlador.verificarAlertas();
+                    
+                    // Actualizar contador de notificaciones
+                    actualizarContadorNotificaciones();
+                    
                 } else {
                     mostrarAlerta("Error", "No se pudo borrar el gasto", Alert.AlertType.ERROR);
                 }
             }
         });
     }
+    
+    ////////////////////////////////////////INSERTAR GASTO////////////////////////////////////
     
     @FXML
     private void abrirInsertarGasto() {
@@ -261,11 +287,29 @@ public class VentanaPrincipal {
             aplicarFiltros(); // Reaplicar filtros
             configurarFiltroCategorias(); // Por si se añadió una nueva categoría
             
+            // Verificar alertas después de añadir gasto
+            controlador.verificarAlertas();
+            
+            // Actualizar contador de notificaciones
+            actualizarContadorNotificaciones();
+            
+            // Mostrar alerta informativa si se generaron notificaciones
+            int nuevasNotificaciones = controlador.getNotificacionesNoLeidas().size();
+            if (nuevasNotificaciones > 0) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Alerta Verificada");
+                alert.setHeaderText("Se han verificado las alertas");
+                alert.setContentText("Se han generado " + nuevasNotificaciones + " notificación(es) nueva(s).");
+                alert.showAndWait();
+            }
+            
         } catch (Exception e) {
             e.printStackTrace();
             mostrarAlerta("Error", "No se pudo abrir la ventana de nuevo gasto", Alert.AlertType.ERROR);
         }
     }
+    
+    /////////////////////////////ESTADISTICAS///////////////////////////////////
     
     @FXML
     private void verEstadisticas() {
@@ -283,6 +327,8 @@ public class VentanaPrincipal {
             mostrarAlerta("Error", "No se pudo abrir la ventana de estadísticas", Alert.AlertType.ERROR);
         }
     }
+    
+    ///////////////////////////////////////CATEGORIAS//////////////////////////////////
     
     @FXML
     private void abrirCrearCategoria() {
@@ -308,6 +354,70 @@ public class VentanaPrincipal {
     private void gestionarCategorias() {
         mostrarAlerta("En desarrollo", "La gestión de categorías estará disponible pronto", Alert.AlertType.INFORMATION);
     }
+    
+    ///////////////////////////NOTIFICACIONES///////////////////////////////
+
+    private void actualizarContadorNotificaciones() {
+        int noLeidas = controlador.getNotificacionesNoLeidas().size();
+        btnNotificaciones.setText("Notificaciones (" + noLeidas + ")");
+        
+        // Cambiar color si hay notificaciones no leídas
+        if (noLeidas > 0) {
+            btnNotificaciones.setStyle("-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-font-family: 'Monospaced';");
+            
+            // Mostrar alerta informativa si hay nuevas notificaciones
+            
+        } else {
+            btnNotificaciones.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-family: 'Monospaced';");
+        }
+    }
+    
+
+    @FXML
+    private void abrirNotificaciones() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaNotificaciones.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Notificaciones");
+            stage.setScene(new Scene(root, 650, 500));
+            stage.show();
+            
+            // Cuando se cierre la ventana, actualizar el contador
+            stage.setOnHidden(e -> actualizarContadorNotificaciones());
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de notificaciones", Alert.AlertType.ERROR);
+        }
+    }
+    
+    //////////////////////////////ALERTAS///////////////////////////////////
+
+    @FXML
+    private void abrirGestionAlertas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaGestionAlertas.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Gestión de Alertas");
+            stage.setScene(new Scene(root, 500, 600));
+            stage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de gestión de alertas", Alert.AlertType.ERROR);
+        }
+    }
+    
+    private void verificarAlertasInicial() {
+        controlador.verificarAlertas();
+        actualizarContadorNotificaciones();
+    }
+    
+    //////////////////////////////////////////CERRAR SESION/////////////////////////////////////////
     
     @FXML
     private void cerrarSesion() {

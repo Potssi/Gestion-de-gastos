@@ -46,7 +46,7 @@ public class GastoListCell extends ListCell<Gasto> {
             setGraphic(null);
         } else {
             // Formatear la información del gasto con fecha formateada
-            String fechaFormateada = gasto.getFecha() != null ? 
+            String fechaFormateada = gasto.getFecha() != null ? ////////////////////////////////////////////////////////////CONTROLADOR
                 gasto.getFechaFormateada() : "Sin fecha";
             
             String descripcion = gasto.getDescripcion() != null && !gasto.getDescripcion().isEmpty() ? 

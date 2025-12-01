@@ -1,15 +1,20 @@
 package controlador;
 
 import java.time.LocalDate;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import modelo.Alerta;
 import modelo.Categoria;
 import modelo.Gasto;
+import modelo.Notificacion;
+import modelo.Tipo;
 import modelo.Usuario;
 
 public class Controlador {
@@ -68,7 +73,7 @@ public class Controlador {
 			Categoria categoria = new Categoria(nombre, descripcion);
 	        categorias.put(nombre, categoria);
 		}
-	 
+	 /////////////////////////////GASTOS////////////////////////////////////////////////
 	 public void crearGasto(double cantidad, Categoria categoria, String descripcion) {
 	        Gasto gasto = new Gasto(cantidad, categoria, descripcion);
 	        
@@ -76,6 +81,7 @@ public class Controlador {
 	        if (usuarioActual != null) {
 	            usuarioActual.getGastos().add(gasto);
 	            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
+	            
 	        }
 	    }
 	 
@@ -120,7 +126,7 @@ public class Controlador {
 	                          (meses.isEmpty() || meses.contains(gasto.getMes())))
 	          .collect(Collectors.toList());
 	  }
-	    
+	  //////////////////////////MODIFICAR GASTOS///////////////////////////////////////  
 	  public boolean borrarGasto(Gasto gasto) {
 	      if (usuarioActual != null) {
 	          return usuarioActual.getGastos().remove(gasto);
@@ -138,13 +144,161 @@ public class Controlador {
 	      }
 	      return false;
 	  }
+	  ///////////////////////////////ALERTAS////////////////////////////////////////
+	  public void crearAlerta(Tipo tipo, double limite, Categoria categoria) {
+	        if (usuarioActual != null) {
+	            Alerta alerta;
+	            if (categoria == null) {
+	                alerta = new Alerta(tipo, limite);
+	            } else {
+	                alerta = new Alerta(tipo, limite, categoria);
+	            }
+	            usuarioActual.getAlertas().add(alerta);
+	            System.out.println("Alerta creada: " + alerta.getDescripcion());
+	        }
+	    }
+
+	  public void eliminarAlerta(Alerta alerta) {
+	        if (usuarioActual != null) {
+	            usuarioActual.getAlertas().remove(alerta);
+	        }
+	    }
+	    
+	    public List<Alerta> getAlertas() {
+	        if (usuarioActual != null) {
+	            return usuarioActual.getAlertas();
+	        }
+	        return new ArrayList<>();
+	    }
+	    
+	    public List<Alerta> getAlertasActivas() {
+	        return getAlertas().stream()
+	            .filter(Alerta::isActiva)
+	            .collect(Collectors.toList());
+	    }
+	  ///////////////////////////NOTIFICACIONES///////////////////////////////
+	    public void agregarNotificacion(String mensaje, Alerta alerta) {
+	        if (usuarioActual != null) {
+	            Notificacion notificacion = new Notificacion(mensaje, alerta);
+	            usuarioActual.agregarNotificacion(notificacion);
+	        }
+	    }
+	    
+	    public List<Notificacion> getNotificaciones() {
+	        if (usuarioActual != null) {
+	            return usuarioActual.getNotificaciones();
+	        }
+	        return new ArrayList<>();
+	    }
+	    
+	    public List<Notificacion> getNotificacionesNoLeidas() {
+	        return getNotificaciones().stream()
+	            .filter(n -> !n.isLeida())
+	            .collect(Collectors.toList());
+	    }
+	    
+	    public void marcarTodasComoLeidas() {
+	        for (Notificacion n : getNotificaciones()) {
+	            n.marcarComoLeida();
+	        }
+	    }	  
+	  ////////////////////////////////////VERIFICACION ALERTAS////////////////////////////
+	    public void verificarAlertas() {
+	        if (usuarioActual == null) return;
+	        
+	        for (Alerta alerta : getAlertasActivas()) {
+	            verificarAlertaIndividual(alerta);
+	        }
+	    }
+	    
+	    private void verificarAlertaIndividual(Alerta alerta) {
+	        double gastoActual = calcularGastoSegunAlerta(alerta);
+	        
+	        if (gastoActual > alerta.getLimite()) {
+	            generarNotificacionAlerta(alerta, gastoActual);
+	        }
+	    }
+	    
+	    private double calcularGastoSegunAlerta(Alerta alerta) {
+	        LocalDate hoy = LocalDate.now();
+	        List<Gasto> gastosFiltrados = filtrarGastosParaAlerta(alerta, hoy);
+	        
+	        return gastosFiltrados.stream()
+	            .mapToDouble(Gasto::getCantidad)
+	            .sum();
+	    }
+	    
+	    private List<Gasto> filtrarGastosParaAlerta(Alerta alerta, LocalDate fechaReferencia) {
+	        List<Gasto> todosGastos = usuarioActual.getGastos();
+	        
+	        if (alerta.getCategoria() != null) {
+	            todosGastos = todosGastos.stream()
+	                .filter(g -> g.getCategoria().equals(alerta.getCategoria()))
+	                .collect(Collectors.toList());
+	        }
+	        
+	        switch (alerta.getTipo()) {
+	            case SEMANAL:
+	                return filtrarGastosSemanaActual(todosGastos, fechaReferencia);
+	            case MENSUAL:
+	                return filtrarGastosMesActual(todosGastos, fechaReferencia);
+	            case CATEGORIA:
+	                // Para alertas de categoría, ya filtramos por categoría arriba
+	                // Puedes añadir lógica adicional si necesitas
+	                return todosGastos;
+	            default:
+	                return todosGastos;
+	        }
+	    }
+	    
+	    private List<Gasto> filtrarGastosSemanaActual(List<Gasto> gastos, LocalDate fechaReferencia) {
+	        int semanaActual = fechaReferencia.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+	        int anioActual = fechaReferencia.getYear();
+	        
+	        return gastos.stream()
+	            .filter(g -> {
+	                LocalDate fechaGasto = g.getFecha();
+	                int semanaGasto = fechaGasto.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
+	                int anioGasto = fechaGasto.getYear();
+	                return semanaGasto == semanaActual && anioGasto == anioActual;
+	            })
+	            .collect(Collectors.toList());
+	    }
+	    
+	    private List<Gasto> filtrarGastosMesActual(List<Gasto> gastos, LocalDate fechaReferencia) {
+	        int mesActual = fechaReferencia.getMonthValue();
+	        int anioActual = fechaReferencia.getYear();
+	        
+	        return gastos.stream()
+	            .filter(g -> {
+	                LocalDate fechaGasto = g.getFecha();
+	                return fechaGasto.getMonthValue() == mesActual && 
+	                       fechaGasto.getYear() == anioActual;
+	            })
+	            .collect(Collectors.toList());
+	    }
+	    
+	    private void generarNotificacionAlerta(Alerta alerta, double gastoActual) {
+	        String mensaje = String.format("ALERTA: Has superado el límite de %.2f€. " +
+	            "Gasto actual: %.2f€. %s%s", 
+	            alerta.getLimite(),
+	            gastoActual,
+	            alerta.getTipo().toString(),
+	            alerta.getCategoria() != null ? " - " + alerta.getCategoria().getNombre() : "");
+	        
+	        agregarNotificacion(mensaje, alerta);
+	        System.out.println("Notificación generada: " + mensaje);
+	    }
+	    
+	    // Método para verificar alertas cada vez que se añade un gasto
+	    public void crearGastoConVerificacion(double cantidad, Categoria categoria, String descripcion) {
+	        crearGasto(cantidad, categoria, descripcion);
+	        verificarAlertas(); // Verificar alertas después de crear un gasto
+	    }
+	    	  
 	  
 	  
-	  
-	  
-	  
-	  
-	  ////////////////////////////////////////////////////////////
+	  //////////////////////////BORRAR CUANDO ESTE LA PERSISTENCIA//////////////////////////////////
 	  public Categoria getCategoriaPorNombre(String nombre) {
 		    return categorias.get(nombre);
 		}

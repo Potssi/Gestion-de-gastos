@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaGestionAlertas">
+   
+   <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+   
+   <Label text="GESTIÓN DE ALERTAS">
+      <font>
+         <Font name="Monospaced Bold" size="20.0" />
+      </font>
+   </Label>
+   
+   <!-- Panel para crear nueva alerta -->
+   <VBox spacing="15" style="-fx-background-color: #f5f5f5; -fx-padding: 15; -fx-border-color: #ddd; -fx-border-radius: 5;">
+      <Label text="Crear Nueva Alerta">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Tipo:" prefWidth="80">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Label>
+         <ComboBox fx:id="comboTipoAlerta" prefWidth="150" />
+      </HBox>
+      
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Límite (€):" prefWidth="80">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Label>
+         <TextField fx:id="txtLimite" prefWidth="150" promptText="Ej: 100.00" />
+      </HBox>
+      
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Categoría:" prefWidth="80">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Label>
+         <ComboBox fx:id="comboCategoriaAlerta" prefWidth="150" promptText="(Opcional)" />
+      </HBox>
+      
+      <Button onAction="#crearAlerta" text="Crear Alerta" style="-fx-font-family: 'Monospaced';">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+   </VBox>
+   
+   <!-- Lista de alertas activas -->
+   <VBox spacing="10" prefWidth="400">
+      <Label text="Alertas Activas">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      <ListView fx:id="listaAlertas" prefHeight="200" />
+   </VBox>
+   
+   <!-- Botones -->
+   <HBox spacing="20">
+      <Button onAction="#verNotificaciones" text="Ver Notificaciones" prefWidth="150">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+      <Button onAction="#cerrar" text="Cerrar" prefWidth="100">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+   </HBox>
+   
+</VBox>

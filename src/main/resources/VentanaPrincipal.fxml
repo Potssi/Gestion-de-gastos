@@ -115,6 +115,13 @@
                <Font name="Monospaced Regular" size="12.0" />
             </font>
          </Button>
+         
+         	<Button fx:id="btnNotificaciones" onAction="#abrirNotificaciones" prefWidth="150" text="Notificaciones (0)">
+			   <font>
+			      <Font name="Monospaced Regular" size="12.0" />
+			   </font>
+			</Button>
+			
          <MenuButton popupSide="TOP" prefHeight="23.0" prefWidth="133.0" text="Configuración">
             <font>
                <Font name="Monospaced Regular" size="12.0" />
@@ -122,6 +129,7 @@
             <items>
                <MenuItem onAction="#abrirCrearCategoria" text="Crear Nueva Categoría" />
                <MenuItem onAction="#gestionarCategorias" text="Gestionar Categorías" />
+               <MenuItem onAction="#abrirGestionAlertas" text="Gestionar Alertas" />
                <MenuItem onAction="#cerrarSesion" text="Cerrar Sesión" />
             </items>
          </MenuButton>

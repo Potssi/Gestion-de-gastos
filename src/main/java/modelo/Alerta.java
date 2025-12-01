@@ -1,21 +1,28 @@
 package modelo;
 
+import java.time.LocalDate;
+
 public class Alerta {
 	
 	private Tipo tipo;
 	private double limite;
 	private Categoria categoria;  //es opcional
 	private boolean activa;
+	private LocalDate fechaCreacion;
 	
 	
 	public Alerta(Tipo tipo, double limite, Categoria categoria) {
-		super();
-		this.tipo = tipo;
-		this.limite = limite;
-		this.categoria = categoria;
-		this.activa = true;
+	      super();
+	      this.tipo = tipo;
+	      this.limite = limite;
+	      this.categoria = categoria;
+	      this.activa = true;
+	      this.fechaCreacion = LocalDate.now();
 	}
-
+	
+	public Alerta(Tipo tipo, double limite) {
+        this(tipo, limite, null);
+    }
 
 	public Tipo getTipo() {
 		return tipo;
@@ -53,14 +60,25 @@ public class Alerta {
 
 
 	public void setActiva(boolean activa) {
-		this.activa = true;
+		this.activa = activa;
 	}
 	
 	public void setNoActiva(boolean activa) {
 		this.activa = false;
 	}
 	
-	
+	public LocalDate getFechaCreacion() {
+	    return fechaCreacion;
+	}
+	    
+	public String getDescripcion() {
+        String desc = String.format("Límite: %.2f€ - %s", limite, tipo.toString());
+        if (categoria != null) {
+            desc += " - " + categoria.getNombre();
+        }
+        desc += " - " + (activa ? "ACTIVA" : "INACTIVA");
+        return desc;
+    }
 	
 	
 

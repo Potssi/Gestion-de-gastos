@@ -8,6 +8,7 @@ public class Usuario {
 	private String password;
 	private LinkedList<Gasto> gastos;
 	private LinkedList<Alerta> alertas;
+	private LinkedList<Notificacion> notificaciones;
 	private LinkedList<CuentaGasto> cuentas;
 	private boolean premium;
 	
@@ -17,6 +18,7 @@ public class Usuario {
 		this.password = password;
 		this.gastos = new LinkedList<Gasto>();
 		this.alertas = new LinkedList<Alerta>();
+		this.notificaciones = new LinkedList<Notificacion>(); 
 		this.cuentas = new LinkedList<CuentaGasto>();
 		this.premium = false;
 	}
@@ -69,6 +71,13 @@ public class Usuario {
 		this.premium = true;
 	}
 	
+	public LinkedList<Notificacion> getNotificaciones() {
+	   return notificaciones;
+	}
+
+	public void setNotificaciones(LinkedList<Notificacion> notificaciones) {
+	    this.notificaciones = notificaciones;
+	}
 	
 	public boolean validarPasswd(String passwd) {
 		boolean res = false;
@@ -76,6 +85,20 @@ public class Usuario {
 			res = true;
 		return res;
 	}
+	
+	public void agregarNotificacion(Notificacion notificacion) {
+        this.notificaciones.addFirst(notificacion); // Agregar al inicio (más reciente primero)
+    }
+    
+    public int getNotificacionesNoLeidas() {
+        int count = 0;
+        for (Notificacion n : notificaciones) {
+            if (!n.isLeida()) {
+                count++;
+            }
+        }
+        return count;
+    }
 	
 	
 	
