@@ -10,6 +10,7 @@
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -43,18 +44,21 @@
       <VBox alignment="CENTER" spacing="15">
          <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
          
-         <!-- Gráfico de Barras -->
-         <BarChart fx:id="barChart" visible="true" prefWidth="600" prefHeight="400">
-            <xAxis>
-               <CategoryAxis label="Categorías" />
-            </xAxis>
-            <yAxis>
-               <NumberAxis label="Cantidad (€)" />
-            </yAxis>
-         </BarChart>
-         
-         <!-- Gráfico Circular -->
-         <PieChart fx:id="pieChart" visible="false" prefWidth="500" prefHeight="400" />
+         <!-- StackPane para superponer gráficos en la misma posición -->
+         <StackPane fx:id="stackPaneGraficos" prefWidth="600" prefHeight="400">
+            <!-- Gráfico de Barras -->
+            <BarChart fx:id="barChart" visible="true">
+               <xAxis>
+                  <CategoryAxis label="Categorías" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis label="Cantidad (€)" />
+               </yAxis>
+            </BarChart>
+            
+            <!-- Gráfico Circular -->
+            <PieChart fx:id="pieChart" visible="false" />
+         </StackPane>
          
          <!-- Información resumen -->
          <VBox spacing="5" alignment="CENTER_LEFT">

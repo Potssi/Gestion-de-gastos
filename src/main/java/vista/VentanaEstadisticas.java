@@ -12,6 +12,8 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import modelo.Gasto;
 
@@ -41,6 +43,9 @@ public class VentanaEstadisticas {
     
     @FXML
     private ToggleButton toggleCircular;
+    
+    @FXML
+    private StackPane stackPaneGraficos;
 
     private Controlador controlador;
     private Map<String, Double> gastosPorCategoria;
@@ -105,12 +110,18 @@ public class VentanaEstadisticas {
         
         // Configurar gráfico circular
         configurarGraficoCircular();
+        
+        // Ajustar tamaño del StackPane para que ambos gráficos ocupen el mismo espacio
+        ajustarTamanioGraficos();
     }
 
     private void configurarGraficoBarras() {
         barChart.getData().clear();
         barChart.setTitle("Distribución de Gastos por Categoría");
         barChart.setLegendVisible(false);
+        
+        // Título en Monospaced
+        barChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
         
         // Aplicar estilo Monospaced a los ejes
         CategoryAxis xAxis = (CategoryAxis) barChart.getXAxis();
@@ -142,23 +153,63 @@ public class VentanaEstadisticas {
         pieChart.setTitle("Distribución de Gastos por Categoría");
         pieChart.setLabelsVisible(true);
         
+        // Título en Monospaced
+        pieChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
+        
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
         
         for (Map.Entry<String, Double> entry : gastosPorCategoria.entrySet()) {
-            pieChartData.add(new PieChart.Data(
-                String.format("%s (%.2f€)", entry.getKey(), entry.getValue()), 
+            PieChart.Data data = new PieChart.Data(
+                String.format("%s (%.1f€)", entry.getKey(), entry.getValue()), 
                 entry.getValue()
-            ));
+            );
+            pieChartData.add(data);
         }
         
         pieChart.setData(pieChartData);
         
-        // Personalizar colores
+        // Configurar etiquetas en Monospaced
+        pieChart.setLabelLineLength(10);
+        
+        // Personalizar colores y añadir tooltips
         int colorIndex = 0;
         for (PieChart.Data data : pieChartData) {
-            data.getNode().setStyle("-fx-pie-color: " + obtenerColor(colorIndex) + ";");
+            final int index = colorIndex;
+            data.getNode().setStyle("-fx-pie-color: " + obtenerColor(index) + ";");
+            
+            // Añadir tooltip
+            data.getNode().setOnMouseEntered(event -> {
+                double porcentaje = (data.getPieValue() / getTotalGastos()) * 100;
+                javafx.scene.control.Tooltip tooltip = new javafx.scene.control.Tooltip(
+                    String.format("%s\n%.2f€ (%.1f%%)", 
+                        data.getName().split("\\(")[0].trim(),
+                        data.getPieValue(),
+                        porcentaje)
+                );
+                tooltip.setFont(Font.font("Monospaced", 12));
+                javafx.scene.control.Tooltip.install(data.getNode(), tooltip);
+            });
             colorIndex++;
         }
+        
+        // Asegurar que las etiquetas usen Monospaced
+        for (javafx.scene.Node node : pieChart.lookupAll(".chart-pie-label")) {
+            if (node instanceof javafx.scene.control.Label) {
+                ((javafx.scene.control.Label) node).setFont(Font.font("Monospaced", 10));
+            }
+        }
+    }
+
+    private double getTotalGastos() {
+        return gastosPorCategoria.values().stream().mapToDouble(Double::doubleValue).sum();
+    }
+
+    private void ajustarTamanioGraficos() {
+        // Ajustar ambos gráficos al mismo tamaño que el StackPane
+        barChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty());
+        barChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty());
+        pieChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty());
+        pieChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty());
     }
 
     @FXML
