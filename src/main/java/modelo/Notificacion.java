@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import alerta.Alerta;
+
 public class Notificacion {
     private String mensaje;
     private LocalDateTime fecha;

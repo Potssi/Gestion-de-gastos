@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import modelo.Alerta;
+import alerta.Alerta;
 import modelo.Categoria;
 import modelo.Gasto;
 import modelo.Notificacion;
@@ -129,7 +129,10 @@ public class Controlador {
 	  //////////////////////////MODIFICAR GASTOS///////////////////////////////////////  
 	  public boolean borrarGasto(Gasto gasto) {
 	      if (usuarioActual != null) {
-	          return usuarioActual.getGastos().remove(gasto);
+	    	  usuarioActual.getGastos().remove(gasto);
+	    	  verificarAlertas();
+	    	  return true;
+	          
 	      }
 	      return false;
 	  }
@@ -139,6 +142,7 @@ public class Controlador {
 	          int index = usuarioActual.getGastos().indexOf(gastoOriginal);
 	          if (index != -1) {
 	              usuarioActual.getGastos().set(index, gastoActualizado);
+	              verificarAlertas();
 	              return true;
 	          }
 	      }
@@ -206,86 +210,22 @@ public class Controlador {
 	    public void verificarAlertas() {
 	        if (usuarioActual == null) return;
 	        
-	        for (Alerta alerta : getAlertasActivas()) {
-	            verificarAlertaIndividual(alerta);
+	        List<Gasto> gastos = usuarioActual.getGastos();
+	        List<Alerta> alertasActivas = getAlertasActivas();
+	        
+	        for (Alerta alerta : alertasActivas) {
+	            verificarAlertaIndividual(alerta, gastos);
 	        }
 	    }
 	    
-	    private void verificarAlertaIndividual(Alerta alerta) {
-	        double gastoActual = calcularGastoSegunAlerta(alerta);
-	        
-	        if (gastoActual > alerta.getLimite()) {
-	            generarNotificacionAlerta(alerta, gastoActual);
+	    private void verificarAlertaIndividual(Alerta alerta, List<Gasto> gastos) {
+	        if (alerta.estaSuperada(gastos)) {
+	            generarNotificacionAlerta(alerta, gastos);
 	        }
 	    }
 	    
-	    private double calcularGastoSegunAlerta(Alerta alerta) {
-	        LocalDate hoy = LocalDate.now();
-	        List<Gasto> gastosFiltrados = filtrarGastosParaAlerta(alerta, hoy);
-	        
-	        return gastosFiltrados.stream()
-	            .mapToDouble(Gasto::getCantidad)
-	            .sum();
-	    }
-	    
-	    private List<Gasto> filtrarGastosParaAlerta(Alerta alerta, LocalDate fechaReferencia) {
-	        List<Gasto> todosGastos = usuarioActual.getGastos();
-	        
-	        if (alerta.getCategoria() != null) {
-	            todosGastos = todosGastos.stream()
-	                .filter(g -> g.getCategoria().equals(alerta.getCategoria()))
-	                .collect(Collectors.toList());
-	        }
-	        
-	        switch (alerta.getTipo()) {
-	            case SEMANAL:
-	                return filtrarGastosSemanaActual(todosGastos, fechaReferencia);
-	            case MENSUAL:
-	                return filtrarGastosMesActual(todosGastos, fechaReferencia);
-	            case CATEGORIA:
-	                // Para alertas de categoría, ya filtramos por categoría arriba
-	                // Puedes añadir lógica adicional si necesitas
-	                return todosGastos;
-	            default:
-	                return todosGastos;
-	        }
-	    }
-	    
-	    private List<Gasto> filtrarGastosSemanaActual(List<Gasto> gastos, LocalDate fechaReferencia) {
-	        int semanaActual = fechaReferencia.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
-	        int anioActual = fechaReferencia.getYear();
-	        
-	        return gastos.stream()
-	            .filter(g -> {
-	                LocalDate fechaGasto = g.getFecha();
-	                int semanaGasto = fechaGasto.get(WeekFields.of(Locale.getDefault()).weekOfWeekBasedYear());
-	                int anioGasto = fechaGasto.getYear();
-	                return semanaGasto == semanaActual && anioGasto == anioActual;
-	            })
-	            .collect(Collectors.toList());
-	    }
-	    
-	    private List<Gasto> filtrarGastosMesActual(List<Gasto> gastos, LocalDate fechaReferencia) {
-	        int mesActual = fechaReferencia.getMonthValue();
-	        int anioActual = fechaReferencia.getYear();
-	        
-	        return gastos.stream()
-	            .filter(g -> {
-	                LocalDate fechaGasto = g.getFecha();
-	                return fechaGasto.getMonthValue() == mesActual && 
-	                       fechaGasto.getYear() == anioActual;
-	            })
-	            .collect(Collectors.toList());
-	    }
-	    
-	    private void generarNotificacionAlerta(Alerta alerta, double gastoActual) {
-	        String mensaje = String.format("ALERTA: Has superado el límite de %.2f€. " +
-	            "Gasto actual: %.2f€. %s%s", 
-	            alerta.getLimite(),
-	            gastoActual,
-	            alerta.getTipo().toString(),
-	            alerta.getCategoria() != null ? " - " + alerta.getCategoria().getNombre() : "");
-	        
+	    private void generarNotificacionAlerta(Alerta alerta, List<Gasto> gastos) {
+	        String mensaje = alerta.getMensajeNotificacion(gastos);
 	        agregarNotificacion(mensaje, alerta);
 	        System.out.println("Notificación generada: " + mensaje);
 	    }

@@ -2,6 +2,8 @@ package modelo;
 
 import java.util.LinkedList;
 
+import alerta.Alerta;
+
 public class Usuario {
 	
 	private String nombre;

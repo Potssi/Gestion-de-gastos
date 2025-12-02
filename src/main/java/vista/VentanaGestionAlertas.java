@@ -1,5 +1,6 @@
 package vista;
 
+import alerta.Alerta;
 import controlador.Controlador;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,7 +10,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import modelo.Alerta;
 import modelo.Categoria;
 import modelo.Tipo;
 

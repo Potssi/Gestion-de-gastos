@@ -1,5 +1,6 @@
 package vista;
 
+import alerta.Alerta;
 import controlador.Controlador;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -8,7 +9,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import modelo.Alerta;
 
 public class AlertaListCell extends ListCell<Alerta> {
     private final HBox content;
@@ -54,7 +54,7 @@ public class AlertaListCell extends ListCell<Alerta> {
                 " - " + alerta.getCategoria().getNombre() : "";
             
             String item = String.format("%.2f€ - %s%s", 
-                alerta.getLimite(),
+                alerta.getLimite(),/////////////////////////////////////////////////////////////////////////////////////controlador
                 alerta.getTipo().toString(),
                 categoria);
             
