@@ -350,10 +350,6 @@ public class VentanaPrincipal {
         }
     }
     
-    @FXML
-    private void gestionarCategorias() {
-        mostrarAlerta("En desarrollo", "La gestión de categorías estará disponible pronto", Alert.AlertType.INFORMATION);
-    }
     
     ///////////////////////////NOTIFICACIONES///////////////////////////////
 

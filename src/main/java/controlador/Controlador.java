@@ -316,10 +316,7 @@ public class Controlador {
 	        // También agregar el gasto a la lista general del usuario
 	        usuarioActual.getGastos().add(gasto);
 	        
-	        System.out.println("Gasto agregado a cuenta compartida: " + cantidad + "€ pagado por " + nombrePagador);
-	        
-	        // Verificar alertas después de añadir el gasto
-	        verificarAlertas();
+	        System.out.println("Gasto agregado a cuenta compartida: " + cantidad + "€ pagado por " + nombrePagador);	        	        
 	        
 	        return true;
 	    }

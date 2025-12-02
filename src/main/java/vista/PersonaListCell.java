@@ -61,7 +61,7 @@ public class PersonaListCell extends ListCell<String> {
             txtPorcentaje = null;
         }
         
-        btnEliminar = new Button("X");
+        btnEliminar = new Button("Eliminar");
         btnEliminar.setStyle("-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-family: 'Monospaced'; -fx-font-size: 10px; -fx-min-width: 30px; -fx-max-height: 20px;");
         
         if (esModoProporcional && txtPorcentaje != null) {
