@@ -130,6 +130,8 @@
                <MenuItem onAction="#abrirCrearCategoria" text="Crear Nueva Categoría" />
                <MenuItem onAction="#gestionarCategorias" text="Gestionar Categorías" />
                <MenuItem onAction="#abrirGestionAlertas" text="Gestionar Alertas" />
+               <MenuItem onAction="#abrirGestionCuentas" text="Gestionar Cuentas" />
+			   <MenuItem onAction="#abrirCrearCuenta" text="Crear Cuenta Compartida" />
                <MenuItem onAction="#cerrarSesion" text="Cerrar Sesión" />
             </items>
          </MenuButton>

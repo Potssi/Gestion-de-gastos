@@ -416,6 +416,41 @@ public class VentanaPrincipal {
         controlador.verificarAlertas();
         actualizarContadorNotificaciones();
     }
+    //////////////////////////////////////CUENTAS////////////////////////////////////////////////
+    @FXML
+    private void abrirGestionCuentas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaGestionCuentas.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Gestión de Cuentas Compartidas");
+            stage.setScene(new Scene(root, 650, 750));
+            stage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de gestión de cuentas", Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    private void abrirCrearCuenta() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaCrearCuenta.fxml"));
+            Parent root = loader.load();
+            
+            Stage stage = new Stage();
+            stage.setTitle("Crear Cuenta Compartida");
+            stage.setScene(new Scene(root, 550, 650));
+            stage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana para crear cuenta", Alert.AlertType.ERROR);
+        }
+    }
+    
     
     //////////////////////////////////////////CERRAR SESION/////////////////////////////////////////
     

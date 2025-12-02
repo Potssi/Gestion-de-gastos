@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="700" prefWidth="600" spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaGestionCuentas">
+   
+   <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+   
+   <Label text="GESTIÓN DE CUENTAS COMPARTIDAS">
+      <font>
+         <Font name="Monospaced Bold" size="20.0" />
+      </font>
+   </Label>
+   
+   <!-- Lista de cuentas -->
+   <VBox prefWidth="550" spacing="10">
+      <Label text="Tus cuentas compartidas:">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      <ListView fx:id="listaCuentas" prefHeight="300" />
+   </VBox>
+   
+   <!-- Panel de información de cuenta seleccionada -->
+   <VBox fx:id="panelInfoCuenta" prefWidth="550" spacing="15" style="-fx-background-color: #f5f5f5; -fx-padding: 15; -fx-border-color: #4CAF50; -fx-border-radius: 5;" visible="false">
+      <Label fx:id="lblTituloCuenta" style="-fx-font-weight: bold;" text="INFORMACIÓN DE CUENTA">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      
+      <TextArea fx:id="txtInfoCuenta" editable="false" prefHeight="200" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" wrapText="true" />
+      
+      <HBox spacing="10">
+         <Button fx:id="btnAgregarGasto" onAction="#agregarGastoACuenta" prefWidth="120" text="Agregar Gasto">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Button>
+         <Button fx:id="btnVerGastos" onAction="#verGastosCuenta" prefWidth="120" text="Ver Gastos">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Button>
+         <Button fx:id="btnEliminarCuenta" onAction="#eliminarCuenta" prefHeight="23.0" prefWidth="170.0" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Eliminar Cuenta">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Button>
+      </HBox>
+   </VBox>
+   
+   <!-- Botones -->
+   <HBox spacing="20">
+      <Button onAction="#crearNuevaCuenta" prefWidth="150" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Nueva Cuenta">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+      <Button onAction="#cerrar" prefWidth="100" text="Cerrar">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+   </HBox>
+   
+</VBox>

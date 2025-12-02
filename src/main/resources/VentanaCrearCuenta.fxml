@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20" prefWidth="500" prefHeight="600" 
+      xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="vista.VentanaCrearCuenta">
+   
+   <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+   
+   <Label text="CREAR CUENTA COMPARTIDA">
+      <font>
+         <Font name="Monospaced Bold" size="20.0" />
+      </font>
+   </Label>
+   
+   <!-- Tipo de cuenta -->
+   <VBox spacing="10">
+      <Label text="Tipo de cuenta:">
+         <font>
+            <Font name="Monospaced Bold" size="12.0" />
+         </font>
+      </Label>
+      <HBox spacing="20">
+         <RadioButton fx:id="radioEquitativa" text="Equitativa" selected="true">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </RadioButton>
+         <RadioButton fx:id="radioProporcional" text="Proporcional">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </RadioButton>
+      </HBox>
+   </VBox>
+   
+   <!-- Nombre de la cuenta -->
+   <VBox spacing="5">
+      <Label text="Nombre de la cuenta:">
+         <font>
+            <Font name="Monospaced Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtNombreCuenta" prefWidth="300" 
+                 promptText="Ej: Vacaciones, Piso compartido..." 
+                 style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" />
+   </VBox>
+   
+   <!-- Panel para agregar personas -->
+   <VBox spacing="10" style="-fx-background-color: #f5f5f5; -fx-padding: 15; -fx-border-color: #ddd; -fx-border-radius: 5;">
+      <Label text="AGREGAR PERSONAS">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <TextField fx:id="txtNombrePersona" prefWidth="200" promptText="Nombre de persona..."
+                    style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" />
+         <Button onAction="#agregarPersona" text="Agregar" style="-fx-font-family: 'Monospaced';">
+            <font>
+               <Font name="Monospaced Regular" size="12.0" />
+            </font>
+         </Button>
+      </HBox>
+      
+      <!-- Lista de personas -->
+      <Label text="Personas en la cuenta:" style="-fx-font-weight: bold;">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Label>
+      <ListView fx:id="listaPersonas" prefHeight="180" />
+   </VBox>
+   
+   <!-- Panel para porcentajes (solo visible para proporcional) -->
+   <VBox fx:id="panelPorcentajes" spacing="10" visible="false" 
+         style="-fx-background-color: #f0f8ff; -fx-padding: 15; -fx-border-color: #add8e6; -fx-border-radius: 5;">
+      <Label text="DISTRIBUCIÓN DE PORCENTAJES">
+         <font>
+            <Font name="Monospaced Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label text="Para cada persona, ingresa el porcentaje en el campo correspondiente:" 
+             style="-fx-text-fill: #666;" wrapText="true">
+         <font>
+            <Font name="Monospaced Regular" size="11.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblTotalPorcentaje" text="Total: 0%" style="-fx-font-weight: bold;">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Label>
+   </VBox>
+   
+   <!-- Botones -->
+   <HBox spacing="20">
+      <Button onAction="#crearCuenta" text="Crear Cuenta" prefWidth="150" 
+              style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-family: 'Monospaced';">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+      <Button onAction="#cancelar" text="Cancelar" prefWidth="100" 
+              style="-fx-font-family: 'Monospaced';">
+         <font>
+            <Font name="Monospaced Regular" size="12.0" />
+         </font>
+      </Button>
+   </HBox>
+   
+</VBox>

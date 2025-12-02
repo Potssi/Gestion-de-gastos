@@ -1,6 +1,7 @@
 package modelo;
 
 import java.util.LinkedList;
+import java.util.List;
 
 import alerta.Alerta;
 
@@ -103,7 +104,32 @@ public class Usuario {
     }
 	
 	
-	
+    public void agregarCuenta(CuentaGasto cuenta) {
+        this.cuentas.add(cuenta);
+    }
+    
+    public boolean eliminarCuenta(CuentaGasto cuenta) {
+        return this.cuentas.remove(cuenta);
+    }
+    
+    public CuentaGasto getCuentaPorNombre(String nombre) {
+        return cuentas.stream()
+            .filter(c -> c.getNombre().equals(nombre))
+            .findFirst()
+            .orElse(null);
+    }
+    
+    public List<Gasto> getGastosPersonales() {
+        return gastos.stream()
+            .filter(g -> !g.esGastoCompartido())
+            .collect(java.util.stream.Collectors.toList());
+    }
+    
+    public List<Gasto> getGastosCompartidos() {
+        return gastos.stream()
+            .filter(Gasto::esGastoCompartido)
+            .collect(java.util.stream.Collectors.toList());
+    }
 	
 
 }

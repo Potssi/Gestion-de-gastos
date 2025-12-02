@@ -12,8 +12,12 @@ import java.util.stream.Collectors;
 
 import alerta.Alerta;
 import modelo.Categoria;
+import modelo.CuentaEquitativa;
+import modelo.CuentaGasto;
+import modelo.CuentaProporcional;
 import modelo.Gasto;
 import modelo.Notificacion;
+import modelo.Persona;
 import modelo.Tipo;
 import modelo.Usuario;
 
@@ -83,7 +87,7 @@ public class Controlador {
 	            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
 	            
 	        }
-	    }
+	    }	 	  
 	 
 	 public Map<String, Categoria> getCategorias() {
 	        return categorias;
@@ -243,8 +247,144 @@ public class Controlador {
 	        crearGasto(cantidad, categoria, descripcion);
 	        verificarAlertas(); // Verificar alertas después de crear un gasto
 	    }
-	    	  
-	  
+	    
+	    
+	    ///////////////////////////////////CUENTASS///////////////////////////////////////
+	    
+	    public CuentaEquitativa crearCuentaEquitativa(String nombre, List<String> nombresPersonas) {
+	        if (usuarioActual == null) return null;
+	        
+	        CuentaEquitativa cuenta = new CuentaEquitativa(nombre);
+	        
+	        // Crear y agregar personas
+	        for (String nombrePersona : nombresPersonas) {
+	            Persona persona = new Persona(nombrePersona, 0.0);
+	            cuenta.agregarPersona(persona);
+	        }
+	        
+	        usuarioActual.agregarCuenta(cuenta);
+	        System.out.println("Cuenta equitativa creada: " + nombre + " con " + nombresPersonas.size() + " personas");
+	        return cuenta;
+	    }
+	    
+	    public CuentaProporcional crearCuentaProporcional(String nombre, Map<String, Double> porcentajes) {
+	        if (usuarioActual == null) return null;
+	        
+	        CuentaProporcional cuenta = new CuentaProporcional(nombre);
+	        
+	        // Crear personas y mapear porcentajes
+	        Map<Persona, Double> porcentajesPersonas = new HashMap<>();
+	        for (Map.Entry<String, Double> entry : porcentajes.entrySet()) {
+	            Persona persona = new Persona(entry.getKey(), 0.0);
+	            cuenta.agregarPersona(persona);
+	            porcentajesPersonas.put(persona, entry.getValue());
+	        }
+	        
+	        // Establecer porcentajes
+	        if (cuenta.establecerPorcentajes(porcentajesPersonas)) {
+	            usuarioActual.agregarCuenta(cuenta);
+	            System.out.println("Cuenta proporcional creada: " + nombre);
+	            return cuenta;
+	        } else {
+	            System.out.println("Error: Los porcentajes no suman 100%");
+	            return null;
+	        }
+	    }
+	    
+	    public boolean agregarGastoACuenta(double cantidad, Categoria categoria, String descripcion, 
+	                                      String nombreCuenta, String nombrePagador) {
+	        if (usuarioActual == null) return false;
+	        
+	        CuentaGasto cuenta = usuarioActual.getCuentaPorNombre(nombreCuenta);
+	        if (cuenta == null) {
+	            System.out.println("Error: Cuenta no encontrada");
+	            return false;
+	        }
+	        
+	        Persona pagador = cuenta.getPersonaPorNombre(nombrePagador);
+	        if (pagador == null) {
+	            System.out.println("Error: Persona no encontrada en la cuenta");
+	            return false;
+	        }
+	        
+	        // Crear el gasto
+	        Gasto gasto = new Gasto(cantidad, categoria, descripcion, pagador, cuenta);
+	        
+	        // Agregar el gasto a la cuenta
+	        cuenta.agregarGasto(gasto, pagador);
+	        
+	        // También agregar el gasto a la lista general del usuario
+	        usuarioActual.getGastos().add(gasto);
+	        
+	        System.out.println("Gasto agregado a cuenta compartida: " + cantidad + "€ pagado por " + nombrePagador);
+	        
+	        // Verificar alertas después de añadir el gasto
+	        verificarAlertas();
+	        
+	        return true;
+	    }
+	    
+	    public List<CuentaGasto> getCuentas() {
+	        if (usuarioActual != null) {
+	            return usuarioActual.getCuentas();
+	        }
+	        return new ArrayList<>();
+	    }
+	    
+	    public List<Persona> getPersonasDeCuenta(String nombreCuenta) {
+	        CuentaGasto cuenta = usuarioActual != null ? 
+	            usuarioActual.getCuentaPorNombre(nombreCuenta) : null;
+	        
+	        if (cuenta != null) {
+	            return cuenta.getPersonas();
+	        }
+	        return new ArrayList<>();
+	    }
+	    
+	    public String getResumenCuenta(String nombreCuenta) {
+	        CuentaGasto cuenta = usuarioActual != null ? 
+	            usuarioActual.getCuentaPorNombre(nombreCuenta) : null;
+	        
+	        if (cuenta == null) {
+	            return "Cuenta no encontrada";
+	        }
+	        
+	        StringBuilder sb = new StringBuilder();
+	        sb.append("=== RESUMEN CUENTA: ").append(cuenta.getNombre()).append(" ===\n");
+	        sb.append("Tipo: ").append(cuenta.getTipo()).append("\n");
+	        sb.append("Total gastado: ").append(String.format("%.2f", cuenta.getTotalGastado())).append("€\n");
+	        sb.append("Número de gastos: ").append(cuenta.getGastos().size()).append("\n");
+	        sb.append("\n=== SALDOS ===\n");
+	        
+	        for (Persona persona : cuenta.getPersonas()) {
+	            String saldoFormato = String.format("%.2f", persona.getSaldo());
+	            String estado = persona.getSaldo() > 0 ? " (DEBEN)" : persona.getSaldo() < 0 ? " (DEBE)" : " (A PUNTO)";
+	            sb.append(String.format("- %s: %s€%s\n", persona.getNombre(), saldoFormato, estado));
+	        }
+	        
+	        // Información específica según el tipo
+	        if (cuenta instanceof CuentaEquitativa) {
+	            sb.append("\n").append(((CuentaEquitativa) cuenta).getInformacionDistribucion());
+	        } else if (cuenta instanceof CuentaProporcional) {
+	            sb.append("\n").append(((CuentaProporcional) cuenta).getInformacionDistribucion());
+	        }
+	        
+	        return sb.toString();
+	    }
+	    
+	    public boolean eliminarCuenta(String nombreCuenta) {
+	        if (usuarioActual == null) return false;
+	        
+	        CuentaGasto cuenta = usuarioActual.getCuentaPorNombre(nombreCuenta);
+	        if (cuenta != null) {
+	            // También debemos eliminar los gastos de esta cuenta de la lista general
+	            usuarioActual.getGastos().removeAll(cuenta.getGastos());
+	            return usuarioActual.eliminarCuenta(cuenta);
+	        }
+	        return false;
+	    }
+	    
+
 	  
 	  //////////////////////////BORRAR CUANDO ESTE LA PERSISTENCIA//////////////////////////////////
 	  public Categoria getCategoriaPorNombre(String nombre) {
