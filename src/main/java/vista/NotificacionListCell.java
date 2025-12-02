@@ -1,5 +1,6 @@
 package vista;
 
+import controlador.Controlador;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
@@ -12,6 +13,7 @@ public class NotificacionListCell extends ListCell<Notificacion> {
     private final HBox content;
     private final Text notificacionInfo;
     private final Button btnMarcarLeida;
+    private Controlador controlador;
 
     public NotificacionListCell() {
         content = new HBox();
@@ -57,7 +59,7 @@ public class NotificacionListCell extends ListCell<Notificacion> {
                 
                 // Configurar acción para marcar como leída
                 btnMarcarLeida.setOnAction(e -> {
-                    notificacion.marcarComoLeida();/////////////////////////////////////////////////////////////////CONTROLADOR
+                    controlador.marcarComoLeida(notificacion);
                     updateItem(notificacion, false); // Actualizar la visualización
                 });
             }

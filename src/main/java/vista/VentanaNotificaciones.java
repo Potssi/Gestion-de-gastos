@@ -74,7 +74,7 @@ public class VentanaNotificaciones {
     private void marcarTodasComoLeidas() {
         for (Notificacion notificacion : notificacionesObservableList) {
             if (!notificacion.isLeida()) {
-                notificacion.marcarComoLeida();
+                controlador.marcarComoLeida(notificacion);
             }
         }
         

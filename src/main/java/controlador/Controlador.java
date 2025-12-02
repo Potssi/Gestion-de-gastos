@@ -168,18 +168,24 @@ public class Controlador {
 	        }
 	    }
 	    
-	    public List<Alerta> getAlertas() {
-	        if (usuarioActual != null) {
-	            return usuarioActual.getAlertas();
-	        }
-	        return new ArrayList<>();
-	    }
+	  public List<Alerta> getAlertas() {
+		  if (usuarioActual != null) {
+			  return usuarioActual.getAlertas();
+			  }
+		  return new ArrayList<>();
+		  
+	  }
 	    
-	    public List<Alerta> getAlertasActivas() {
-	        return getAlertas().stream()
-	            .filter(Alerta::isActiva)
-	            .collect(Collectors.toList());
+	  public List<Alerta> getAlertasActivas() {
+		  return getAlertas().stream()
+				  .filter(Alerta::isActiva)
+				  .collect(Collectors.toList());
 	    }
+	   
+	  public void setActiva (Alerta alerta) {
+		  alerta.setActiva(!alerta.isActiva());
+	  }
+	    
 	  ///////////////////////////NOTIFICACIONES///////////////////////////////
 	    public void agregarNotificacion(String mensaje, Alerta alerta) {
 	        if (usuarioActual != null) {
@@ -205,7 +211,11 @@ public class Controlador {
 	        for (Notificacion n : getNotificaciones()) {
 	            n.marcarComoLeida();
 	        }
-	    }	  
+	    }
+	    
+	    public void marcarComoLeida(Notificacion notificacion) {
+	    	notificacion.marcarComoLeida();
+	    }
 	  ////////////////////////////////////VERIFICACION ALERTAS////////////////////////////
 	    public void verificarAlertas() {
 	        if (usuarioActual == null) return;

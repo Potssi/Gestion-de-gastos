@@ -54,7 +54,7 @@ public class AlertaListCell extends ListCell<Alerta> {
                 " - " + alerta.getCategoria().getNombre() : "";
             
             String item = String.format("%.2f€ - %s%s", 
-                alerta.getLimite(),/////////////////////////////////////////////////////////////////////////////////////controlador
+                alerta.getLimite(),
                 alerta.getTipo().toString(),
                 categoria);
             
@@ -97,7 +97,7 @@ public class AlertaListCell extends ListCell<Alerta> {
     }
     
     private void toggleAlerta(Alerta alerta) {
-        alerta.setActiva(!alerta.isActiva());
+        controlador.setActiva(alerta);
         
         // Actualizar visualización
         actualizarBotonToggle(alerta);

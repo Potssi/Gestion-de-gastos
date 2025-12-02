@@ -77,8 +77,7 @@ public class VentanaEstadisticas {
             String categoria = gasto.getCategoria().getNombre();
             double cantidad = gasto.getCantidad();
             
-            gastosPorCategoria.put(categoria, 
-                gastosPorCategoria.getOrDefault(categoria, 0.0) + cantidad);
+            gastosPorCategoria.put(categoria, gastosPorCategoria.getOrDefault(categoria, 0.0) + cantidad);
         }
         
         // Calcular total
