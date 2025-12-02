@@ -55,7 +55,7 @@ public class VentanaGestionAlertas {
         categorias.add("(Ninguna)"); // Opción para alerta general
         categorias.addAll(controlador.getCategorias().keySet());
         comboCategoriaAlerta.setItems(categorias);
-        comboCategoriaAlerta.setValue("(Ninguna)");
+        comboCategoriaAlerta.setValue("(Todas)");
     }
     
     public void cargarAlertas() {

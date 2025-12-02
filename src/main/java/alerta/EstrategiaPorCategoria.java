@@ -10,7 +10,9 @@ public class EstrategiaPorCategoria implements EstrategiaVerificacionAlerta {
     @Override
     public double calcularGasto(List<Gasto> gastos, Alerta alerta) {
         if (alerta.getCategoria() == null) {
-            return 0.0;
+        	return gastos.stream()
+                    .mapToDouble(Gasto::getCantidad)
+                    .sum();
         }
         
         List<Gasto> gastosFiltrados = gastos.stream()

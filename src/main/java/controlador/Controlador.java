@@ -129,8 +129,7 @@ public class Controlador {
 	  //////////////////////////MODIFICAR GASTOS///////////////////////////////////////  
 	  public boolean borrarGasto(Gasto gasto) {
 	      if (usuarioActual != null) {
-	    	  usuarioActual.getGastos().remove(gasto);
-	    	  verificarAlertas();
+	    	  usuarioActual.getGastos().remove(gasto);    	
 	    	  return true;
 	          
 	      }
@@ -141,8 +140,7 @@ public class Controlador {
 	      if (usuarioActual != null) {
 	          int index = usuarioActual.getGastos().indexOf(gastoOriginal);
 	          if (index != -1) {
-	              usuarioActual.getGastos().set(index, gastoActualizado);
-	              verificarAlertas();
+	              usuarioActual.getGastos().set(index, gastoActualizado);	           
 	              return true;
 	          }
 	      }

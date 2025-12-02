@@ -1,6 +1,7 @@
 package vista;
 
 import controlador.Controlador;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
@@ -14,8 +15,11 @@ public class NotificacionListCell extends ListCell<Notificacion> {
     private final Text notificacionInfo;
     private final Button btnMarcarLeida;
     private Controlador controlador;
+    
 
     public NotificacionListCell() {
+    	 this.controlador = Controlador.getInstancia();
+    	
         content = new HBox();
         content.setSpacing(10);
         content.setStyle("-fx-alignment: center-left; -fx-padding: 5;");
