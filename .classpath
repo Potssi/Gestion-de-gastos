@@ -14,15 +14,15 @@
 	</classpathentry>
 	<classpathentry kind="src" output="target/test-classes" path="src/test/java">
 		<attributes>
+			<attribute name="test" value="true"/>
 			<attribute name="optional" value="true"/>
 			<attribute name="maven.pomderived" value="true"/>
-			<attribute name="test" value="true"/>
 		</attributes>
 	</classpathentry>
 	<classpathentry excluding="**" kind="src" output="target/test-classes" path="src/test/resources">
 		<attributes>
-			<attribute name="maven.pomderived" value="true"/>
 			<attribute name="test" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
 			<attribute name="optional" value="true"/>
 		</attributes>
 	</classpathentry>
@@ -34,6 +34,19 @@
 	<classpathentry kind="con" path="org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER">
 		<attributes>
 			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/Users/usuario/Desktop/uni/tercero_asignaturas/TDS/ServidorPersistenciaH2/ServidorPersistenciaH2/DriverPersistencia.jar"/>
+	<classpathentry kind="lib" path="C:/Users/usuario/Desktop/uni/tercero_asignaturas/TDS/ServidorPersistenciaH2/ServidorPersistenciaH2/lib/eclipselink-2.7.7.jar"/>
+	<classpathentry kind="lib" path="C:/Users/usuario/Desktop/uni/tercero_asignaturas/TDS/ServidorPersistenciaH2/ServidorPersistenciaH2/lib/h2-1.3.160.jar"/>
+	<classpathentry kind="lib" path="C:/Users/usuario/Desktop/uni/tercero_asignaturas/TDS/ServidorPersistenciaH2/ServidorPersistenciaH2/lib/javax.persistence-api-2.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/usuario/.m2/repository/umu/tds/driverPersistencia/2.0/driverPersistencia-2.0.jar">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="maven.groupId" value="umu.tds"/>
+			<attribute name="maven.artifactId" value="driverPersistencia"/>
+			<attribute name="maven.version" value="2.0"/>
+			<attribute name="maven.scope" value="compile"/>
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="output" path="target/classes"/>

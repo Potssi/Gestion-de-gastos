@@ -1,0 +1,71 @@
+[ {
+  "nombre" : "algo",
+  "codigo" : 1,
+  "personas" : [ {
+    "id" : 1,
+    "nombre" : "aa",
+    "saldo" : 15.25
+  }, {
+    "id" : 2,
+    "nombre" : "bb",
+    "saldo" : -1.75
+  }, {
+    "id" : 3,
+    "nombre" : "ccc",
+    "saldo" : -13.5
+  } ],
+  "gastos" : [ {
+    "mes" : 12,
+    "anio" : 2025,
+    "infoCompleta" : "22,00€ - transporte - tren (Compartido: algo, Pagado por: aa)",
+    "nombreCategoria" : "transporte",
+    "fechaFormateada" : "29/12/2025",
+    "id" : 0,
+    "cantidad" : 22.0,
+    "categoria" : {
+      "codigo" : 2,
+      "nombre" : "transporte",
+      "descripcion" : "gasolina cochee, bus, tranvia,..."
+    },
+    "descripcion" : "tren",
+    "fecha" : "2025-12-29",
+    "pagador" : {
+      "id" : 1,
+      "nombre" : "aa",
+      "saldo" : 15.25
+    },
+    "usuarioId" : 1,
+    "pagadorId" : 1,
+    "cuentaId" : 1
+  }, {
+    "mes" : 12,
+    "anio" : 2025,
+    "infoCompleta" : "5,00€ - comida - agua (Compartido: algo, Pagado por: bb)",
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "29/12/2025",
+    "id" : 0,
+    "cantidad" : 5.0,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "agua",
+    "fecha" : "2025-12-29",
+    "pagador" : {
+      "id" : 2,
+      "nombre" : "bb",
+      "saldo" : -1.75
+    },
+    "usuarioId" : 1,
+    "pagadorId" : 2,
+    "cuentaId" : 1
+  } ],
+  "usuarioId" : 1,
+  "porcentajes" : {
+    "1" : 25.0,
+    "2" : 25.0,
+    "3" : 50.0
+  },
+  "tipo" : "PROPORCIONAL"
+} ]

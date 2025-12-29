@@ -1,0 +1,48 @@
+[ {
+  "id" : 1,
+  "nombre" : "Lucia",
+  "password" : "1234",
+  "gastos" : [ {
+    "mes" : 1,
+    "anio" : 2023,
+    "infoCompleta" : "26,50€ - gato - comida gato",
+    "nombreCategoria" : "gato",
+    "fechaFormateada" : "10/01/2023",
+    "id" : 1,
+    "cantidad" : 26.5,
+    "categoria" : {
+      "codigo" : 4,
+      "nombre" : "gato",
+      "descripcion" : "cosas para mi gato"
+    },
+    "descripcion" : "comida gato",
+    "fecha" : "2023-01-10",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 12,
+    "anio" : 2025,
+    "infoCompleta" : "35,37€ - cosplay - Tela azul cielo",
+    "nombreCategoria" : "cosplay",
+    "fechaFormateada" : "29/12/2025",
+    "id" : 2,
+    "cantidad" : 35.37,
+    "categoria" : {
+      "codigo" : 5,
+      "nombre" : "cosplay",
+      "descripcion" : "gastos de materiales, pelucas, etc"
+    },
+    "descripcion" : "Tela azul cielo",
+    "fecha" : "2025-12-29",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  } ],
+  "alertas" : [ ],
+  "notificaciones" : [ ],
+  "cuentas" : [ ],
+  "premium" : false
+} ]

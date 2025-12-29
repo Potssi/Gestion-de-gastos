@@ -1,0 +1,89 @@
+[ {
+  "fechaFormateada" : "29/12/2025 18:20",
+  "codigo" : 1,
+  "mensaje" : "ALERTA CATEGORIA: Has superado el límite de 100,00€. Gasto actual: 132,67€.",
+  "fecha" : "2025-12-29T18:20:15",
+  "leida" : true,
+  "alertaCodigo" : 1,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 20:58",
+  "codigo" : 2,
+  "mensaje" : "ALERTA CATEGORIA: Has superado el límite de 200,00€. Gasto actual: 228,17€.",
+  "fecha" : "2025-12-29T20:58:41",
+  "leida" : false,
+  "alertaCodigo" : 1,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 20:58",
+  "codigo" : 3,
+  "mensaje" : "ALERTA CATEGORIA: Has superado el límite de 50,00€. Gasto actual: 60,00€. Categoría: transporte",
+  "fecha" : "2025-12-29T20:58:41",
+  "leida" : false,
+  "alertaCodigo" : 2,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:01",
+  "codigo" : 4,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 172,17€.",
+  "fecha" : "2025-12-29T21:01:36",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:02",
+  "codigo" : 5,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 116,17€.",
+  "fecha" : "2025-12-29T21:02:24",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:07",
+  "codigo" : 6,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 125,42€.",
+  "fecha" : "2025-12-29T21:07:38",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:19",
+  "codigo" : 7,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 125,42€.",
+  "fecha" : "2025-12-29T21:19:33",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:30",
+  "codigo" : 8,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 70,74€.",
+  "fecha" : "2025-12-29T21:30:20",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:31",
+  "codigo" : 9,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 106,11€.",
+  "fecha" : "2025-12-29T21:31:35",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:31",
+  "codigo" : 10,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 106,11€.",
+  "fecha" : "2025-12-29T21:31:41",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+}, {
+  "fechaFormateada" : "29/12/2025 21:31",
+  "codigo" : 11,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 55,00€. Gasto actual: 70,74€.",
+  "fecha" : "2025-12-29T21:31:44",
+  "leida" : false,
+  "alertaCodigo" : 3,
+  "usuarioId" : 1
+} ]

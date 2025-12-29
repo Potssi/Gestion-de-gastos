@@ -50,10 +50,11 @@ public class VentanaEditarGasto {
         // Cargar categorías desde el controlador
         ObservableList<String> categoriasList = FXCollections.observableArrayList();
         
-        // Añadir las categorías predefinidas del controlador
-        for (String nombreCategoria : controlador.getCategorias().keySet()) {
-            categoriasList.add(nombreCategoria);
+        // Añadir las categorías predefinidas del controlador  
+        for (Categoria categoria : controlador.getCategorias()) {
+            categoriasList.add(categoria.getNombre());
         }
+        
         
         // Si no hay categorías en el controlador, usar las predefinidas
         if (categoriasList.isEmpty()) {
@@ -80,23 +81,50 @@ public class VentanaEditarGasto {
     @FXML
     private void guardarCambios() {
         try {
-            // Validaciones (igual que en VentanaInsertarGasto)
-            // ...
+            // Validar campos
+            if (txtCantidad.getText().isEmpty() || comboCategorias.getValue() == null) {
+                mostrarAlerta("Error", "Por favor, complete todos los campos obligatorios", Alert.AlertType.INFORMATION);
+                return;
+            }
             
-            // Crear nuevo gasto con los datos actualizados
-            double cantidad = Double.parseDouble(txtCantidad.getText());
+            // Validar cantidad
+            double cantidad;
+            try {
+                cantidad = Double.parseDouble(txtCantidad.getText());
+                if (cantidad <= 0) {
+                    mostrarAlerta("Error", "La cantidad debe ser mayor a 0", Alert.AlertType.INFORMATION);
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                mostrarAlerta("Error", "La cantidad debe ser un número válido", Alert.AlertType.INFORMATION);
+                return;
+            }
+            
+            // Obtener datos del formulario
             String nombreCategoria = comboCategorias.getValue();
             String descripcion = txtDescripcion.getText();
             
-            Categoria categoria = controlador.getCategorias().get(nombreCategoria);
+            // Obtener la categoría
+            Categoria categoria = controlador.getCategoriaPorNombre(nombreCategoria);
+            
             if (categoria == null) {
-                categoria = new Categoria(nombreCategoria, "");
+                // Si la categoría no existe, crearla
                 controlador.crearCategoria(nombreCategoria, "");
+                categoria = controlador.getCategoriaPorNombre(nombreCategoria);
+                
+                if (categoria == null) {
+                    mostrarAlerta("Error", "No se pudo crear la categoría", Alert.AlertType.ERROR);
+                    return;
+                }
             }
             
+            // Crear gasto actualizado CON EL ID ORIGINAL
             Gasto gastoActualizado = new Gasto(cantidad, categoria, descripcion);
             
-            // Actualizar el gasto en el controlador
+            // IMPORTANTE: Mantener la fecha original
+            gastoActualizado.setFecha(gastoAEditar.getFecha());
+            
+            // Actualizar el gasto
             boolean exito = controlador.actualizarGasto(gastoAEditar, gastoActualizado);
             
             if (exito) {
@@ -108,7 +136,7 @@ public class VentanaEditarGasto {
             
         } catch (Exception e) {
             e.printStackTrace();
-            mostrarAlerta("Error", "Ocurrió un error al actualizar el gasto",Alert.AlertType.ERROR);
+            mostrarAlerta("Error", "Ocurrió un error al actualizar el gasto: " + e.getMessage(), Alert.AlertType.ERROR);
         }
     }
     

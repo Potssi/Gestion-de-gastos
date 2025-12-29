@@ -9,19 +9,48 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.effect.DropShadow?>
 
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaLogin">
+   <!-- Fondo decorativo -->
+   <Rectangle width="420" height="320" arcWidth="20" arcHeight="20" fill="#FFFFFF" stroke="#4ECDC4" strokeWidth="2">
+      <effect>
+         <DropShadow radius="10" offsetX="3" offsetY="3" color="#00000033" />
+      </effect>
+   </Rectangle>
+   
+   <!-- Círculos decorativos -->
+   <StackPane alignment="TOP_LEFT">
+      <Rectangle width="60" height="60" arcWidth="30" arcHeight="30" fill="#FF6B6B" opacity="0.1" 
+                 translateX="-10" translateY="-10"/>
+   </StackPane>
+   
+   <StackPane alignment="BOTTOM_RIGHT">
+      <Rectangle width="80" height="80" arcWidth="40" arcHeight="40" fill="#45B7D1" opacity="0.1" 
+                 translateX="10" translateY="10"/>
+   </StackPane>
+   
    <GridPane alignment="CENTER" prefHeight="300.0" prefWidth="400.0">
-      <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+      <padding><Insets bottom="25" left="25" right="25" top="25" /></padding>
       <vgap>20</vgap>
-      <hgap>10</hgap>
+      <hgap>12</hgap>
       
-      <!-- Título -->
-      <Label text="VENTANA LOGIN" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="0">
+      <!-- Título con color -->
+      <Label text="VENTANA LOGIN" GridPane.columnIndex="0" GridPane.columnSpan="2" 
+             GridPane.halignment="CENTER" GridPane.rowIndex="0">
          <font>
-            <Font name="Monospaced Bold" size="24.0" />
+            <Font name="Monospaced Bold" size="26.0" />
          </font>
+         <textFill>
+            <javafx.scene.paint.LinearGradient cycleMethod="REFLECT">
+               <stops>
+                  <javafx.scene.paint.Stop offset="0.0" color="#45B7D1" />
+                  <javafx.scene.paint.Stop offset="1.0" color="#4ECDC4" />
+               </stops>
+            </javafx.scene.paint.LinearGradient>
+         </textFill>
       </Label>
       
       <!-- Usuario -->
@@ -30,10 +59,15 @@
             <Font name="Monospaced Bold" size="14.0" />
          </font>
       </Label>
-      <TextField fx:id="usuario" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <TextField fx:id="usuario" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                 style="-fx-background-color: #FFFFFF; -fx-border-color: #96CEB4; -fx-border-width: 1.5; -fx-border-radius: 5;">
          <font>
             <Font name="Monospaced Bold" size="12.0" />
-         </font></TextField>
+         </font>
+         <effect>
+            <DropShadow radius="2" offsetX="1" offsetY="1" color="#00000011" />
+         </effect>
+      </TextField>
       
       <!-- Contraseña -->
       <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
@@ -41,13 +75,32 @@
             <Font name="Monospaced Bold" size="14.0" />
          </font>
       </Label>
-      <PasswordField fx:id="paswword" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <PasswordField fx:id="paswword" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                     style="-fx-background-color: #FFFFFF; -fx-border-color: #96CEB4; -fx-border-width: 1.5; -fx-border-radius: 5;">
+         <effect>
+            <DropShadow radius="2" offsetX="1" offsetY="1" color="#00000011" />
+         </effect>
+      </PasswordField>
       
-      <!-- Botón -->
-      <Button fx:id="btnIrPrincipal" onAction="#irAVentanaPrincipal" prefHeight="35.0" prefWidth="120.0" text="Iniciar Sesión" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+      <!-- Botón con color -->
+      <Button fx:id="btnIrPrincipal" onAction="#irAVentanaPrincipal" prefHeight="40.0" prefWidth="130.0" 
+              text="Iniciar Sesión" GridPane.columnIndex="0" GridPane.columnSpan="2" 
+              GridPane.halignment="CENTER" GridPane.rowIndex="3">
          <font>
-            <Font name="Monospaced Regular" size="12.0" />
-         </font></Button>
+            <Font name="Monospaced Regular" size="13.0" />
+         </font>
+         <style>
+            -fx-background-color: linear-gradient(to bottom, #4ECDC4, #45B7D1);
+            -fx-text-fill: white;
+            -fx-background-radius: 8;
+            -fx-border-radius: 8;
+            -fx-cursor: hand;
+         </style>
+         <effect>
+            <DropShadow radius="4" offsetX="2" offsetY="2" color="#00000022" />
+         </effect>
+      </Button>
+      
       <columnConstraints>
          <ColumnConstraints />
          <ColumnConstraints />
@@ -58,6 +111,5 @@
          <RowConstraints />
          <RowConstraints />
       </rowConstraints>
-              
    </GridPane>
 </StackPane>

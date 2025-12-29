@@ -20,18 +20,40 @@ import modelo.Notificacion;
 import modelo.Persona;
 import modelo.Tipo;
 import modelo.Usuario;
-
+import persistencia.RepositorioFactory;
+import persistencia.exceptions.ElementoExistenteException;
+import persistencia.exceptions.ErrorPersistenciaException;
+import persistencia.repositorio.RepoAlertas;
+import persistencia.repositorio.RepoCategorias;
+import persistencia.repositorio.RepoCuentas;
+import persistencia.repositorio.RepoGastos;
+import persistencia.repositorio.RepoNotificaciones;
+import persistencia.repositorio.RepoUsuarios;
 public class Controlador {
 	
 	private static Controlador unicaInsatancia = new Controlador();
 	private Usuario usuarioActual;
-	private Map<String, Usuario> usuarios; // Para almacenar usuarios temporalmente
-	private Map<String, Categoria> categorias; // Para almacenar categorias temporalmente
+	//private Map<String, Usuario> usuarios; // Para almacenar usuarios temporalmente
+	//private Map<String, Categoria> categorias; // Para almacenar categorias temporalmente
+	
+	private final RepoUsuarios repoUsuarios;
+    private final RepoCategorias repoCategorias;
+    private final RepoGastos repoGastos;
+    private final RepoAlertas repoAlertas;
+    private final RepoNotificaciones repoNotificaciones;
+    private final RepoCuentas repoCuentas;
 	
 	private Controlador() {
 		usuarioActual = null;
-		usuarios = new HashMap<>(); //eliminar esto cuando este la persistencia
-		categorias = new HashMap<>(); // Inicializar categorías
+		//usuarios = new HashMap<>(); //eliminar esto cuando este la persistencia
+		//categorias = new HashMap<>(); // Inicializar categorías
+		
+        repoUsuarios = RepositorioFactory.getRepoUsuarios();
+        repoCategorias = RepositorioFactory.getRepoCategorias();
+        repoGastos = RepositorioFactory.getRepoGastos();
+        repoAlertas = RepositorioFactory.getRepoAlertas();
+        repoNotificaciones = RepositorioFactory.getRepoNotificaciones();
+        repoCuentas = RepositorioFactory.getRepoCuentas();
 	    
 	}
 	
@@ -47,78 +69,129 @@ public class Controlador {
 		this.usuarioActual = usuario;
 	}
 	
-	public void crearUsuario(String nombre, String password) {
-		Usuario nuevoUsuario = new Usuario(nombre, password);
-        usuarios.put(nombre, nuevoUsuario);
-	}
+    public void crearUsuario(String nombre, String password) {
+        try {
+            Usuario nuevoUsuario = new Usuario(nombre, password);
+            repoUsuarios.guardar(nuevoUsuario);
+            System.out.println("Usuario creado: " + nombre);
+        } catch (ElementoExistenteException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (ErrorPersistenciaException e) {
+            System.out.println("Error de persistencia: " + e.getMessage());
+        }
+    }
 	
-	public Usuario validarUsuario(String nombre, String password) {
-		Usuario usuario = usuarios.get(nombre);
-		
-		if(usuario != null && usuario.validarPasswd(password)) {
-			return usuario;
-		}
-		return null;
-		//return repoUsuarios.validarUsuario(password);
-	}
+	 public Usuario validarUsuario(String nombre, String password) {
+	        // Usa el repositorio en lugar del Map
+	        return repoUsuarios.validarUsuario(nombre, password);
+	    }
 	
 	 public boolean logIn(String nombre, String passwd) {
-	        Usuario usuario = validarUsuario(nombre, passwd);
-	        
-	        if(usuario == null) {
-	            return false;
-	        } else {
-	            setUsuarioActual(usuario);
-	            return true;
-	        }
-	    }
-	 
-	 public void crearCategoria(String nombre, String descripcion) {
-			Categoria categoria = new Categoria(nombre, descripcion);
-	        categorias.put(nombre, categoria);
+		    Usuario usuario = validarUsuario(nombre, passwd);
+		    
+		    if(usuario == null) {
+		        return false;
+		    } else {
+		        // Cargar datos relacionados desde los repositorios
+		        cargarDatosUsuario(usuario);
+		        setUsuarioActual(usuario);
+		        return true;
+		    }
 		}
+	 
+	 private void cargarDatosUsuario(Usuario usuario) {
+		    if (usuario == null) return;
+		    
+		    // 1. Cargar gastos desde repositorio
+		    List<Gasto> gastosUsuario = repoGastos.findGastosByUsuarioId(usuario.getId());
+		    usuario.getGastos().clear();
+		    usuario.getGastos().addAll(gastosUsuario);
+		    
+		    // 2. Cargar alertas desde repositorio
+		    List<Alerta> alertasUsuario = repoAlertas.findAlertasByUsuarioId(usuario.getId());
+		    usuario.getAlertas().clear();
+		    usuario.getAlertas().addAll(alertasUsuario);
+		    
+		    // 3. Cargar notificaciones desde repositorio
+		    List<Notificacion> notificacionesUsuario = repoNotificaciones.findNotificacionesByUsuarioId(usuario.getId());
+		    usuario.getNotificaciones().clear();
+		    usuario.getNotificaciones().addAll(notificacionesUsuario);
+		    
+		    // 4. Cargar cuentas desde repositorio
+		    List<CuentaGasto> cuentasUsuario = repoCuentas.findCuentasByUsuarioId(usuario.getId());
+		    usuario.getCuentas().clear();
+		    usuario.getCuentas().addAll(cuentasUsuario);
+		}
+	  
+	 public void crearCategoria(String nombre, String descripcion) {
+	        try {
+	            Categoria categoria = new Categoria(nombre, descripcion);
+	            repoCategorias.guardar(categoria);
+	            System.out.println("Categoría creada: " + nombre);
+	        } catch (ElementoExistenteException e) {
+	            System.out.println("Error: " + e.getMessage());
+	        } catch (ErrorPersistenciaException e) {
+	            System.out.println("Error de persistencia: " + e.getMessage());
+	        }
+	    }
+	 
 	 /////////////////////////////GASTOS////////////////////////////////////////////////
-	 public void crearGasto(double cantidad, Categoria categoria, String descripcion) {
-	        Gasto gasto = new Gasto(cantidad, categoria, descripcion);
+	    public void crearGasto(double cantidad, Categoria categoria, String descripcion) {
+	        if (usuarioActual == null) return;
 	        
-	        // Simplemente añadimos el gasto a la lista del usuario actual
-	        if (usuarioActual != null) {
-	            usuarioActual.getGastos().add(gasto);
-	            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
+	        try {
+	            Gasto gasto = new Gasto(cantidad, categoria, descripcion);
+	            repoGastos.guardarGasto(gasto, usuarioActual.getId());
 	            
+	            // Actualizar el usuario actual en memoria
+	           // usuarioActual.agregarGasto(gasto);
+	            
+	            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
+	        } catch (ElementoExistenteException e) {
+	            System.out.println("Error: " + e.getMessage());
+	        } catch (ErrorPersistenciaException e) {
+	            System.out.println("Error de persistencia: " + e.getMessage());
 	        }
-	    }	 	  
-	 
-	 public Map<String, Categoria> getCategorias() {
-	        return categorias;
+	    }
+	    
+
+	    public List<Categoria> getCategorias() {
+	        return repoCategorias.getAll();
+	    }
+	    
+	    public Categoria getCategoriaPorNombre(String nombre) {
+	        return repoCategorias.findByNombre(nombre);
 	    }
 	 
-	 public List<Gasto> getGastos() {
+	    public List<Gasto> getGastos() {
 	        if (usuarioActual != null) {
-	            return usuarioActual.getGastos();
+	            // Obtener del repositorio en lugar de memoria
+	            return repoGastos.findGastosByUsuarioId(usuarioActual.getId());
 	        }
-	        return new java.util.ArrayList<>(); // Lista vacía si no hay usuario
+	        return new ArrayList<>();
 	    }
-	    
-	  public List<Gasto> getGastosPorCategoria(String nombreCategoria) {
-	      if (usuarioActual == null) {
-	          return new java.util.ArrayList<>();
-	      }
+		    
+	    public List<Gasto> getGastosPorCategoria(String nombreCategoria) {
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
+	        }
 	        
-	      return usuarioActual.getGastos().stream()
-	          .filter(gasto -> gasto.getCategoria().getNombre().equals(nombreCategoria))
-	          .collect(java.util.stream.Collectors.toList());
-	  }
-	    
-	  public List<Gasto> getGastosPorMeses(Set<Integer> meses) {
-	      if (usuarioActual == null) {
-	          return new ArrayList<>();
-	      }
+	        Categoria categoria = repoCategorias.findByNombre(nombreCategoria);
+	        if (categoria == null) return new ArrayList<>();
 	        
-	      return usuarioActual.getGastos().stream()
-	          .filter(gasto -> meses.contains(gasto.getMes()))
-	          .collect(Collectors.toList());
-	  }
+	        return repoGastos.findGastosByCategoria(categoria, usuarioActual.getId());
+	    }
+		    
+	    public List<Gasto> getGastosPorMeses(Set<Integer> meses) {
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
+	        }
+	        
+	        List<Gasto> todosGastos = repoGastos.findGastosByUsuarioId(usuarioActual.getId());
+	        return todosGastos.stream()
+	            .filter(gasto -> meses.contains(gasto.getMes()))
+	            .collect(Collectors.toList());
+	    }
 	    
 	  public List<Gasto> getGastosPorCategoriaYMeses(String categoria, Set<Integer> meses) {
 	      if (usuarioActual == null) {
@@ -132,97 +205,199 @@ public class Controlador {
 	  }
 	  //////////////////////////MODIFICAR GASTOS///////////////////////////////////////  
 	  public boolean borrarGasto(Gasto gasto) {
-	      if (usuarioActual != null) {
-	    	  usuarioActual.getGastos().remove(gasto);    	
-	    	  return true;
-	          
-	      }
-	      return false;
-	  }
+		    if (usuarioActual != null) {
+		        try {
+		            // 1. Eliminar del repositorio
+		            repoGastos.eliminarGasto(gasto, usuarioActual.getId());
+		            // 2. Eliminar de memoria
+		            //usuarioActual.getGastos().remove(gasto);
+		            return true;
+		        } catch (ErrorPersistenciaException e) {
+		            System.out.println("Error al eliminar gasto: " + e.getMessage());
+		            return false;
+		        }
+		    }
+		    return false;
+		}
 	  
 	  public boolean actualizarGasto(Gasto gastoOriginal, Gasto gastoActualizado) {
-	      if (usuarioActual != null) {
-	          int index = usuarioActual.getGastos().indexOf(gastoOriginal);
-	          if (index != -1) {
-	              usuarioActual.getGastos().set(index, gastoActualizado);	           
-	              return true;
-	          }
-	      }
-	      return false;
-	  }
+		    if (usuarioActual != null) {
+		        try {
+		            // 1. Copiar el ID del gasto original al actualizado
+		            gastoActualizado.setId(gastoOriginal.getId());
+		            
+		            // 2. Mantener otras propiedades importantes
+		            gastoActualizado.setFecha(gastoOriginal.getFecha());
+		            gastoActualizado.setUsuarioId(usuarioActual.getId());
+		            gastoActualizado.setPagador(gastoOriginal.getPagador());
+		            gastoActualizado.setCuenta(gastoOriginal.getCuenta());
+		            gastoActualizado.setPagadorId(gastoOriginal.getPagadorId());
+		            gastoActualizado.setCuentaId(gastoOriginal.getCuentaId());
+		            
+		            // 3. Actualizar en el repositorio de persistencia
+		            repoGastos.actualizarGasto(gastoActualizado, usuarioActual.getId());
+		            
+		            // 4. Actualizar en memoria
+		            
+		            int index = usuarioActual.getGastos().indexOf(gastoOriginal);
+		            if (index != -1) {
+		                usuarioActual.getGastos().set(index, gastoActualizado);
+		                return true;
+		            }
+		            
+		            return true;
+		            
+		        } catch (ErrorPersistenciaException e) {
+		            System.out.println("Error al actualizar gasto: " + e.getMessage());
+		            return false;
+		        }
+		    }
+		    return false;
+		}
 	  ///////////////////////////////ALERTAS////////////////////////////////////////
 	  public void crearAlerta(Tipo tipo, double limite, Categoria categoria) {
-	        if (usuarioActual != null) {
+	        if (usuarioActual == null) return;
+	        
+	        try {
 	            Alerta alerta;
 	            if (categoria == null) {
 	                alerta = new Alerta(tipo, limite);
 	            } else {
 	                alerta = new Alerta(tipo, limite, categoria);
 	            }
+	            
+	            repoAlertas.guardarAlerta(alerta, usuarioActual.getId());
+	            
+	            // También actualizar en memoria si es necesario
 	            usuarioActual.getAlertas().add(alerta);
+	            
 	            System.out.println("Alerta creada: " + alerta.getDescripcion());
+	        } catch (Exception e) {
+	            System.out.println("Error al crear alerta: " + e.getMessage());
 	        }
 	    }
 
-	  public void eliminarAlerta(Alerta alerta) {
-	        if (usuarioActual != null) {
-	            usuarioActual.getAlertas().remove(alerta);
+    public void eliminarAlerta(Alerta alerta) {
+        if (usuarioActual == null) return;
+        
+        try {
+            repoAlertas.eliminarAlerta(alerta, usuarioActual.getId());
+            usuarioActual.getAlertas().remove(alerta);
+        } catch (Exception e) {
+            System.out.println("Error al eliminar alerta: " + e.getMessage());
+        }
+    }
+	    
+	    public List<Alerta> getAlertas() {
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
+	        }
+	        
+	        // Obtener del repositorio
+	        return repoAlertas.findAlertasByUsuarioId(usuarioActual.getId());
+	    }
+	    
+	    public List<Alerta> getAlertasActivas() {
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
+	        }
+	        
+	        return repoAlertas.findAlertasActivasByUsuarioId(usuarioActual.getId());
+	    }
+	   
+	    public void setActiva(Alerta alerta) {
+	        if (usuarioActual == null) return;
+	        
+	        try {
+	            alerta.setActiva(!alerta.isActiva());
+	            repoAlertas.actualizarAlerta(alerta, usuarioActual.getId());
+	        } catch (Exception e) {
+	            System.out.println("Error al actualizar alerta: " + e.getMessage());
 	        }
 	    }
 	    
-	  public List<Alerta> getAlertas() {
-		  if (usuarioActual != null) {
-			  return usuarioActual.getAlertas();
-			  }
-		  return new ArrayList<>();
-		  
-	  }
-	    
-	  public List<Alerta> getAlertasActivas() {
-		  return getAlertas().stream()
-				  .filter(Alerta::isActiva)
-				  .collect(Collectors.toList());
+	    public void actualizarAlerta(Alerta alerta) {
+	        if (usuarioActual == null) return;
+	        
+	        try {
+	            repoAlertas.actualizarAlerta(alerta, usuarioActual.getId());
+	            // También actualizar en memoria si es necesario
+	        } catch (ErrorPersistenciaException e) {
+	            System.out.println("Error al actualizar alerta: " + e.getMessage());
+	        }
 	    }
-	   
-	  public void setActiva (Alerta alerta) {
-		  alerta.setActiva(!alerta.isActiva());
-	  }
 	    
 	  ///////////////////////////NOTIFICACIONES///////////////////////////////
 	    public void agregarNotificacion(String mensaje, Alerta alerta) {
-	        if (usuarioActual != null) {
+	        if (usuarioActual == null) return;
+	        
+	        try {
 	            Notificacion notificacion = new Notificacion(mensaje, alerta);
+	            repoNotificaciones.guardarNotificacion(notificacion, usuarioActual.getId());
+	            
+	            // También agregar en memoria
 	            usuarioActual.agregarNotificacion(notificacion);
+	        } catch (Exception e) {
+	            System.out.println("Error al agregar notificación: " + e.getMessage());
 	        }
 	    }
 	    
 	    public List<Notificacion> getNotificaciones() {
-	        if (usuarioActual != null) {
-	            return usuarioActual.getNotificaciones();
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
 	        }
-	        return new ArrayList<>();
+	        
+	        return repoNotificaciones.findNotificacionesByUsuarioId(usuarioActual.getId());
 	    }
 	    
 	    public List<Notificacion> getNotificacionesNoLeidas() {
-	        return getNotificaciones().stream()
-	            .filter(n -> !n.isLeida())
-	            .collect(Collectors.toList());
+	        if (usuarioActual == null) {
+	            return new ArrayList<>();
+	        }
+	        
+	        return repoNotificaciones.findNotificacionesNoLeidasByUsuarioId(usuarioActual.getId());
 	    }
 	    
 	    public void marcarTodasComoLeidas() {
-	        for (Notificacion n : getNotificaciones()) {
-	            n.marcarComoLeida();
+	        if (usuarioActual == null) return;
+	        
+	        try {
+	            repoNotificaciones.marcarTodasComoLeidas(usuarioActual.getId());
+	            
+	            // También actualizar en memoria
+	            for (Notificacion n : usuarioActual.getNotificaciones()) {
+	                n.marcarComoLeida();
+	            }
+	        } catch (Exception e) {
+	            System.out.println("Error al marcar notificaciones: " + e.getMessage());
 	        }
 	    }
 	    
 	    public void marcarComoLeida(Notificacion notificacion) {
-	    	notificacion.marcarComoLeida();
+	        if (usuarioActual == null) return;
+	        
+	        try {
+	            notificacion.marcarComoLeida();
+	            repoNotificaciones.actualizarNotificacion(notificacion, usuarioActual.getId());
+	        } catch (Exception e) {
+	            System.out.println("Error al actualizar notificación: " + e.getMessage());
+	        }
+	    }
+	    
+	    public void actualizarNotificacion(Notificacion notificacion) {
+	        if (usuarioActual == null) return;
+	        
+	        try {
+	            repoNotificaciones.actualizarNotificacion(notificacion, usuarioActual.getId());
+	        } catch (ErrorPersistenciaException e) {
+	            System.out.println("Error al actualizar notificación: " + e.getMessage());
+	        }
 	    }
 	  ////////////////////////////////////VERIFICACION ALERTAS////////////////////////////
 	    public void verificarAlertas() {
 	        if (usuarioActual == null) return;
 	        
-	        List<Gasto> gastos = usuarioActual.getGastos();
+	        List<Gasto> gastos = getGastos(); // Ahora usa repositorio
 	        List<Alerta> alertasActivas = getAlertasActivas();
 	        
 	        for (Alerta alerta : alertasActivas) {
@@ -250,88 +425,118 @@ public class Controlador {
 	    
 	    
 	    ///////////////////////////////////CUENTASS///////////////////////////////////////
-	    
 	    public CuentaEquitativa crearCuentaEquitativa(String nombre, List<String> nombresPersonas) {
 	        if (usuarioActual == null) return null;
 	        
-	        CuentaEquitativa cuenta = new CuentaEquitativa(nombre);
-	        
-	        // Crear y agregar personas
-	        for (String nombrePersona : nombresPersonas) {
-	            Persona persona = new Persona(nombrePersona, 0.0);
-	            cuenta.agregarPersona(persona);
+	        try {
+	            CuentaEquitativa cuenta = new CuentaEquitativa(nombre);
+	            
+	            // Crear y agregar personas
+	            for (String nombrePersona : nombresPersonas) {
+	                Persona persona = new Persona(nombrePersona, 0.0);
+	                cuenta.agregarPersona(persona);
+	            }
+	            
+	            repoCuentas.guardarCuenta(cuenta, usuarioActual.getId());
+	            
+	            // También actualizar en memoria
+	            usuarioActual.agregarCuenta(cuenta);
+	            
+	            System.out.println("Cuenta equitativa creada: " + nombre + " con " + nombresPersonas.size() + " personas");
+	            return cuenta;
+	            
+	        } catch (Exception e) {
+	            System.out.println("Error al crear cuenta equitativa: " + e.getMessage());
+	            return null;
 	        }
-	        
-	        usuarioActual.agregarCuenta(cuenta);
-	        System.out.println("Cuenta equitativa creada: " + nombre + " con " + nombresPersonas.size() + " personas");
-	        return cuenta;
 	    }
 	    
 	    public CuentaProporcional crearCuentaProporcional(String nombre, Map<String, Double> porcentajes) {
 	        if (usuarioActual == null) return null;
 	        
-	        CuentaProporcional cuenta = new CuentaProporcional(nombre);
-	        
-	        // Crear personas y mapear porcentajes
-	        Map<Persona, Double> porcentajesPersonas = new HashMap<>();
-	        for (Map.Entry<String, Double> entry : porcentajes.entrySet()) {
-	            Persona persona = new Persona(entry.getKey(), 0.0);
-	            cuenta.agregarPersona(persona);
-	            porcentajesPersonas.put(persona, entry.getValue());
-	        }
-	        
-	        // Establecer porcentajes
-	        if (cuenta.establecerPorcentajes(porcentajesPersonas)) {
-	            usuarioActual.agregarCuenta(cuenta);
-	            System.out.println("Cuenta proporcional creada: " + nombre);
-	            return cuenta;
-	        } else {
-	            System.out.println("Error: Los porcentajes no suman 100%");
+	        try {
+	            CuentaProporcional cuenta = new CuentaProporcional(nombre);
+	            
+	            // Crear personas y mapear porcentajes
+	            Map<Persona, Double> porcentajesPersonas = new HashMap<>();
+	            for (Map.Entry<String, Double> entry : porcentajes.entrySet()) {
+	                Persona persona = new Persona(entry.getKey(), 0.0);
+	                // Asignar ID temporal
+	                persona.setId(porcentajesPersonas.size() + 1);
+	                cuenta.agregarPersona(persona);
+	                porcentajesPersonas.put(persona, entry.getValue());
+	            }
+	            
+	            // Establecer porcentajes usando el nuevo método
+	            if (cuenta.establecerPorcentajes(porcentajesPersonas)) {
+	                repoCuentas.guardarCuenta(cuenta, usuarioActual.getId());
+	                
+	                // También actualizar en memoria
+	                usuarioActual.agregarCuenta(cuenta);
+	                
+	                System.out.println("Cuenta proporcional creada: " + nombre);
+	                return cuenta;
+	            } else {
+	                System.out.println("Error: Los porcentajes no suman 100%");
+	                return null;
+	            }
+	            
+	        } catch (Exception e) {
+	            System.out.println("Error al crear cuenta proporcional: " + e.getMessage());
 	            return null;
 	        }
 	    }
 	    
 	    public boolean agregarGastoACuenta(double cantidad, Categoria categoria, String descripcion, 
-	                                      String nombreCuenta, String nombrePagador) {
-	        if (usuarioActual == null) return false;
-	        
-	        CuentaGasto cuenta = usuarioActual.getCuentaPorNombre(nombreCuenta);
-	        if (cuenta == null) {
-	            System.out.println("Error: Cuenta no encontrada");
-	            return false;
-	        }
-	        
-	        Persona pagador = cuenta.getPersonaPorNombre(nombrePagador);
-	        if (pagador == null) {
-	            System.out.println("Error: Persona no encontrada en la cuenta");
-	            return false;
-	        }
-	        
-	        // Crear el gasto
-	        Gasto gasto = new Gasto(cantidad, categoria, descripcion, pagador, cuenta);
-	        
-	        // Agregar el gasto a la cuenta
-	        cuenta.agregarGasto(gasto, pagador);
-	        
-	        // También agregar el gasto a la lista general del usuario
-	        usuarioActual.getGastos().add(gasto);
-	        
-	        System.out.println("Gasto agregado a cuenta compartida: " + cantidad + "€ pagado por " + nombrePagador);	        	        
-	        
-	        return true;
-	    }
+                String nombreCuenta, String nombrePagador) {
+				if (usuarioActual == null) return false;
+				
+					try {
+						CuentaGasto cuenta = repoCuentas.findCuentaByNombre(nombreCuenta, usuarioActual.getId());
+				if (cuenta == null) {
+					System.out.println("Error: Cuenta no encontrada");
+					return false;
+				}
+				
+				Persona pagador = cuenta.getPersonaPorNombre(nombrePagador);
+				if (pagador == null) {
+					System.out.println("Error: Persona no encontrada en la cuenta");
+					return false;
+				}
+				
+				// Crear el gasto - NO asignarlo al usuario
+				Gasto gasto = new Gasto(cantidad, categoria, descripcion, pagador, cuenta);
+				gasto.setUsuarioId(usuarioActual.getId());
+				
+				// IMPORTANTE: NO agregar a repoGastos - solo a la cuenta
+				// repoGastos.guardarGasto(gasto, usuarioActual.getId()); // ← ELIMINA ESTA LÍNEA
+				
+				// Solo agregar a la cuenta
+				cuenta.agregarGasto(gasto, pagador);
+				
+				// Actualizar solo la cuenta en el repositorio
+				repoCuentas.actualizarCuenta(cuenta, usuarioActual.getId());
+				
+				System.out.println("Gasto agregado a cuenta compartida: " + cantidad + "€ pagado por " + nombrePagador);
+				return true;
+				
+				} catch (Exception e) {
+				System.out.println("Error al agregar gasto a cuenta: " + e.getMessage());
+				return false;
+				}
+		}
 	    
 	    public List<CuentaGasto> getCuentas() {
 	        if (usuarioActual != null) {
-	            return usuarioActual.getCuentas();
+	            return repoCuentas.findCuentasByUsuarioId(usuarioActual.getId());
 	        }
 	        return new ArrayList<>();
 	    }
 	    
 	    public List<Persona> getPersonasDeCuenta(String nombreCuenta) {
-	        CuentaGasto cuenta = usuarioActual != null ? 
-	            usuarioActual.getCuentaPorNombre(nombreCuenta) : null;
+	        if (usuarioActual == null) return new ArrayList<>();
 	        
+	        CuentaGasto cuenta = repoCuentas.findCuentaByNombre(nombreCuenta, usuarioActual.getId());
 	        if (cuenta != null) {
 	            return cuenta.getPersonas();
 	        }
@@ -339,9 +544,9 @@ public class Controlador {
 	    }
 	    
 	    public String getResumenCuenta(String nombreCuenta) {
-	        CuentaGasto cuenta = usuarioActual != null ? 
-	            usuarioActual.getCuentaPorNombre(nombreCuenta) : null;
+	        if (usuarioActual == null) return "Usuario no autenticado";
 	        
+	        CuentaGasto cuenta = repoCuentas.findCuentaByNombre(nombreCuenta, usuarioActual.getId());
 	        if (cuenta == null) {
 	            return "Cuenta no encontrada";
 	        }
@@ -372,25 +577,33 @@ public class Controlador {
 	    public boolean eliminarCuenta(String nombreCuenta) {
 	        if (usuarioActual == null) return false;
 	        
-	        CuentaGasto cuenta = usuarioActual.getCuentaPorNombre(nombreCuenta);
-	        if (cuenta != null) {
-	            // También debemos eliminar los gastos de esta cuenta de la lista general
-	            usuarioActual.getGastos().removeAll(cuenta.getGastos());
-	            return usuarioActual.eliminarCuenta(cuenta);
+	        try {
+	            CuentaGasto cuenta = repoCuentas.findCuentaByNombre(nombreCuenta, usuarioActual.getId());
+	            if (cuenta != null) {
+	                // Eliminar los gastos asociados de la cuenta
+	                for (Gasto gasto : cuenta.getGastos()) {
+	                    repoGastos.eliminarGasto(gasto, usuarioActual.getId());
+	                }
+	                
+	                // Eliminar la cuenta
+	                repoCuentas.eliminarCuenta(cuenta, usuarioActual.getId());
+	                
+	                // Actualizar en memoria
+	                usuarioActual.eliminarCuenta(cuenta);
+	                
+	                return true;
+	            }
+	            return false;
+	            
+	        } catch (Exception e) {
+	            System.out.println("Error al eliminar cuenta: " + e.getMessage());
+	            return false;
 	        }
-	        return false;
 	    }
 	    
 
 	  
 	  //////////////////////////BORRAR CUANDO ESTE LA PERSISTENCIA//////////////////////////////////
-	  public Categoria getCategoriaPorNombre(String nombre) {
-		    return categorias.get(nombre);
-		}
-
-		public Usuario getUsuarioPorNombre(String nombre) {
-		    return usuarios.get(nombre);
-		}
 		
 		 public void crearGasto(double cantidad, LocalDate fecha, Categoria categoria, String descripcion) {
 		        Gasto gasto = new Gasto(cantidad, fecha, categoria, descripcion);
@@ -402,32 +615,46 @@ public class Controlador {
 		        }
 		    }
 		
-		public void inicializarDatosDemo() {
-		    crearUsuario("Lucia", "1234");
-		    crearCategoria("comida", "tanto compras como salir a comer");
-		    crearCategoria("transporte", "gasolina cochee, bus, tranvia,...");
-		    crearCategoria("entretenimiento", "cine, conciertos, hobbies");
-		    crearCategoria("gato", "cosas para mi gato");
-		    crearCategoria("cosplay", "gastos de materiales, pelucas, etc");
-		    
-		    Usuario lucia = getUsuarioPorNombre("Lucia");
-		    setUsuarioActual(lucia);
-		    
-		    LocalDate enero2023 = LocalDate.of(2023, 1, 10);
-		    LocalDate octubre2024 = LocalDate.of(2024, 10, 31);
-		    
-		    // Agregar gastos
-		    crearGasto(25.50,enero2023, getCategoriaPorNombre("comida"), "Cena en restaurante italiano");
-		    crearGasto(45.30, getCategoriaPorNombre("comida"), "Compra semanal en supermercado");
-		    crearGasto(40.00,enero2023, getCategoriaPorNombre("transporte"), "Gasolina del coche");
-		    crearGasto(24.00,octubre2024, getCategoriaPorNombre("entretenimiento"), "Entradas de cine");
-		    crearGasto(35.00, getCategoriaPorNombre("gato"), "Comida para gato premium");
-		    crearGasto(45.00, getCategoriaPorNombre("cosplay"), "Tela para traje nuevo");
-		    
-		    // ... más gastos según necesites
-		    
-		    setUsuarioActual(null);
-		}
-	  
+	    // ACTUALIZA el método de inicialización:  
+		 
+		 
+		
+	    public void inicializarDatosDemo() {
+	        try {
+	            // Crear usuario
+	        	crearUsuario("Lucia", "1234");
+
+	            // Obtener usuario desde repositorio
+	            Usuario lucia = repoUsuarios.findByNombre("Lucia");
+	            if (lucia != null) {
+	                setUsuarioActual(lucia);
+	                
+	                // Obtener categorías desde repositorio
+	                Categoria comida = repoCategorias.findByNombre("comida");
+	                Categoria transporte = repoCategorias.findByNombre("transporte");
+	                Categoria entretenimiento = repoCategorias.findByNombre("entretenimiento");
+	                Categoria gato = repoCategorias.findByNombre("gato");
+	                Categoria cosplay = repoCategorias.findByNombre("cosplay");
+	                
+	                // Agregar gastos usando el repositorio
+	                if (comida != null) {
+	                    Gasto gasto1 = new Gasto(26.50, gato, "comida gato");
+	                    gasto1.setFecha(LocalDate.of(2023, 1, 10));
+	                    repoGastos.guardarGasto(gasto1, lucia.getId());
+	                    
+	                    Gasto gasto2 = new Gasto(35.37, cosplay, "Tela azul cielo");
+	                    repoGastos.guardarGasto(gasto2, lucia.getId());
+	                }
+	                
+	                // ... agregar más gastos según sea necesario
+	                
+	                setUsuarioActual(null);
+	            }
+	        } catch (Exception e) {
+	            System.out.println("Error en inicialización demo: " + e.getMessage());
+	        }
+	    }
+		 
+
 	  
 }

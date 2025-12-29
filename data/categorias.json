@@ -1,0 +1,25 @@
+[ {
+  "codigo" : 1,
+  "nombre" : "comida",
+  "descripcion" : "tanto compras como salir a comer"
+}, {
+  "codigo" : 2,
+  "nombre" : "transporte",
+  "descripcion" : "gasolina cochee, bus, tranvia,..."
+}, {
+  "codigo" : 3,
+  "nombre" : "entretenimiento",
+  "descripcion" : "cine, conciertos, hobbies"
+}, {
+  "codigo" : 4,
+  "nombre" : "gato",
+  "descripcion" : "cosas para mi gato"
+}, {
+  "codigo" : 5,
+  "nombre" : "cosplay",
+  "descripcion" : "gastos de materiales, pelucas, etc"
+}, {
+  "codigo" : 6,
+  "nombre" : "reposiotio",
+  "descripcion" : "una prueba"
+} ]

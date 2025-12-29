@@ -1,9 +1,12 @@
 package vista;
 
 import controlador.Controlador;
+import controlador.ControladorAnimaciones;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -33,6 +36,7 @@ public class VentanaCrearCuenta {
     private Label lblTotalPorcentaje;
     
     private Controlador controlador;
+    private ControladorAnimaciones animaciones;
     private ObservableList<String> personasObservableList;
     private Map<String, Double> porcentajesMap;
     private ToggleGroup toggleGroupTipoCuenta;
@@ -40,10 +44,16 @@ public class VentanaCrearCuenta {
     @FXML
     private void initialize() {
         controlador = Controlador.getInstancia();
+        animaciones = ControladorAnimaciones.getInstancia();
         personasObservableList = FXCollections.observableArrayList();
         porcentajesMap = new HashMap<>();
         
         listaPersonas.setItems(personasObservableList);
+        
+        // Configurar animaciones cuando la UI esté lista
+        Platform.runLater(() -> {
+            configurarAnimaciones();
+        });
         
         // Configurar celda personalizada
         actualizarCellFactory();
@@ -68,6 +78,7 @@ public class VentanaCrearCuenta {
                     for (String persona : personasObservableList) {
                         porcentajesMap.putIfAbsent(persona, 0.0);
                     }
+                    animaciones.animarEntrada(panelPorcentajes);
                 }
                 
                 // Actualizar la celda factory según el modo
@@ -76,6 +87,25 @@ public class VentanaCrearCuenta {
             }
         });
     }
+    
+    private void configurarAnimaciones() {
+        try {
+            // Animación de entrada para toda la ventana
+            Node root = txtNombreCuenta.getScene().getRoot();
+            animaciones.animarEntrada(root);
+            
+            // Configurar animaciones de foco para campos
+            animaciones.configurarAnimacionesFoco(txtNombreCuenta, "#FF6B6B", "#96CEB4");
+            animaciones.configurarAnimacionesFoco(txtNombrePersona, "#FF6B6B", "#96CEB4");
+            
+            // Configurar hover para todos los botones en la ventana
+            animaciones.configurarHoverParaTodosLosBotones(root);           
+            
+        } catch (Exception e) {
+            System.err.println("Error configurando animaciones: " + e.getMessage());
+        }
+    }
+    
     
     private void actualizarCellFactory() {
         boolean esProporcional = radioProporcional.isSelected();
@@ -89,12 +119,14 @@ public class VentanaCrearCuenta {
             alert.setTitle("Eliminar persona");
             alert.setHeaderText("¿Eliminar a " + persona + " de la cuenta?");
             alert.setContentText("Esta acción no se puede deshacer.");
+            animaciones.animarAlerta(alert);
             
             alert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.OK) {
                     personasObservableList.remove(persona);
                     porcentajesMap.remove(persona);
                     actualizarTotalPorcentaje();
+                    animaciones.animarPulsacionSutil(listaPersonas);
                     
                     // Si quedan menos de 2 personas, desactivar botón crear cuenta
                     if (personasObservableList.size() < 2) {
@@ -141,11 +173,13 @@ public class VentanaCrearCuenta {
         
         if (nombre.isEmpty()) {
             mostrarAlerta("Error", "Ingresa un nombre para la persona", Alert.AlertType.ERROR);
+            animaciones.animarShake(txtNombrePersona);
             return;
         }
         
         if (personasObservableList.contains(nombre)) {
             mostrarAlerta("Error", "Esta persona ya está en la lista", Alert.AlertType.ERROR);
+            animaciones.animarShake(txtNombrePersona);
             return;
         }
         
@@ -156,6 +190,8 @@ public class VentanaCrearCuenta {
             porcentajesMap.put(nombre, 0.0);
             actualizarTotalPorcentaje();
         }
+        
+        animaciones.animarPulsacionSutil(listaPersonas);
         
         // Actualizar la lista
         listaPersonas.refresh();
@@ -171,12 +207,14 @@ public class VentanaCrearCuenta {
             String nombreCuenta = txtNombreCuenta.getText().trim();
             if (nombreCuenta.isEmpty()) {
                 mostrarAlerta("Error", "Ingresa un nombre para la cuenta", Alert.AlertType.ERROR);
+                animaciones.animarShake(txtNombreCuenta);
                 return;
             }
             
             // Validar que hay al menos 2 personas
             if (personasObservableList.size() < 2) {
                 mostrarAlerta("Error", "Debe haber al menos 2 personas en la cuenta", Alert.AlertType.ERROR);
+                animaciones.animarShake(listaPersonas);
                 return;
             }
             
@@ -213,6 +251,7 @@ public class VentanaCrearCuenta {
                         mostrarAlerta("Error", 
                             String.format("Debes asignar un porcentaje a %s", persona), 
                             Alert.AlertType.ERROR);
+                        animaciones.animarShake(panelPorcentajes);
                         return;
                     }
                 }
@@ -229,7 +268,10 @@ public class VentanaCrearCuenta {
             }
             
             if (exito) {
-                cerrarVentana();
+            	 Node root = txtNombreCuenta.getScene().getRoot();
+                 animaciones.animarSalida(root, () -> {
+                     cerrarVentana();
+                 });
             } else {
                 mostrarAlerta("Error", "No se pudo crear la cuenta", Alert.AlertType.ERROR);
             }
@@ -243,9 +285,16 @@ public class VentanaCrearCuenta {
     
     @FXML
     private void cancelar() {
-        cerrarVentana();
+        try {
+            // Animación de salida antes de cerrar
+            Node root = txtNombreCuenta.getScene().getRoot();
+            animaciones.animarSalida(root, () -> {
+                cerrarVentana();
+            });
+        } catch (Exception e) {
+            cerrarVentana();
+        }
     }
-    
     private void cerrarVentana() {
         Stage stage = (Stage) txtNombreCuenta.getScene().getWindow();
         stage.close();
@@ -256,6 +305,7 @@ public class VentanaCrearCuenta {
         alert.setTitle(titulo);
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
+        animaciones.animarAlerta(alert);
         alert.showAndWait();
     }
 }

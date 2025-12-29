@@ -1,24 +1,66 @@
+// modelo/CuentaProporcional.java (CORREGIDO)
 package modelo;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.LinkedList;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class CuentaProporcional extends CuentaGasto {
     
-    private Map<Persona, Double> porcentajes; // Porcentaje que asume cada persona
+    // Usar Map<Integer, Double> en lugar de Map<Persona, Double>
+    private Map<Integer, Double> porcentajesPorPersonaId;
     
-    public CuentaProporcional(String nombre) {
-        super(nombre);
-        this.porcentajes = new HashMap<>();
+    // Constructor vacío para Jackson
+    public CuentaProporcional() {
+        super();
+        this.porcentajesPorPersonaId = new HashMap<>();
     }
     
-    // Método para establecer porcentajes (debe sumar 100%)
+    @JsonCreator
+    public CuentaProporcional(@JsonProperty("nombre") String nombre) {
+        super(nombre);
+        this.porcentajesPorPersonaId = new HashMap<>();
+    }
+    
+    @JsonProperty("tipo")
+    @Override
+    public String getTipo() {
+        return "PROPORCIONAL";
+    }
+    
+    // Serializar como Map<Integer, Double>
+    @JsonProperty("porcentajes")
+    public Map<Integer, Double> getPorcentajesPorPersonaId() {
+        return new HashMap<>(porcentajesPorPersonaId);
+    }
+    
+    public void setPorcentajesPorPersonaId(Map<Integer, Double> porcentajes) {
+        this.porcentajesPorPersonaId = new HashMap<>(porcentajes);
+    }
+    
+    // Método para establecer porcentajes usando Map<Persona, Double> (para el controlador)
+    @JsonIgnore
     public boolean establecerPorcentajes(Map<Persona, Double> nuevosPorcentajes) {
+        // Convertir Map<Persona, Double> a Map<Integer, Double>
+        Map<Integer, Double> porcentajesPorId = new HashMap<>();
+        
+        for (Map.Entry<Persona, Double> entry : nuevosPorcentajes.entrySet()) {
+            porcentajesPorId.put(entry.getKey().getId(), entry.getValue());
+        }
+        
+        return establecerPorcentajesPorPersonaId(porcentajesPorId);
+    }
+    
+    // Método interno para validar y establecer porcentajes por ID
+    private boolean establecerPorcentajesPorPersonaId(Map<Integer, Double> nuevosPorcentajes) {
         double suma = nuevosPorcentajes.values().stream().mapToDouble(Double::doubleValue).sum();
         
         if (Math.abs(suma - 100.0) < 0.01) { // Tolerancia para decimales
-            this.porcentajes = new HashMap<>(nuevosPorcentajes);
+            this.porcentajesPorPersonaId = new HashMap<>(nuevosPorcentajes);
             return true;
         }
         return false;
@@ -30,7 +72,7 @@ public class CuentaProporcional extends CuentaGasto {
         // Por defecto, porcentaje equitativo
         if (getPersonas().size() > 0) {
             double porcentajeEquitativo = 100.0 / getPersonas().size();
-            porcentajes.put(persona, porcentajeEquitativo);
+            porcentajesPorPersonaId.put(persona.getId(), porcentajeEquitativo);
         }
     }
     
@@ -43,7 +85,7 @@ public class CuentaProporcional extends CuentaGasto {
         double cantidad = gasto.getCantidad();
         
         for (Persona persona : getPersonas()) {
-            double porcentaje = porcentajes.getOrDefault(persona, 0.0);
+            double porcentaje = porcentajesPorPersonaId.getOrDefault(persona.getId(), 0.0);
             double partePersona = cantidad * (porcentaje / 100.0);
             
             if (persona.equals(pagador)) {
@@ -64,30 +106,62 @@ public class CuentaProporcional extends CuentaGasto {
         }
         
         // Recalcular todos los gastos
-        // Similar a agregarGasto pero para todos los gastos existentes
-        // Necesitamos guardar quién pagó cada gasto (lo manejaremos en Controlador)
+        for (Gasto gasto : getGastos()) {
+            // Esto debería manejarse en el controlador
+            // recuperando quién pagó cada gasto
+        }
     }
     
-    @Override
-    public String getTipo() {
-        return "Proporcional";
+    // Método para obtener porcentaje de una persona específica
+    @JsonIgnore
+    public double getPorcentajeDePersona(Persona persona) {
+        return porcentajesPorPersonaId.getOrDefault(persona.getId(), 0.0);
     }
     
-    public Map<Persona, Double> getPorcentajes() {
-        return new HashMap<>(porcentajes);
+    // Método para obtener porcentaje por ID
+    @JsonIgnore
+    public double getPorcentajePorId(int personaId) {
+        return porcentajesPorPersonaId.getOrDefault(personaId, 0.0);
     }
     
+    @JsonIgnore
     public String getInformacionDistribucion() {
         StringBuilder sb = new StringBuilder();
         sb.append("Distribución proporcional:\n");
-        for (Map.Entry<Persona, Double> entry : porcentajes.entrySet()) {
-            sb.append(String.format("- %s: %.1f%%\n", entry.getKey().getNombre(), entry.getValue()));
+        
+        for (Persona persona : getPersonas()) {
+            double porcentaje = porcentajesPorPersonaId.getOrDefault(persona.getId(), 0.0);
+            sb.append(String.format("- %s: %.1f%%\n", persona.getNombre(), porcentaje));
         }
         return sb.toString();
     }
     
+    @JsonIgnore
     public boolean validarPorcentajes() {
-        double suma = porcentajes.values().stream().mapToDouble(Double::doubleValue).sum();
+        double suma = porcentajesPorPersonaId.values().stream().mapToDouble(Double::doubleValue).sum();
         return Math.abs(suma - 100.0) < 0.01;
+    }
+    
+    // Añade @JsonIgnore a los getters que no deben serializarse
+    @JsonIgnore
+    public Map<Persona, Double> getPorcentajes() {
+        // Convertir Map<Integer, Double> a Map<Persona, Double> para uso interno
+        Map<Persona, Double> resultado = new HashMap<>();
+        
+        for (Persona persona : getPersonas()) {
+            Double porcentaje = porcentajesPorPersonaId.get(persona.getId());
+            if (porcentaje != null) {
+                resultado.put(persona, porcentaje);
+            }
+        }
+        
+        return resultado;
+    }
+    
+    // Método auxiliar para debug
+    @JsonIgnore
+    public String getInfoDebug() {
+        return String.format("Cuenta Proporcional: %s, %d personas, %d porcentajes", 
+            getNombre(), getPersonas().size(), porcentajesPorPersonaId.size());
     }
 }

@@ -1,8 +1,18 @@
+// modelo/CuentaEquitativa.java (actualizado)
 package modelo;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class CuentaEquitativa extends CuentaGasto {
     
-    public CuentaEquitativa(String nombre) {
+    // Constructor vacío para Jackson
+    public CuentaEquitativa() {
+        super();
+    }
+    
+    @JsonCreator
+    public CuentaEquitativa(@JsonProperty("nombre") String nombre) {
         super(nombre);
     }
     
@@ -41,14 +51,13 @@ public class CuentaEquitativa extends CuentaGasto {
         // Recalcular todos los gastos
         for (Gasto gasto : getGastos()) {
             // Necesitamos saber quién pagó cada gasto
-            // Asumimos que el primer parámetro es el pagador (lo manejaremos en Controlador)
-            // Por ahora, recalculamos con información que falta
+            // Esto debe ser manejado por el controlador
         }
     }
-    
+    @JsonProperty("tipo")
     @Override
     public String getTipo() {
-        return "Equitativa";
+        return "EQUITATIVA";
     }
     
     public String getInformacionDistribucion() {

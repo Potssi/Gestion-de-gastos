@@ -29,7 +29,7 @@ public class GastoListCell extends ListCell<Gasto> {
         HBox.setHgrow(gastoInfo, Priority.ALWAYS);
         
         btnEditar = new Button("Editar");
-        btnEditar.setStyle("-fx-background-color: #82E0AA; -fx-text-fill: white; -fx-font-family: 'Monospaced'; -fx-font-size: 11px;");
+        btnEditar.setStyle("-fx-background-color: #73BDAD; -fx-text-fill: white; -fx-font-family: 'Monospaced'; -fx-font-size: 11px;");
         
         btnBorrar = new Button("Borrar");
         btnBorrar.setStyle("-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-font-family: 'Monospaced'; -fx-font-size: 11px;");

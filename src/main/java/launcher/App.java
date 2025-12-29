@@ -17,7 +17,7 @@ public class App extends Application {
     	
     	//////////////////// cuando este la persistencia esto se quita
     	Controlador controlador = Controlador.getInstancia();
-    	controlador.inicializarDatosDemo(); // Una sola llamada
+    	//controlador.inicializarDatosDemo(); // Una sola llamada
     	////////////////////////
     	///
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));

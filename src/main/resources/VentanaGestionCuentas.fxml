@@ -1,75 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="700" prefWidth="600" spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vista.VentanaGestionCuentas">
+<StackPane prefHeight="700" prefWidth="600" 
+           xmlns="http://javafx.com/javafx/21" 
+           xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="vista.VentanaGestionCuentas">
    
-   <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+   <!-- Fondo decorativo -->
+   <Rectangle arcHeight="20" arcWidth="20" fill="#FFFFFF" height="700" stroke="#4ECDC4" strokeWidth="2" width="600">
+      <effect>
+         <DropShadow color="#00000033" offsetX="3" offsetY="3" radius="10" />
+      </effect>
+   </Rectangle>
    
-   <Label text="GESTIÓN DE CUENTAS COMPARTIDAS">
-      <font>
-         <Font name="Monospaced Bold" size="20.0" />
-      </font>
-   </Label>
+   <!-- Círculos decorativos -->
+   <Rectangle arcHeight="25" arcWidth="25" fill="#FF6B6B" height="50" opacity="0.1" translateX="-10" translateY="-10" width="50" StackPane.alignment="TOP_LEFT" />
    
-   <!-- Lista de cuentas -->
-   <VBox prefWidth="550" spacing="10">
-      <Label text="Tus cuentas compartidas:">
-         <font>
-            <Font name="Monospaced Bold" size="14.0" />
-         </font>
-      </Label>
-      <ListView fx:id="listaCuentas" prefHeight="300" />
-   </VBox>
+   <Rectangle arcHeight="30" arcWidth="30" fill="#45B7D1" height="60" opacity="0.1" translateX="10" translateY="10" width="60" StackPane.alignment="BOTTOM_RIGHT" />
    
-   <!-- Panel de información de cuenta seleccionada -->
-   <VBox fx:id="panelInfoCuenta" prefWidth="550" spacing="15" style="-fx-background-color: #f5f5f5; -fx-padding: 15; -fx-border-color: #4CAF50; -fx-border-radius: 5;" visible="false">
-      <Label fx:id="lblTituloCuenta" style="-fx-font-weight: bold;" text="INFORMACIÓN DE CUENTA">
-         <font>
-            <Font name="Monospaced Bold" size="14.0" />
-         </font>
-      </Label>
+   <!-- Contenido principal -->
+   <VBox alignment="CENTER" spacing="25" prefWidth="550">
+      <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
       
-      <TextArea fx:id="txtInfoCuenta" editable="false" prefHeight="200" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" wrapText="true" />
+      <!-- Título con decoración -->
+      <HBox alignment="CENTER" spacing="10">
+         <Rectangle arcHeight="5" arcWidth="5" fill="#45B7D1" height="20" opacity="0.9" width="20" />
+         <Label text="GESTIÓN DE CUENTAS COMPARTIDAS" style="-fx-text-fill: #45B7D1;">
+            <font>
+               <Font name="Monospaced Bold" size="20.0" />
+            </font>
+         </Label>
+         <Rectangle arcHeight="5" arcWidth="5" fill="#45B7D1" height="20" opacity="0.9" width="20" />
+      </HBox>
       
-      <HBox spacing="10">
-         <Button fx:id="btnAgregarGasto" onAction="#agregarGastoACuenta" prefWidth="120" text="Agregar Gasto">
+      <!-- Lista de cuentas -->
+      <VBox prefWidth="500" spacing="10">
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Rectangle arcHeight="4" arcWidth="4" fill="#96CEB4" height="12" width="12" />
+            <Label text="TUS CUENTAS COMPARTIDAS:" style="-fx-text-fill: #4ECDC4;">
+               <font>
+                  <Font name="Monospaced Bold" size="14.0" />
+               </font>
+            </Label>
+         </HBox>
+         <ListView fx:id="listaCuentas" prefHeight="280" 
+                   style="-fx-background-color: #F8F9FA; -fx-border-color: #96CEB4; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8;">
+            <effect>
+               <DropShadow color="#00000011" offsetX="1" offsetY="1" radius="4" />
+            </effect>
+         </ListView>
+      </VBox>
+      
+      <!-- Panel de información -->
+      <VBox fx:id="panelInfoCuenta" prefWidth="500" spacing="15" 
+            style="-fx-background-color: #FFFFFF; -fx-padding: 20; -fx-border-color: #96CEB4; -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;"
+            visible="false">
+         <effect>
+            <DropShadow color="#00000011" offsetX="2" offsetY="2" radius="8" />
+         </effect>
+         
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Rectangle arcHeight="4" arcWidth="4" fill="#45B7D1" height="12" width="12" />
+            <Label fx:id="lblTituloCuenta" style="-fx-text-fill: #45B7D1;" text="INFORMACIÓN DE CUENTA">
+               <font>
+                  <Font name="Monospaced Bold" size="16.0" />
+               </font>
+            </Label>
+         </HBox>
+         
+         <TextArea fx:id="txtInfoCuenta" editable="false" prefHeight="200" 
+                   style="-fx-font-family: 'Monospaced Regular'; -fx-font-size: 12px; -fx-background-color: #F8F9FA; -fx-border-color: #96CEB4; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;"
+                   wrapText="true">
+            <effect>
+               <DropShadow color="#00000011" offsetX="1" offsetY="1" radius="2" />
+            </effect>
+         </TextArea>
+         
+         <HBox alignment="CENTER" spacing="12">
+            <Button fx:id="btnAgregarGasto" onAction="#agregarGastoACuenta" prefHeight="35" prefWidth="130" 
+                    style="-fx-background-color: #67DBB9; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" 
+                    text="Agregar Gasto">
+               <font>
+                  <Font name="Monospaced Regular" size="12.0" />
+               </font>
+               <effect>
+                  <DropShadow color="#00000022" offsetX="1" offsetY="1" radius="3" />
+               </effect>
+            </Button>
+            
+            <Button fx:id="btnVerGastos" onAction="#verGastosCuenta" prefHeight="35" prefWidth="130" 
+                    style="-fx-background-color: #4ECDC4; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" 
+                    text="Ver Gastos">
+               <font>
+                  <Font name="Monospaced Regular" size="12.0" />
+               </font>
+               <effect>
+                  <DropShadow color="#00000022" offsetX="1" offsetY="1" radius="3" />
+               </effect>
+            </Button>
+            
+            <Button fx:id="btnEliminarCuenta" onAction="#eliminarCuenta" prefHeight="35" prefWidth="140" 
+                    style="-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" 
+                    text="Eliminar Cuenta">
+               <font>
+                  <Font name="Monospaced Regular" size="12.0" />
+               </font>
+               <effect>
+                  <DropShadow color="#00000022" offsetX="1" offsetY="1" radius="3" />
+               </effect>
+            </Button>
+         </HBox>
+      </VBox>
+      
+      <!-- Botones -->
+      <HBox alignment="CENTER" spacing="20">
+         <Button onAction="#crearNuevaCuenta" prefHeight="40" prefWidth="150" 
+                 style="-fx-background-color: linear-gradient(to bottom, #4ECDC4, #45B7D1); -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" 
+                 text="Nueva Cuenta">
             <font>
-               <Font name="Monospaced Regular" size="12.0" />
+               <Font name="Monospaced Regular" size="13.0" />
             </font>
+            <effect>
+               <DropShadow color="#00000022" offsetX="1" offsetY="1" radius="3" />
+            </effect>
          </Button>
-         <Button fx:id="btnVerGastos" onAction="#verGastosCuenta" prefWidth="120" text="Ver Gastos">
+         
+         <Button onAction="#cerrar" prefHeight="40" prefWidth="100" 
+                 style="-fx-background-color: #96CEB4; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" 
+                 text="Cerrar">
             <font>
-               <Font name="Monospaced Regular" size="12.0" />
+               <Font name="Monospaced Regular" size="13.0" />
             </font>
-         </Button>
-         <Button fx:id="btnEliminarCuenta" onAction="#eliminarCuenta" prefHeight="23.0" prefWidth="170.0" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Eliminar Cuenta">
-            <font>
-               <Font name="Monospaced Regular" size="12.0" />
-            </font>
+            <effect>
+               <DropShadow color="#00000022" offsetX="1" offsetY="1" radius="3" />
+            </effect>
          </Button>
       </HBox>
    </VBox>
-   
-   <!-- Botones -->
-   <HBox spacing="20">
-      <Button onAction="#crearNuevaCuenta" prefWidth="150" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Nueva Cuenta">
-         <font>
-            <Font name="Monospaced Regular" size="12.0" />
-         </font>
-      </Button>
-      <Button onAction="#cerrar" prefWidth="100" text="Cerrar">
-         <font>
-            <Font name="Monospaced Regular" size="12.0" />
-         </font>
-      </Button>
-   </HBox>
-   
-</VBox>
+</StackPane>

@@ -1,0 +1,32 @@
+[ {
+  "descripcion" : "Límite: 200,00€ - CATEGORIA - INACTIVA",
+  "codigo" : 1,
+  "tipo" : "CATEGORIA",
+  "limite" : 200.0,
+  "categoria" : null,
+  "activa" : false,
+  "fechaCreacion" : "2025-12-29",
+  "usuarioId" : 1
+}, {
+  "descripcion" : "Límite: 50,00€ - CATEGORIA - transporte - ACTIVA",
+  "codigo" : 2,
+  "tipo" : "CATEGORIA",
+  "limite" : 50.0,
+  "categoria" : {
+    "codigo" : 2,
+    "nombre" : "transporte",
+    "descripcion" : "gasolina cochee, bus, tranvia,..."
+  },
+  "activa" : true,
+  "fechaCreacion" : "2025-12-29",
+  "usuarioId" : 1
+}, {
+  "descripcion" : "Límite: 55,00€ - SEMANAL - INACTIVA",
+  "codigo" : 3,
+  "tipo" : "SEMANAL",
+  "limite" : 55.0,
+  "categoria" : null,
+  "activa" : false,
+  "fechaCreacion" : "2025-12-29",
+  "usuarioId" : 1
+} ]

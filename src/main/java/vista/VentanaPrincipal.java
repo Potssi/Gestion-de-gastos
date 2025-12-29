@@ -1,16 +1,21 @@
 package vista;
 
 import controlador.Controlador;
+import controlador.ControladorAnimaciones;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import modelo.Categoria;
 import modelo.Gasto;
 
 import java.util.*;
@@ -36,39 +41,99 @@ public class VentanaPrincipal {
     @FXML
     private Button btnNotificaciones;
     
+    @FXML
+    private Button btnInsertarGasto;
+    
+    @FXML
+    private Button btnEstadisticas;
+    
+    @FXML
+    private MenuButton menuMasOpciones;
+    
     private Controlador controlador;
+    private ControladorAnimaciones animaciones;
     private ObservableList<Gasto> gastosObservableList;
     private List<CheckBox> checkBoxMeses;
     private Set<Integer> mesesSeleccionados;
     
     @FXML
     private void initialize() {
-        controlador = Controlador.getInstancia();
-        gastosObservableList = FXCollections.observableArrayList();
-        listaGastos.setItems(gastosObservableList);
-        checkBoxMeses = new ArrayList<>();
-        mesesSeleccionados = new HashSet<>();
-        
-        // Configurar la celda personalizada
-        listaGastos.setCellFactory(param -> new GastoListCell(this));
-        
-        // Mostrar el nombre del usuario actual
-        if (controlador.getUsuarioActual() != null) {
-            lblBienvenida.setText("¡Bienvenido " + controlador.getUsuarioActual().getNombre() + "!");
+        try {
+            controlador = Controlador.getInstancia();
+            animaciones = ControladorAnimaciones.getInstancia();
+            gastosObservableList = FXCollections.observableArrayList();
+            listaGastos.setItems(gastosObservableList);
+            checkBoxMeses = new ArrayList<>();
+            mesesSeleccionados = new HashSet<>();
+            
+            // Configurar la celda personalizada
+            listaGastos.setCellFactory(param -> new GastoListCell(this));
+            
+            // Mostrar el nombre del usuario actual
+            if (controlador.getUsuarioActual() != null) {
+                lblBienvenida.setText("¡Bienvenido " + controlador.getUsuarioActual().getNombre() + "!");
+            }
+            
+            // Configurar filtros
+            configurarFiltros();
+            
+            // Mostrar todos los gastos inicialmente
+            mostrarTodosLosGastos();
+            
+            // Actualizar notificaciones
+            actualizarContadorNotificaciones();
+            
+            // Verificar alertas al iniciar
+            verificarAlertasInicial();
+            
+            // Configurar animaciones cuando la UI esté lista
+            Platform.runLater(() -> {
+                configurarAnimaciones();
+            });
+          
+            
+        } catch (Exception e) {
+            System.err.println("Error en initialize de VentanaPrincipal: " + e.getMessage());
+            e.printStackTrace();
         }
-        
-        // Configurar filtros
-        configurarFiltros();
-        
-        // Mostrar todos los gastos inicialmente
-        mostrarTodosLosGastos();
-        
-        //actializar notificaciones
-        actualizarContadorNotificaciones();
-        
-        // Verificar alertas al iniciar
-        verificarAlertasInicial();
     }
+    
+    private void configurarAnimaciones() {
+        try {
+            // Animación de entrada para el título
+            animaciones.animarEntrada(lblBienvenida);
+            
+            // Efectos hover para botones principales
+            animaciones.aplicarEfectoHoverBoton(btnInsertarGasto);
+            animaciones.aplicarEfectoHoverBoton(btnEstadisticas);
+            animaciones.aplicarEfectoHoverBoton(btnNotificaciones);
+            animaciones.aplicarEfectoHoverMenuButton(menuMasOpciones);
+            
+            // Configurar hover para todos los botones en la ventana
+            Node root = lblBienvenida.getScene().getRoot();
+            animaciones.configurarHoverParaTodosLosBotones(root);
+            
+            // Animación para el total cuando cambia
+            lblTotal.textProperty().addListener((obs, oldVal, newVal) -> {
+                if (oldVal != null && newVal != null && !oldVal.equals(newVal)) {
+                    animaciones.animarPulsacion(lblTotal);
+                }
+            });
+            
+            // Animación de notificaciones cuando cambian
+            btnNotificaciones.textProperty().addListener((obs, oldVal, newVal) -> {
+                if (oldVal != null && newVal != null && !oldVal.equals(newVal)) {
+                    animaciones.animarPulsacionSutil(btnNotificaciones);
+                }
+            });
+            
+        } catch (Exception e) {
+            System.err.println("Error configurando animaciones: " + e.getMessage());
+        }
+    }
+    
+
+    
     /////////////////////////////////////////////////////FILTROS////////////////////////////////
     private void configurarFiltros() {
         // Configurar categorías
@@ -83,8 +148,8 @@ public class VentanaPrincipal {
         categorias.add("Todas las categorías"); // Opción por defecto
         
         // Añadir categorías desde el controlador
-        for (String nombreCategoria : controlador.getCategorias().keySet()) {
-            categorias.add(nombreCategoria);
+        for (Categoria categoria : controlador.getCategorias()) {
+        	categorias.add(categoria.getNombre());
         }
         
         // Si no hay categorías en el controlador, usar las predefinidas
@@ -232,6 +297,8 @@ public class VentanaPrincipal {
             // Actualizar contador de notificaciones
             actualizarContadorNotificaciones();
             
+            
+            
         } catch (Exception e) {
             e.printStackTrace();
             mostrarAlerta("Error", "No se pudo abrir la ventana de edición", Alert.AlertType.ERROR);
@@ -281,6 +348,7 @@ public class VentanaPrincipal {
             Stage stage = new Stage();
             stage.setTitle("Insertar Nuevo Gasto");
             stage.setScene(new Scene(root));
+            animaciones.animarEntrada(root);
             stage.showAndWait();
             
             // Actualizar después de insertar
@@ -364,7 +432,7 @@ public class VentanaPrincipal {
             // Mostrar alerta informativa si hay nuevas notificaciones
             
         } else {
-            btnNotificaciones.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-family: 'Monospaced';");
+            btnNotificaciones.setStyle("-fx-background-color: #2D8BA1; -fx-text-fill: white; -fx-font-family: 'Monospaced';");
         }
     }
     
@@ -483,6 +551,7 @@ public class VentanaPrincipal {
         alert.setTitle(titulo);
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
+        animaciones.animarAlerta(alert);
         alert.showAndWait();
     }
 }

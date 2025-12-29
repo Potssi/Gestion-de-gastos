@@ -62,8 +62,8 @@ public class VentanaAgregarGastoCuenta {
     private void cargarCategorias() {
         ObservableList<String> categorias = FXCollections.observableArrayList();
         
-        for (String nombreCategoria : controlador.getCategorias().keySet()) {
-            categorias.add(nombreCategoria);
+        for (Categoria categoria : controlador.getCategorias()) {
+            categorias.add(categoria.getNombre());
         }
         
         if (categorias.isEmpty()) {
@@ -119,11 +119,14 @@ public class VentanaAgregarGastoCuenta {
             String nombrePagador = comboPagadores.getValue();
             String descripcion = txtDescripcion.getText();
             
-            // Obtener categoría
-            Categoria categoria = controlador.getCategorias().get(nombreCategoria);
+            // Obtener la categoría del controlador
+            Categoria categoria = controlador.getCategoriaPorNombre(nombreCategoria);
+            
             if (categoria == null) {
-                categoria = new Categoria(nombreCategoria, "");
+                // Si la categoría no existe, crearla
                 controlador.crearCategoria(nombreCategoria, "");
+                // Obtenerla nuevamente
+                categoria = controlador.getCategoriaPorNombre(nombreCategoria);
             }
             
             // Agregar gasto a la cuenta
