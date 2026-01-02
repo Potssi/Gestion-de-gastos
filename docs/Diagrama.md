@@ -1,0 +1,1 @@
+1. Diagrama de clases del dominio del proyecto.

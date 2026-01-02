@@ -1,0 +1,1 @@
+6. Breve manual de usuario (debe incluir capturas de las ventanas para apoyar las explicaciones)

@@ -1,14 +1,18 @@
 package vista;
 
 import controlador.Controlador;
+import controlador.ControladorAnimaciones;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -46,15 +50,25 @@ public class VentanaEstadisticas {
     
     @FXML
     private StackPane stackPaneGraficos;
+    
+    @FXML
+    private Button btnVolver;
 
     private Controlador controlador;
+    private ControladorAnimaciones animaciones;
     private Map<String, Double> gastosPorCategoria;
     private ToggleGroup toggleGroupGraficos;
 
     @FXML
     private void initialize() {
         controlador = Controlador.getInstancia();
+        animaciones = ControladorAnimaciones.getInstancia();
         gastosPorCategoria = new HashMap<>();
+        
+        // Configurar animaciones cuando la UI esté lista
+        Platform.runLater(() -> {
+            configurarAnimaciones();
+        });
         
         // Configurar el ToggleGroup programáticamente
         toggleGroupGraficos = new ToggleGroup();
@@ -67,6 +81,54 @@ public class VentanaEstadisticas {
         
         // Configurar gráficos
         configurarGraficos();
+    }
+    
+    private void configurarAnimaciones() {
+        try {
+            // Animación de entrada para toda la ventana
+            Node root = stackPaneGraficos.getScene().getRoot();
+            animaciones.animarEntrada(root);
+            
+            // Efectos hover para botones y toggles
+            animaciones.aplicarEfectoHoverBoton(btnVolver);
+            
+            // Los ToggleButton no son Button regulares, necesitan configuración especial
+            configurarEfectoHoverToggleButton(toggleBarras);
+            configurarEfectoHoverToggleButton(toggleCircular);
+            
+        } catch (Exception e) {
+            System.err.println("Error configurando animaciones: " + e.getMessage());
+        }
+    }
+    
+    private void configurarEfectoHoverToggleButton(ToggleButton toggleButton) {
+        if (toggleButton == null) return;
+        
+        try {
+            toggleButton.setOnMouseEntered(e -> {
+                if (!toggleButton.isSelected()) {
+                    toggleButton.setStyle("-fx-background-color: #4ECDC4; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;");
+                }
+            });
+            
+            toggleButton.setOnMouseExited(e -> {
+                if (!toggleButton.isSelected()) {
+                    toggleButton.setStyle("-fx-background-color: #45B7D1; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;");
+                }
+            });
+            
+            // Cuando se selecciona, mantener color diferente
+            toggleButton.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                if (newVal) {
+                    toggleButton.setStyle("-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;");
+                } else {
+                    toggleButton.setStyle("-fx-background-color: #45B7D1; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;");
+                }
+            });
+            
+        } catch (Exception e) {
+            System.err.println("Error configurando efecto hover para ToggleButton: " + e.getMessage());
+        }
     }
 
     private void calcularEstadisticas() {
@@ -101,6 +163,14 @@ public class VentanaEstadisticas {
         lblCategoriaMayor.setText(String.format("Categoría con mayor gasto: %s (%.2f€)", 
             categoriaMayor.isEmpty() ? "-" : categoriaMayor, maxGasto));
         lblPromedioGasto.setText(String.format("Promedio por categoría: %.2f€", promedio));
+        
+        // Animación para las etiquetas cuando se actualizan
+        if (total > 0) {
+            Platform.runLater(() -> {
+                animaciones.animarPulsacionSutil(lblTotalGastos);
+                animaciones.animarPulsacionSutil(lblCategoriaMayor);
+            });
+        }
     }
 
     private void configurarGraficos() {
@@ -120,7 +190,7 @@ public class VentanaEstadisticas {
         barChart.setLegendVisible(false);
         
         // Título en Monospaced
-        barChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
+        barChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px; -fx-chart-title-fill: #45B7D1;");
         
         // Aplicar estilo Monospaced a los ejes
         CategoryAxis xAxis = (CategoryAxis) barChart.getXAxis();
@@ -128,8 +198,10 @@ public class VentanaEstadisticas {
         
         xAxis.setTickLabelFont(javafx.scene.text.Font.font("Monospaced", 12));
         yAxis.setTickLabelFont(javafx.scene.text.Font.font("Monospaced", 12));
-        xAxis.setTickLabelFont(javafx.scene.text.Font.font("Monospaced", 12));
-        yAxis.setTickLabelFont(javafx.scene.text.Font.font("Monospaced", 12));
+        
+        // Configurar colores de los ejes
+        xAxis.setStyle("-fx-text-fill: #45B7D1; -fx-tick-label-fill: #45B7D1;");
+        yAxis.setStyle("-fx-text-fill: #45B7D1; -fx-tick-label-fill: #45B7D1;");
         
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Gastos");
@@ -140,10 +212,12 @@ public class VentanaEstadisticas {
         
         barChart.getData().add(series);
         
-        // Personalizar colores de las barras
+        // Personalizar colores de las barras (manteniendo los colores originales)
         for (int i = 0; i < series.getData().size(); i++) {
             XYChart.Data<String, Number> data = series.getData().get(i);
-            data.getNode().setStyle("-fx-bar-fill: " + obtenerColor(i) + ";");
+            if (data.getNode() != null) {
+                data.getNode().setStyle("-fx-bar-fill: " + obtenerColor(i) + ";");
+            }
         }
     }
 
@@ -151,9 +225,10 @@ public class VentanaEstadisticas {
         pieChart.getData().clear();
         pieChart.setTitle("Distribución de Gastos por Categoría");
         pieChart.setLabelsVisible(true);
+        pieChart.setLabelLineLength(15);
         
         // Título en Monospaced
-        pieChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
+        pieChart.setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px; -fx-chart-title-fill: #45B7D1;");
         
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
         
@@ -167,14 +242,17 @@ public class VentanaEstadisticas {
         
         pieChart.setData(pieChartData);
         
-        // Configurar etiquetas en Monospaced
-        pieChart.setLabelLineLength(10);
-        
-        // Personalizar colores y añadir tooltips
+        // Personalizar colores (manteniendo los colores originales) y añadir tooltips
         int colorIndex = 0;
         for (PieChart.Data data : pieChartData) {
             final int index = colorIndex;
-            data.getNode().setStyle("-fx-pie-color: " + obtenerColor(index) + ";");
+            
+            // Aplicar color cuando el nodo esté disponible
+            data.nodeProperty().addListener((obs, oldNode, newNode) -> {
+                if (newNode != null) {
+                    newNode.setStyle("-fx-pie-color: " + obtenerColor(index) + ";");
+                }
+            });
             
             // Añadir tooltip
             data.getNode().setOnMouseEntered(event -> {
@@ -192,11 +270,12 @@ public class VentanaEstadisticas {
         }
         
         // Asegurar que las etiquetas usen Monospaced
-        for (javafx.scene.Node node : pieChart.lookupAll(".chart-pie-label")) {
+        pieChart.lookupAll(".chart-pie-label").forEach(node -> {
             if (node instanceof javafx.scene.control.Label) {
                 ((javafx.scene.control.Label) node).setFont(Font.font("Monospaced", 10));
+                ((javafx.scene.control.Label) node).setStyle("-fx-text-fill: #2C3E50;");
             }
-        }
+        });
     }
 
     private double getTotalGastos() {
@@ -205,31 +284,53 @@ public class VentanaEstadisticas {
 
     private void ajustarTamanioGraficos() {
         // Ajustar ambos gráficos al mismo tamaño que el StackPane
-        barChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty());
-        barChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty());
-        pieChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty());
-        pieChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty());
+        barChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty().subtract(40));
+        barChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty().subtract(40));
+        pieChart.prefWidthProperty().bind(stackPaneGraficos.widthProperty().subtract(40));
+        pieChart.prefHeightProperty().bind(stackPaneGraficos.heightProperty().subtract(40));
     }
 
     @FXML
     private void mostrarGraficoBarras() {
         barChart.setVisible(true);
         pieChart.setVisible(false);
+        
+        // Animación al cambiar gráfico
+        if (stackPaneGraficos != null) {
+            animaciones.animarPulsacionSutil(stackPaneGraficos);
+        }
     }
 
     @FXML
     private void mostrarGraficoCircular() {
         barChart.setVisible(false);
         pieChart.setVisible(true);
+        
+        // Animación al cambiar gráfico
+        if (stackPaneGraficos != null) {
+            animaciones.animarPulsacionSutil(stackPaneGraficos);
+        }
     }
 
     @FXML
     private void volverAPrincipal() {
-        Stage stage = (Stage) barChart.getScene().getWindow();
-        stage.close();
+        try {
+            // Animación de salida antes de cerrar
+            Node root = stackPaneGraficos.getScene().getRoot();
+            animaciones.animarSalida(root, () -> {
+                Stage stage = (Stage) barChart.getScene().getWindow();
+                stage.close();
+            });
+            
+        } catch (Exception e) {
+            // Fallback si falla la animación
+            Stage stage = (Stage) barChart.getScene().getWindow();
+            stage.close();
+        }
     }
 
     private String obtenerColor(int index) {
+        // Manteniendo los colores originales del gráfico
         String[] colores = {
             "#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7",
             "#DDA0DD", "#98D8C8", "#F7DC6F", "#BB8FCE", "#85C1E9",

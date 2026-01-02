@@ -1,32 +1,23 @@
 [ {
-  "descripcion" : "Límite: 200,00€ - CATEGORIA - INACTIVA",
+  "descripcion" : "Límite: 100,00€ - CATEGORIA - cosplay - ACTIVA",
   "codigo" : 1,
   "tipo" : "CATEGORIA",
-  "limite" : 200.0,
-  "categoria" : null,
-  "activa" : false,
-  "fechaCreacion" : "2025-12-29",
-  "usuarioId" : 1
-}, {
-  "descripcion" : "Límite: 50,00€ - CATEGORIA - transporte - ACTIVA",
-  "codigo" : 2,
-  "tipo" : "CATEGORIA",
-  "limite" : 50.0,
+  "limite" : 100.0,
   "categoria" : {
-    "codigo" : 2,
-    "nombre" : "transporte",
-    "descripcion" : "gasolina cochee, bus, tranvia,..."
+    "codigo" : 5,
+    "nombre" : "cosplay",
+    "descripcion" : "gastos de materiales, pelucas, etc"
   },
   "activa" : true,
-  "fechaCreacion" : "2025-12-29",
+  "fechaCreacion" : "2026-01-02",
   "usuarioId" : 1
 }, {
-  "descripcion" : "Límite: 55,00€ - SEMANAL - INACTIVA",
-  "codigo" : 3,
-  "tipo" : "SEMANAL",
-  "limite" : 55.0,
+  "descripcion" : "Límite: 50,00€ - MENSUAL - INACTIVA",
+  "codigo" : 2,
+  "tipo" : "MENSUAL",
+  "limite" : 50.0,
   "categoria" : null,
   "activa" : false,
-  "fechaCreacion" : "2025-12-29",
+  "fechaCreacion" : "2026-01-02",
   "usuarioId" : 1
 } ]

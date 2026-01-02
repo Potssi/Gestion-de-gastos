@@ -4,29 +4,10 @@
   "password" : "1234",
   "gastos" : [ {
     "mes" : 1,
-    "anio" : 2023,
-    "infoCompleta" : "26,50€ - gato - comida gato",
-    "nombreCategoria" : "gato",
-    "fechaFormateada" : "10/01/2023",
-    "id" : 1,
-    "cantidad" : 26.5,
-    "categoria" : {
-      "codigo" : 4,
-      "nombre" : "gato",
-      "descripcion" : "cosas para mi gato"
-    },
-    "descripcion" : "comida gato",
-    "fecha" : "2023-01-10",
-    "pagador" : null,
-    "usuarioId" : 1,
-    "pagadorId" : null,
-    "cuentaId" : null
-  }, {
-    "mes" : 12,
-    "anio" : 2025,
-    "infoCompleta" : "35,37€ - cosplay - Tela azul cielo",
+    "fechaFormateada" : "02/01/2026",
+    "anio" : 2026,
     "nombreCategoria" : "cosplay",
-    "fechaFormateada" : "29/12/2025",
+    "infoCompleta" : "35,37€ - cosplay - Tela azul cielo",
     "id" : 2,
     "cantidad" : 35.37,
     "categoria" : {
@@ -35,14 +16,117 @@
       "descripcion" : "gastos de materiales, pelucas, etc"
     },
     "descripcion" : "Tela azul cielo",
-    "fecha" : "2025-12-29",
+    "fecha" : "2026-01-02",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "fechaFormateada" : "02/01/2026",
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "infoCompleta" : "14,23€ - comida - menu mcdonals ",
+    "id" : 3,
+    "cantidad" : 14.23,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "menu mcdonals ",
+    "fecha" : "2026-01-02",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "fechaFormateada" : "02/01/2026",
+    "anio" : 2026,
+    "nombreCategoria" : "entretenimiento",
+    "infoCompleta" : "3,25€ - entretenimiento - globos fiesta",
+    "id" : 4,
+    "cantidad" : 3.25,
+    "categoria" : {
+      "codigo" : 3,
+      "nombre" : "entretenimiento",
+      "descripcion" : "cine, conciertos, hobbies"
+    },
+    "descripcion" : "globos fiesta",
+    "fecha" : "2026-01-02",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "fechaFormateada" : "02/01/2026",
+    "anio" : 2026,
+    "nombreCategoria" : "transporte",
+    "infoCompleta" : "5,62€ - transporte - tren",
+    "id" : 5,
+    "cantidad" : 5.62,
+    "categoria" : {
+      "codigo" : 2,
+      "nombre" : "transporte",
+      "descripcion" : "gasolina cochee, bus, tranvia,..."
+    },
+    "descripcion" : "tren",
+    "fecha" : "2026-01-02",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "fechaFormateada" : "02/01/2026",
+    "anio" : 2026,
+    "nombreCategoria" : "gato",
+    "infoCompleta" : "26,31€ - gato - comida gato",
+    "id" : 6,
+    "cantidad" : 26.31,
+    "categoria" : {
+      "codigo" : 4,
+      "nombre" : "gato",
+      "descripcion" : "cosas para mi gato"
+    },
+    "descripcion" : "comida gato",
+    "fecha" : "2026-01-02",
     "pagador" : null,
     "usuarioId" : 1,
     "pagadorId" : null,
     "cuentaId" : null
   } ],
-  "alertas" : [ ],
-  "notificaciones" : [ ],
-  "cuentas" : [ ],
+  "alertaIds" : [ 1, 2 ],
+  "notificacionIds" : [ 3, 2, 1 ],
+  "cuentaIds" : [ 1 ],
+  "premium" : false
+}, {
+  "id" : 2,
+  "nombre" : "Juan",
+  "password" : "1111",
+  "gastos" : [ ],
+  "alertaIds" : [ ],
+  "notificacionIds" : [ ],
+  "cuentaIds" : [ ],
+  "premium" : false
+}, {
+  "id" : 3,
+  "nombre" : "Pepe",
+  "password" : "2222",
+  "gastos" : [ ],
+  "alertaIds" : [ ],
+  "notificacionIds" : [ ],
+  "cuentaIds" : [ ],
+  "premium" : false
+}, {
+  "id" : 4,
+  "nombre" : "Rosa",
+  "password" : "3333",
+  "gastos" : [ ],
+  "alertaIds" : [ ],
+  "notificacionIds" : [ ],
+  "cuentaIds" : [ ],
   "premium" : false
 } ]

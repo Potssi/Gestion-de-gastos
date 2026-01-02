@@ -212,7 +212,7 @@
             </Button>
             
             <!-- Notificaciones - usando #FF6B6B del login -->
-            <Button fx:id="btnNotificaciones" onAction="#abrirNotificaciones" prefHeight="40" prefWidth="160" style="-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;">
+            <Button fx:id="btnNotificaciones" onAction="#abrirNotificaciones" prefHeight="36.0" prefWidth="169.0" style="-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;">
                <font>
                   <Font name="Monospaced Regular" size="13.0" />
                </font>
@@ -231,10 +231,10 @@
                </effect>
                <items>
                   <!-- Usando #96CEB4 para iconos -->
-                  <MenuItem onAction="#abrirCrearCategoria"  text="📁 Crear Nueva Categoría" />
-                  <MenuItem onAction="#abrirGestionAlertas"  text="⏰ Gestionar Alertas" />
-                  <MenuItem onAction="#abrirGestionCuentas"  text="👥 Gestionar Cuentas" />
-                  <MenuItem onAction="#abrirCrearCuenta"  text="➕ Crear Cuenta Compartida" />
+                  <MenuItem onAction="#abrirCrearCategoria" text="📁 Crear Nueva Categoría" />
+                  <MenuItem onAction="#abrirGestionAlertas" text="⏰ Gestionar Alertas" />
+                  <MenuItem onAction="#abrirGestionCuentas" text="👥 Gestionar Cuentas" />
+                  <MenuItem onAction="#abrirCrearCuenta" text="➕ Crear Cuenta Compartida" />
                   <SeparatorMenuItem />
                   <MenuItem onAction="#cerrarSesion" style="-fx-text-fill: #FF6B6B;" text="🚪 Cerrar Sesión" />
                </items>

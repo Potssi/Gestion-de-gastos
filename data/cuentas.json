@@ -1,71 +1,67 @@
 [ {
-  "nombre" : "algo",
+  "nombre" : "cena navidad",
+  "informacionDistribucion" : "Distribución equitativa: 33,3% por persona",
   "codigo" : 1,
   "personas" : [ {
     "id" : 1,
-    "nombre" : "aa",
-    "saldo" : 15.25
+    "nombre" : "raquel",
+    "saldo" : 11.666666666666668
   }, {
     "id" : 2,
-    "nombre" : "bb",
-    "saldo" : -1.75
+    "nombre" : "lucia",
+    "saldo" : 0.16666666666666696
   }, {
     "id" : 3,
-    "nombre" : "ccc",
-    "saldo" : -13.5
+    "nombre" : "rosa",
+    "saldo" : -11.833333333333332
   } ],
   "gastos" : [ {
-    "mes" : 12,
-    "anio" : 2025,
-    "infoCompleta" : "22,00€ - transporte - tren (Compartido: algo, Pagado por: aa)",
-    "nombreCategoria" : "transporte",
-    "fechaFormateada" : "29/12/2025",
-    "id" : 0,
-    "cantidad" : 22.0,
-    "categoria" : {
-      "codigo" : 2,
-      "nombre" : "transporte",
-      "descripcion" : "gasolina cochee, bus, tranvia,..."
-    },
-    "descripcion" : "tren",
-    "fecha" : "2025-12-29",
-    "pagador" : {
-      "id" : 1,
-      "nombre" : "aa",
-      "saldo" : 15.25
-    },
-    "usuarioId" : 1,
-    "pagadorId" : 1,
-    "cuentaId" : 1
-  }, {
-    "mes" : 12,
-    "anio" : 2025,
-    "infoCompleta" : "5,00€ - comida - agua (Compartido: algo, Pagado por: bb)",
+    "mes" : 1,
+    "infoCompleta" : "12,00€ - comida - gambas (Compartido: cena navidad, Pagado por: lucia)",
+    "anio" : 2026,
     "nombreCategoria" : "comida",
-    "fechaFormateada" : "29/12/2025",
+    "fechaFormateada" : "02/01/2026",
     "id" : 0,
-    "cantidad" : 5.0,
+    "cantidad" : 12.0,
     "categoria" : {
       "codigo" : 1,
       "nombre" : "comida",
       "descripcion" : "tanto compras como salir a comer"
     },
-    "descripcion" : "agua",
-    "fecha" : "2025-12-29",
+    "descripcion" : "gambas",
+    "fecha" : "2026-01-02",
     "pagador" : {
       "id" : 2,
-      "nombre" : "bb",
-      "saldo" : -1.75
+      "nombre" : "lucia",
+      "saldo" : 0.16666666666666696
     },
     "usuarioId" : 1,
     "pagadorId" : 2,
     "cuentaId" : 1
+  }, {
+    "mes" : 1,
+    "infoCompleta" : "23,50€ - entretenimiento - decoracion (Compartido: cena navidad, Pagado por: raquel)",
+    "anio" : 2026,
+    "nombreCategoria" : "entretenimiento",
+    "fechaFormateada" : "02/01/2026",
+    "id" : 0,
+    "cantidad" : 23.5,
+    "categoria" : {
+      "codigo" : 3,
+      "nombre" : "entretenimiento",
+      "descripcion" : "cine, conciertos, hobbies"
+    },
+    "descripcion" : "decoracion",
+    "fecha" : "2026-01-02",
+    "pagador" : {
+      "id" : 1,
+      "nombre" : "raquel",
+      "saldo" : 11.666666666666668
+    },
+    "usuarioId" : 1,
+    "pagadorId" : 1,
+    "cuentaId" : 1
   } ],
   "usuarioId" : 1,
-  "porcentajes" : {
-    "1" : 25.0,
-    "2" : 25.0,
-    "3" : 50.0
-  },
-  "tipo" : "PROPORCIONAL"
+  "tipo" : "EQUITATIVA"
 } ]

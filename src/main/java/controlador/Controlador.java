@@ -69,15 +69,18 @@ public class Controlador {
 		this.usuarioActual = usuario;
 	}
 	
-    public void crearUsuario(String nombre, String password) {
+    public boolean crearUsuario(String nombre, String password) {
         try {
             Usuario nuevoUsuario = new Usuario(nombre, password);
             repoUsuarios.guardar(nuevoUsuario);
             System.out.println("Usuario creado: " + nombre);
+            return true;
         } catch (ElementoExistenteException e) {
             System.out.println("Error: " + e.getMessage());
+            return false;
         } catch (ErrorPersistenciaException e) {
             System.out.println("Error de persistencia: " + e.getMessage());
+            return false;
         }
     }
 	
@@ -99,7 +102,7 @@ public class Controlador {
 		    }
 		}
 	 
-	 private void cargarDatosUsuario(Usuario usuario) {
+	 private void cargarDatosUsuarioantiguo(Usuario usuario) {
 		    if (usuario == null) return;
 		    
 		    // 1. Cargar gastos desde repositorio
@@ -121,6 +124,23 @@ public class Controlador {
 		    List<CuentaGasto> cuentasUsuario = repoCuentas.findCuentasByUsuarioId(usuario.getId());
 		    usuario.getCuentas().clear();
 		    usuario.getCuentas().addAll(cuentasUsuario);
+		}
+	 private void cargarDatosUsuario(Usuario usuario) {
+		    if (usuario == null) return;
+		    
+		    // 1. Cargar gastos desde repositorio
+		    List<Gasto> gastosUsuario = repoGastos.findGastosByUsuarioId(usuario.getId());
+		    usuario.getGastos().clear();
+		    usuario.getGastos().addAll(gastosUsuario);
+		    
+		    // 2. Cargar alertas desde repositorio
+		    usuario.cargarAlertasDesdeRepositorio(repoAlertas);
+		    
+		    // 3. Cargar notificaciones desde repositorio
+		    usuario.cargarNotificacionesDesdeRepositorio(repoNotificaciones);
+		    
+		    // 4. Cargar cuentas desde repositorio
+		    usuario.cargarCuentasDesdeRepositorio(repoCuentas);
 		}
 	  
 	 public void crearCategoria(String nombre, String descripcion) {

@@ -21,6 +21,9 @@ public class VentanaLogin {
     private Button btnIrPrincipal;
     
     @FXML
+    private Button btnCrearCuenta;
+    
+    @FXML
     private TextField usuario;
     
     @FXML
@@ -66,8 +69,11 @@ public class VentanaLogin {
 
     private void agregarEfectosInteractivos() {
         try {
-            // Efecto hover para el botón
+            // Efecto hover para los botones
             animaciones.aplicarEfectoHoverBoton(btnIrPrincipal);
+            
+            // Configurar efecto hover personalizado para el botón de crear cuenta
+            configurarHoverBotonTransparente(btnCrearCuenta);
             
             // Animaciones de foco para campos de texto
             animaciones.configurarAnimacionesFoco(usuario, "#FF6B6B", "#96CEB4");
@@ -75,6 +81,72 @@ public class VentanaLogin {
             
         } catch (Exception e) {
             System.err.println("Error agregando efectos interactivos: " + e.getMessage());
+        }
+    }
+    
+    private void configurarHoverBotonTransparente(Button boton) {
+        if (boton == null) return;
+        
+        boton.setOnMouseEntered(e -> {
+            boton.setStyle("-fx-background-color: transparent; -fx-text-fill: #FF6B6B; -fx-border-width: 0; -fx-cursor: hand; -fx-padding: 5;");
+        });
+        
+        boton.setOnMouseExited(e -> {
+            boton.setStyle("-fx-background-color: transparent; -fx-text-fill: #45B7D1; -fx-border-width: 0; -fx-cursor: hand; -fx-padding: 5;");
+        });
+    }
+    
+    @FXML
+    private void irACrearUsuario() {
+        try {
+            // Animación de salida
+            animaciones.animarSalida(gridPane, () -> {
+                abrirVentanaCrearUsuario();
+            });
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de creación de usuario");
+        }
+    }
+    
+    private void abrirVentanaCrearUsuario() {
+        try {
+            Stage stage = (Stage) btnIrPrincipal.getScene().getWindow();
+            stage.close();
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaCrearUsuario.fxml"));
+            Parent root = loader.load();
+            
+            Stage crearUsuarioStage = new Stage();
+            crearUsuarioStage.setTitle("Crear Usuario - Gestión de Gastos");
+            crearUsuarioStage.setScene(new Scene(root));
+            
+            // Animación de entrada para la nueva ventana
+            animaciones.animarEntrada(root);
+            crearUsuarioStage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrarAlerta("Error", "No se pudo abrir la ventana de creación de usuario");
+            
+            // Si falla, volver a abrir el login
+            abrirVentanaLogin();
+        }
+    }
+    
+    private void abrirVentanaLogin() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VentanaLogin.fxml"));
+            Parent root = loader.load();
+            
+            Stage loginStage = new Stage();
+            loginStage.setTitle("Login - Gestión de Gastos");
+            loginStage.setScene(new Scene(root));
+            loginStage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
     
