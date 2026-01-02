@@ -1,4 +1,4 @@
-package vista;
+ package vista;
 
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
@@ -387,7 +387,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Estadísticas de Gastos");
-            stage.setScene(new Scene(root, 700, 600));
+            stage.setScene(new Scene(root));
             stage.show();
             
         } catch (Exception e) {
@@ -406,7 +406,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Crear Nueva Categoría");
-            stage.setScene(new Scene(root, 400, 300));
+            stage.setScene(new Scene(root));
             stage.showAndWait();
             
             // Actualizar las categorías después de crear una nueva
@@ -445,7 +445,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Notificaciones");
-            stage.setScene(new Scene(root, 650, 500));
+            stage.setScene(new Scene(root));
             stage.show();
             
             // Cuando se cierre la ventana, actualizar el contador
@@ -467,7 +467,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Gestión de Alertas");
-            stage.setScene(new Scene(root, 500, 600));
+            stage.setScene(new Scene(root));
             stage.show();
             
         } catch (Exception e) {
@@ -489,7 +489,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Gestión de Cuentas Compartidas");
-            stage.setScene(new Scene(root, 650, 750));
+            stage.setScene(new Scene(root));
             stage.show();
             
         } catch (Exception e) {
@@ -506,7 +506,7 @@ public class VentanaPrincipal {
             
             Stage stage = new Stage();
             stage.setTitle("Crear Cuenta Compartida");
-            stage.setScene(new Scene(root, 550, 650));
+            stage.setScene(new Scene(root));
             stage.show();
             
         } catch (Exception e) {

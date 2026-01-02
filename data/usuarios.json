@@ -3,11 +3,11 @@
   "nombre" : "Lucia",
   "password" : "1234",
   "gastos" : [ {
-    "mes" : 1,
-    "fechaFormateada" : "02/01/2026",
-    "anio" : 2026,
     "nombreCategoria" : "cosplay",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
     "infoCompleta" : "35,37€ - cosplay - Tela azul cielo",
+    "mes" : 1,
     "id" : 2,
     "cantidad" : 35.37,
     "categoria" : {
@@ -22,11 +22,11 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "mes" : 1,
-    "fechaFormateada" : "02/01/2026",
-    "anio" : 2026,
     "nombreCategoria" : "comida",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
     "infoCompleta" : "14,23€ - comida - menu mcdonals ",
+    "mes" : 1,
     "id" : 3,
     "cantidad" : 14.23,
     "categoria" : {
@@ -41,11 +41,11 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "mes" : 1,
-    "fechaFormateada" : "02/01/2026",
-    "anio" : 2026,
     "nombreCategoria" : "entretenimiento",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
     "infoCompleta" : "3,25€ - entretenimiento - globos fiesta",
+    "mes" : 1,
     "id" : 4,
     "cantidad" : 3.25,
     "categoria" : {
@@ -60,11 +60,11 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "mes" : 1,
-    "fechaFormateada" : "02/01/2026",
-    "anio" : 2026,
     "nombreCategoria" : "transporte",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
     "infoCompleta" : "5,62€ - transporte - tren",
+    "mes" : 1,
     "id" : 5,
     "cantidad" : 5.62,
     "categoria" : {
@@ -79,11 +79,11 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "mes" : 1,
-    "fechaFormateada" : "02/01/2026",
-    "anio" : 2026,
     "nombreCategoria" : "gato",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
     "infoCompleta" : "26,31€ - gato - comida gato",
+    "mes" : 1,
     "id" : 6,
     "cantidad" : 26.31,
     "categoria" : {
@@ -106,7 +106,26 @@
   "id" : 2,
   "nombre" : "Juan",
   "password" : "1111",
-  "gastos" : [ ],
+  "gastos" : [ {
+    "nombreCategoria" : "entretenimiento",
+    "anio" : 2026,
+    "fechaFormateada" : "02/01/2026",
+    "infoCompleta" : "6,24€ - entretenimiento - cine",
+    "mes" : 1,
+    "id" : 1,
+    "cantidad" : 6.24,
+    "categoria" : {
+      "codigo" : 3,
+      "nombre" : "entretenimiento",
+      "descripcion" : "cine, conciertos, hobbies"
+    },
+    "descripcion" : "cine",
+    "fecha" : "2026-01-02",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
+  } ],
   "alertaIds" : [ ],
   "notificacionIds" : [ ],
   "cuentaIds" : [ ],

@@ -11,7 +11,7 @@
   "codigo" : 2,
   "mensaje" : "ALERTA MENSUAL: Has superado el límite de 50,00€. Gasto actual: 58,47€.",
   "fecha" : "2026-01-02T19:31:10",
-  "leida" : false,
+  "leida" : true,
   "alertaCodigo" : 2,
   "usuarioId" : 1
 }, {

@@ -165,6 +165,29 @@ public class ControladorAnimaciones {
         configurarAnimacionClicSimple(boton);
     }
     
+    public void configurarHoverBotonFlecha(Button boton) {
+        if (boton == null) return;
+        
+        boton.setOnMouseEntered(e -> {
+            boton.setStyle("-fx-background-color: #4ECDC4; -fx-text-fill: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-cursor: hand; -fx-font-size: 18px;");
+            animarEscala(boton, 1.0, 1.1, 150);
+        });
+        
+        boton.setOnMouseExited(e -> {
+            boton.setStyle("-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-cursor: hand; -fx-font-size: 16px;");
+            animarEscala(boton, 1.1, 1.0, 150);
+        });
+        
+        // Animación de clic
+        boton.setOnMousePressed(e -> {
+            animarEscala(boton, 1.1, 0.9, 100);
+        });
+        
+        boton.setOnMouseReleased(e -> {
+            animarEscala(boton, 0.9, 1.0, 100);
+        });
+    }
+    
     // ==================== ANIMACIONES DE CLIC ====================
     
     /**
