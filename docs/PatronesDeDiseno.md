@@ -1,4 +1,4 @@
-#4. Breve explicación de la arquitectura de la aplicación y decisiones de diseño que se consideren de interés para la comprensión del trabajo.
+# 4. Breve explicación de la arquitectura de la aplicación y decisiones de diseño que se consideren de interés para la comprensión del trabajo.
 
 ![ ](imagenes/arquitectura.png)
 
@@ -100,12 +100,12 @@
 
 ---
 
-#5. Explicación de los patrones de diseño usados.
+# 5. Explicación de los patrones de diseño usados.
 
 ### **1. SINGLETON - Controlador**
 **Propósito**: Asegurar que solo existe una instancia del Controlador en toda la aplicación.
 
-public class Controlador {
+	public class Controlador {
     private static Controlador unicaInstancia = new Controlador();
     
     private Controlador() {} // Constructor privado
@@ -113,7 +113,7 @@ public class Controlador {
     public static Controlador getInstancia() {
         return unicaInstancia;
     }
-}
+	}
 
 **Ventajas**:
 
@@ -128,23 +128,23 @@ public class Controlador {
 ### **2. STRATEGY - Sistema de Alertas**
 **Propósito**: Permite cambiar el algoritmo de cálculo de gastos para diferentes tipos de alertas.
 
-// Interfaz Estrategia
-public interface EstrategiaVerificacionAlerta {
+	// Interfaz Estrategia
+	public interface EstrategiaVerificacionAlerta {
     double calcularGasto(List<Gasto> gastos, Alerta alerta);
-}
+	}
 
-// Implementaciones concretas
-public class EstrategiaMensual implements EstrategiaVerificacionAlerta {
+	// Implementaciones concretas
+	public class EstrategiaMensual implements EstrategiaVerificacionAlerta {
     public double calcularGasto(List<Gasto> gastos, Alerta alerta) {
         // Calcula gastos del mes actual
     }
-}
+	}
 
-public class EstrategiaSemanal implements EstrategiaVerificacionAlerta {
+	public class EstrategiaSemanal implements EstrategiaVerificacionAlerta {
     public double calcularGasto(List<Gasto> gastos, Alerta alerta) {
         // Calcula gastos de la semana actual
     }
-}
+	}
 
 **Ventajas**:
 
@@ -159,17 +159,17 @@ public class EstrategiaSemanal implements EstrategiaVerificacionAlerta {
 ### **3. REPOSITORY - Persistencia JSON**
 **Propósito**: Abstraer el acceso a datos, separando la lógica de negocio del almacenamiento.
 
-public interface Repositorio<T, ID> {
+	public interface Repositorio<T, ID> {
     List<T> getAll();
     T findById(ID id);
     void guardar(T elemento);
     void eliminar(T elemento);
     T actualizar(T elemento);
-}
+	}
 
-public class RepoUsuariosJSONImpl implements RepoUsuarios {
+	public class RepoUsuariosJSONImpl implements RepoUsuarios {
     // Implementación específica para JSON
-}
+	}
 
 **Ventajas**:
 
@@ -184,7 +184,7 @@ public class RepoUsuariosJSONImpl implements RepoUsuarios {
 ### **4. FACTORY - RepositorioFactory**
 **Propósito**: Centralizar la creación de repositorios.
 
-public class RepositorioFactory {
+	public class RepositorioFactory {
     private static RepoUsuarios repoUsuarios;
     
     public static RepoUsuarios getRepoUsuarios() {
@@ -193,7 +193,7 @@ public class RepositorioFactory {
         }
         return repoUsuarios;
     }
-}
+	}
 
 **Ventajas**:
 
@@ -208,7 +208,7 @@ public class RepositorioFactory {
 ### **5. TEMPLATE METHOD - CuentaGasto**
 **Propósito**: Definir la estructura común dejando partes específicas a las subclases.
 
-public abstract class CuentaGasto {
+	public abstract class CuentaGasto {
     // Método concreto
     public void agregarPersona(Persona persona) {
         // Implementación común
@@ -218,7 +218,7 @@ public abstract class CuentaGasto {
     public abstract void agregarGasto(Gasto gasto, Persona pagador);
     public abstract void calcularSaldos();
     public abstract String getTipo();
-}
+	}
 
 **Ventajas**:
 
