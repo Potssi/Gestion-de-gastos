@@ -111,6 +111,7 @@
 
 ## **Diagrama de Secuencia: "Añadir Gasto"**
 
+![ ](../imagenes/diagrama_de_secuencia.png)
 
 ┌─────────┐     ┌─────────────┐     ┌─────────────┐     ┌──────────────┐     ┌──────────┐
 │  Vista  │     │ Controlador │     │ RepoGastos  │     │ RepoUsuarios │     │  JSON    │
