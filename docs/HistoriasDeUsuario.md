@@ -13,6 +13,10 @@
 - Rechazar inicio con credenciales incorrectas
 - Mantener sesión durante el uso
 
+![Crear cuenta](imagenes/crear_cuenta.png)
+
+![Iniciar sesión](imagenes/loguin.png)
+
 ---
 
 ### **Usuario 2: Gestión de Gastos Personales**
@@ -26,6 +30,15 @@
 - Filtrar gastos por categoría
 - Filtrar gastos por mes
 - Eliminar gastos
+- Editar gastos
+
+![Ventana Principal](imagenes/ventana_principal.png)
+
+![mas opciones](imagenes/opciones.png)
+
+![Crear Gatos](imagenes/crear_gasto.png)
+
+![Editar Gatos](imagenes/editar_gasto.png)
 
 ---
 
@@ -38,7 +51,8 @@
 - Crear nuevas categorías (comida, transporte, ocio...)
 - Asignar categorías a gastos
 - Ver gastos por categoría específica
-- Modificar categorías existentes
+
+![Crear categoria](imagenes/nueva_categoria.png)
 
 ---
 
@@ -52,6 +66,8 @@
 - Recibir notificación cuando se supere el límite
 - Activar/desactivar alertas
 - Ver historial de alertas activadas
+
+![alertas](imagenes/alertas.png)
 
 ---
 
@@ -68,6 +84,14 @@
 - Ver saldos (quién debe a quién)
 - Generar resumen de la cuenta
 
+![cuentas](imagenes/cuentas.png)
+
+![Crear cuentas](imagenes/crear_compartidas.png)
+
+![Crear gasto en cuenta](imagenes/gasto_cuentas.png)
+
+![ver gastos de cuentas](imagenes/ver_compartidos.png)
+
 ---
 
 ### **Usuario 6: Notificaciones**
@@ -81,6 +105,8 @@
 - Notificaciones automáticas por alertas
 - Historial de notificaciones
 
+![notificaciones](imagenes/notificaciones.png)
+
 ---
 
 ### **Usuario 7: Análisis y Estadísticas**
@@ -91,6 +117,8 @@
 **Criterios de aceptación:**
 - Ver distribución por categorías (gráfico)
 - Identificar categorías con mayor gasto
+
+![graficos](imagenes/graficos.png)
 
 ---
 
@@ -107,70 +135,12 @@
 
 ---
 
-# 3. Diagrama de Interacción para la Historia de Usuario 2
+# 3. Diagrama de Interacción para la Historia de Usuario 
 
 ## **Diagrama de Secuencia: "Añadir Gasto"**
 
 ![ ](imagenes/diagrama_de_secuencia.png)
 
-┌─────────┐     ┌─────────────┐     ┌─────────────┐     ┌──────────────┐     ┌──────────┐
-│  Vista  │     │ Controlador │     │ RepoGastos  │     │ RepoUsuarios │     │  JSON    │
-│ JavaFX  │     │             │     │             │     │              │     │  File    │
-└─────────┘     └─────────────┘     └─────────────┘     └──────────────┘     └──────────┘
-     │                 │                    │                    │                  │
-     │ 1. click        │                    │                    │                  │
-     │ "Añadir Gasto"  │                    │                    │                  │
-     │───────────────> │                    │                    │                  │
-     │                 │                    │                    │                  │
-     │                 │ 2. mostrarVentana()│                    │                  │
-     │<─────────────── │                    │                    │                  │
-     │                 │                    │                    │                  │
-     │ 3. usuario      │                    │                    │                  │
-     │ rellena datos   │                    │                    │                  │
-     │ (50€, comida)   │                    │                    │                  │
-     │                 │                    │                    │                  │
-     │ 4. click        │                    │                    │                  │
-     │ "Guardar"       │                    │                    │                  │
-     │───────────────> │                    │                    │                  │
-     │                 │                    │                    │                  │
-     │                 │ 5. validarDatos()  │                    │                  │
-     │                 │<───────────────────│                    │                  │
-     │                 │                    │                    │                  │
-     │                 │ 6. crearGasto()    │                    │                  │
-     │                 │───────────────────>│                    │                  │
-     │                 │                    │                    │                  │
-     │                 │                    │ 7. findById()      │                  │
-     │                 │                    │───────────────────>│                  │
-     │                 │                    │                    │ 8. cargar JSON   │
-     │                 │                    │                    │─────────────────>│
-     │                 │                    │                    │                  │─┐
-     │                 │                    │                    │<─────────────────│ │ 9. leer
-     │                 │                    │                    │    usuario       │ │    archivo
-     │                 │                    │<───────────────────│                  │<┘
-     │                 │                    │                    │                  │
-     │                 │                    │ 10. agregarGasto() │                  │
-     │                 │                    │<───────────────────│                  │
-     │                 │                    │                    │                  │
-     │                 │                    │ 11. actualizar()   │                  │
-     │                 │                    │───────────────────>│                  │
-     │                 │                    │                    │ 12. guardar JSON │
-     │                 │                    │                    │─────────────────>│
-     │                 │                    │                    │                  │─┐
-     │                 │                    │                    │                  │ │ 13. escribir
-     │                 │                    │                    │<─────────────────│ │    JSON
-     │                 │                    │<───────────────────│                  │<┘
-     │                 │                    │                    │                  │
-     │                 │ 14. verificarAlertas()                  │                  │
-     │                 │<───────────────────│                    │                  │
-     │                 │                    │                    │                  │
-     │                 │ 15. respuesta éxito│                    │                  │
-     │<─────────────── │                    │                    │                  │
-     │                 │                    │                    │                  │
-     │ 16. mostrar     │                    │                    │                  │
-     │ mensaje "Gasto  │                    │                    │                  │
-     │ guardado"       │                    │                    │                  │
- 
- 
 ## **Detalle de Pasos del Flujo "Añadir Gasto"**
 
 ### **Flujo Principal (Éxito)**
@@ -205,19 +175,4 @@
     - Vista muestra el mensaje de error al usuario
     - El formulario permanece abierto para corrección
 
-┌─────────┐     ┌─────────────┐
-│  Vista  │     │ Controlador │
-└─────────┘     └─────────────┘
-     │                 │
-     │ click "Guardar" │
-     │───────────────> │
-     │                 │
-     │                 │─┐
-     │                 │ │ 1. Validación falla
-     │                 │ │    (ej: cantidad = 0)
-     │                 │<┘
-     │                 │
-     │<─────────────── │
-     │   "Error:       │
-     │   cantidad > 0" │
-     │                 │
+![ ](imagenes/diagrama_secuencia_fallido.png)

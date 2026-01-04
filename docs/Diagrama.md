@@ -1,4 +1,4 @@
-**1. DIAGRAMA DE CLASES DEL DOMINIO DEL PROYECTO.**
+# 1. DIAGRAMA DE CLASES DEL DOMINIO DEL PROYECTO.
 
 Como el diagrama es muy grande voy a pasarlo en un link en vez de en una foto
 

@@ -1,151 +1,109 @@
-4. Breve explicación de la arquitectura de la aplicación y decisiones de diseño que se consideren de interés
-para la comprensión del trabajo.
+#4. Breve explicación de la arquitectura de la aplicación y decisiones de diseño que se consideren de interés para la comprensión del trabajo.
 
-┌─────────────────────────────────────────────────────┐
-│                   CAPA DE VISTA                      │
-│                  (JavaFX / FXML)                     │
-├─────────────────────────────────────────────────────┤
-│ VentanaPrincipal.fxml  VentanaInsertarGasto.fxml    │
-│ VentanaAlertas.fxml    VentanaCuentas.fxml          │
-│ ControladorAnimaciones.java                         │
-└─────────────────────────────────────────────────────┘
-                            ↓ (Eventos JavaFX)
-┌─────────────────────────────────────────────────────┐
-│                 CAPA DE CONTROLADOR                  │
-│                (Lógica de Negocio)                   │
-├─────────────────────────────────────────────────────┤
-│ Controlador.java (Singleton)                        │
-│  - Gestión de Usuario Actual                        │
-│  - Coordinación entre Modelo y Vista                │
-│  - Validación de Reglas de Negocio                  │
-└─────────────────────────────────────────────────────┘
-                            ↓ (LLamadas a métodos)
-┌─────────────────────────────────────────────────────┐
-│            CAPA DE DOMINIO / MODELO                 │
-│              (Entidades de Negocio)                 │
-├─────────────────────────────────────────────────────┤
-│ Usuario.java      Gasto.java      Categoria.java    │
-│ Alerta.java       Notificacion.java Persona.java    │
-│ CuentaGasto.java (abstract)                         │
-│   ├─ CuentaEquitativa.java                          │
-│   └─ CuentaProporcional.java                        │
-│ Tipo.java (enum)                                    │
-└─────────────────────────────────────────────────────┘
-                            ↓ (Patrón Repository)
-┌─────────────────────────────────────────────────────┐
-│            CAPA DE PERSISTENCIA                     │
-│                (Acceso a Datos)                     │
-├─────────────────────────────────────────────────────┤
-│ Repositorio.java (interface)                        │
-│ RepoUsuarios.java  RepoGastos.java                  │
-│ RepoAlertas.java   RepoNotificaciones.java          │
-│ RepoCuentas.java                                    │
-│                                                     │
-│ RepoUsuariosJSONImpl.java (implementación JSON)     │
-│ RepositorioFactory.java (Factory Pattern)           │
-│ JsonUtil.java (utilidades Jackson)                  │
-└─────────────────────────────────────────────────────┘
-                            ↓ (Serialización/IO)
-┌─────────────────────────────────────────────────────┐
-│                ALMACENAMIENTO                       │
-│                 (Archivos JSON)                     │
-├─────────────────────────────────────────────────────┤
-│ data/                                              │
-│   ├── usuarios.json                                │
-│   ├── gastos.json                                  │
-│   ├── categorias.json                              │
-│   ├── alertas.json                                 │
-│   ├── notificaciones.json                          │
-│   └── cuentas.json                                 │
-└─────────────────────────────────────────────────────┘
+![ ](imagenes/arquitectura.png)
 
-DECISIONES DE DISEÑO CLAVE
-1. Separación Estricta MVC
-Decisión: Implementar Modelo-Vista-Controlador de forma estricta
-Justificación:
+## DECISIONES DE DISEÑO CLAVE
+### **1. Separación Estricta MVC**
+**Decisión**: Implementar Modelo-Vista-Controlador de forma estricta
+**Justificación**:
 
-Mantenibilidad: Cambios en interfaz no afectan lógica de negocio
+- **Mantenibilidad**: Cambios en interfaz no afectan lógica de negocio
 
-Testeabilidad: Modelo y Controlador pueden testearse sin UI
+- **Testeabilidad**: Modelo y Controlador pueden testearse sin UI
 
-Responsabilidad Única: Cada clase tiene una razón para cambiar
+- **Responsabilidad Única**: Cada clase tiene una razón para cambiar
 
-2. Persistencia con JSON (no Base de Datos)
-Decisión: Usar archivos JSON en lugar de base de datos SQL
-Justificación:
+---
+### **2. Persistencia con JSON**
+**Decisión**: Usar archivos JSON en lugar de base de datos SQL
+**Justificación**:
 
-Simplicidad: Sin configuración de BD, funciona "out of the box"
+- **Simplicidad**: Sin configuración de BD, funciona "out of the box"
 
-Portabilidad: Archivos fácil de mover/copiar/backup
+- **Portabilidad**: Archivos fácil de mover/copiar/backup
 
-Transparencia: Datos visibles y editables manualmente
+- **Transparencia**: Datos visibles y editables manualmente
 
-Requisitos del proyecto: Especificado por el profesor
+- **Requisitos del proyecto**: Especificado por el profesor
 
-3. Singleton en Controlador
-Decisión: Un solo Controlador para toda la aplicación
-Justificación:
+---
 
-Estado Global: Usuario actual debe ser accesible desde cualquier ventana
+### **3. Singleton en Controlador**
+**Decisión**: Un solo Controlador para toda la aplicación
+**Justificación**:
 
-Consistencia: Evita múltiples instancias con estados diferentes
+- **Estado Global**: Usuario actual debe ser accesible desde cualquier ventana
 
-Patrón Común: Estándar en aplicaciones JavaFX
+- **Consistencia**: Evita múltiples instancias con estados diferentes
 
-4. Polimorfismo en Cuentas de Gasto
-Decisión: Clase abstracta CuentaGasto con implementaciones concretas
-Justificación:
+- **Patrón Común**: Estándar en aplicaciones JavaFX
 
-Extensibilidad: Fácil añadir nuevos tipos de cuentas
+---
 
-Principio Abierto/Cerrado: Nuevas funcionalidades sin modificar código existente
+### **4. Polimorfismo en Cuentas de Gasto**
+**Decisión**: Clase abstracta CuentaGasto con implementaciones concretas
+**Justificación**:
 
-Claridad: Diferencia clara entre equitativo y proporcional
+- **Extensibilidad**: Fácil añadir nuevos tipos de cuentas
 
-5. Strategy Pattern para Alertas
-Decisión: Interfaz EstrategiaVerificacionAlerta con múltiples implementaciones
-Justificación:
+- **Principio Abierto/Cerrado**: Nuevas funcionalidades sin modificar código existente
 
-Flexibilidad: Añadir nuevos tipos de alertas (diarias, anuales)
+- **Claridad**: Diferencia clara entre equitativo y proporcional
 
-Separación: Cálculo específico separado de la lógica de alerta
+---
 
-Mantenible: Cada estrategia en su propia clase
+### **5. Strategy Pattern para Alertas**
+**Decisión**: Interfaz EstrategiaVerificacionAlerta con múltiples implementaciones
+**Justificación**:
 
-6. Repository Pattern para Persistencia
-Decisión: Interfaz Repositorio<T> con implementación JSON
-Justificación:
+- **Flexibilidad**: Añadir nuevos tipos de alertas (diarias, anuales)
 
-Abstracción: Lógica de negocio no conoce detalles de almacenamiento
+- **Separación**: Cálculo específico separado de la lógica de alerta
 
-Cambiabilidad: Fácil cambiar a BD, API REST, etc.
+- **Mantenible**: Cada estrategia en su propia clase
 
-Testeable: Mock de repositorios para testing
+---
 
-7. IDs en lugar de Referencias Objeto-Completas en JSON
-Decisión: Serializar IDs en lugar de objetos completos
-Justificación:
+### **6. Repository Pattern para Persistencia**
+**Decisión**: Interfaz Repositorio<T> con implementación JSON
+**Justificación**:
 
-Evitar Referencias Cíclicas: Problema común en Jackson con objetos anidados
+- **Abstracción**: Lógica de negocio no conoce detalles de almacenamiento
 
-JSON Más Liviano: No duplicar datos
+- **Cambiabilidad**: Fácil cambiar a BD, API REST, etc.
 
-Deserialización Controlada: Reconstruir relaciones manualmente
+- **Testeable**: Mock de repositorios para testing
 
-8. Factory Pattern para Repositorios
-Decisión: RepositorioFactory centraliza creación de repositorios
-Justificación:
+---
 
-Encapsulación: Oculta detalles de implementación
+### **7. IDs en lugar de Referencias Objeto-Completas en JSON**
+**Decisión**: Serializar IDs en lugar de objetos completos
+**Justificación**:
 
-Singleton por Tipo: Una instancia por tipo de repositorio
+- **Evitar Referencias Cíclicas**: Problema común en Jackson con objetos anidados
 
-Configuración Centralizada: Rutas de archivos en un solo lugar
+- **JSON Más Liviano**: No duplicar datos
 
-5. Explicación de los patrones de diseño usados.
+- **Deserialización Controlada**: Reconstruir relaciones manualmente
 
-1. SINGLETON - Controlador
-Propósito: Asegurar que solo existe una instancia del Controlador en toda la aplicación.
+---
+
+### **8. Factory Pattern para Repositorios**
+**Decisión**: RepositorioFactory centraliza creación de repositorios
+**Justificación**:
+
+- **Encapsulación**: Oculta detalles de implementación
+
+- **Singleton por Tipo**: Una instancia por tipo de repositorio
+
+- **Configuración Centralizada**: Rutas de archivos en un solo lugar
+
+---
+
+#5. Explicación de los patrones de diseño usados.
+
+### **1. SINGLETON - Controlador**
+**Propósito**: Asegurar que solo existe una instancia del Controlador en toda la aplicación.
 
 public class Controlador {
     private static Controlador unicaInstancia = new Controlador();
@@ -157,16 +115,19 @@ public class Controlador {
     }
 }
 
-Ventajas:
+**Ventajas**:
 
-Acceso global desde cualquier parte de la aplicación
+- Acceso global desde cualquier parte de la aplicación
 
-Control centralizado del estado (usuario actual)
+- Control centralizado del estado (usuario actual)
 
-Evita inconsistencia de datos
+- Evita inconsistencia de datos
 
-2. STRATEGY - Sistema de Alertas
-Propósito: Permite cambiar el algoritmo de cálculo de gastos para diferentes tipos de alertas.
+---
+
+### **2. STRATEGY - Sistema de Alertas**
+**Propósito**: Permite cambiar el algoritmo de cálculo de gastos para diferentes tipos de alertas.
+
 // Interfaz Estrategia
 public interface EstrategiaVerificacionAlerta {
     double calcularGasto(List<Gasto> gastos, Alerta alerta);
@@ -184,16 +145,20 @@ public class EstrategiaSemanal implements EstrategiaVerificacionAlerta {
         // Calcula gastos de la semana actual
     }
 }
-Ventajas:
 
-Fácil añadir nuevos tipos de alertas (diaria, anual, etc.)
+**Ventajas**:
 
-Código mantenible y extensible
+- Fácil añadir nuevos tipos de alertas (diaria, anual, etc.)
 
-Separación de responsabilidades
+- Código mantenible y extensible
 
-3. REPOSITORY - Persistencia JSON
-Propósito: Abstraer el acceso a datos, separando la lógica de negocio del almacenamiento.
+- Separación de responsabilidades
+
+---
+
+### **3. REPOSITORY - Persistencia JSON**
+**Propósito**: Abstraer el acceso a datos, separando la lógica de negocio del almacenamiento.
+
 public interface Repositorio<T, ID> {
     List<T> getAll();
     T findById(ID id);
@@ -205,16 +170,20 @@ public interface Repositorio<T, ID> {
 public class RepoUsuariosJSONImpl implements RepoUsuarios {
     // Implementación específica para JSON
 }
-Ventajas:
 
-Cambiar el almacenamiento (JSON → BD) sin afectar el negocio
+**Ventajas**:
 
-Código testeable
+- Cambiar el almacenamiento (JSON → BD) sin afectar el negocio
 
-Separación de preocupaciones
+- Código testeable
 
-4. FACTORY - RepositorioFactory
-Propósito: Centralizar la creación de repositorios.
+- Separación de preocupaciones
+
+---
+
+### **4. FACTORY - RepositorioFactory**
+**Propósito**: Centralizar la creación de repositorios.
+
 public class RepositorioFactory {
     private static RepoUsuarios repoUsuarios;
     
@@ -225,16 +194,20 @@ public class RepositorioFactory {
         return repoUsuarios;
     }
 }
-Ventajas:
 
-Encapsula la lógica de creación
+**Ventajas**:
 
-Fácil cambiar implementaciones
+- Encapsula la lógica de creación
 
-Singleton para cada repositorio
+- Fácil cambiar implementaciones
 
-5. TEMPLATE METHOD - CuentaGasto
-Propósito: Definir la estructura común dejando partes específicas a las subclases.
+- Singleton para cada repositorio
+
+---
+
+### **5. TEMPLATE METHOD - CuentaGasto**
+**Propósito**: Definir la estructura común dejando partes específicas a las subclases.
+
 public abstract class CuentaGasto {
     // Método concreto
     public void agregarPersona(Persona persona) {
@@ -246,13 +219,14 @@ public abstract class CuentaGasto {
     public abstract void calcularSaldos();
     public abstract String getTipo();
 }
-Ventajas:
 
-Reutilización de código común
+**Ventajas**:
 
-Forzar estructura consistente
+- Reutilización de código común
 
-Flexibilidad en implementaciones específicas
+- Forzar estructura consistente
+
+- Flexibilidad en implementaciones específicas
 
 
 
