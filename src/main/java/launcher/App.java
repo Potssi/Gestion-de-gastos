@@ -15,7 +15,6 @@ public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
     	
-    	//////////////////// cuando este la persistencia esto se quita
     	Controlador controlador = Controlador.getInstancia();
     	//controlador.inicializarDatosDemo(); // Una sola llamada
     	////////////////////////

@@ -55,16 +55,6 @@ public class VentanaCrearUsuario {
             // Animación de entrada para todo el gridPane
             animaciones.animarEntrada(gridPane);
             
-            // Animación secuencial para los elementos
-            if (gridPane != null && !gridPane.getChildren().isEmpty()) {
-                for (int i = 1; i < gridPane.getChildren().size(); i++) {
-                    Node node = gridPane.getChildren().get(i);
-                    if (node != null) {
-                        animaciones.animarEntradaConSlide(node, i * 100);
-                    }
-                }
-            }
-            
         } catch (Exception e) {
             System.err.println("Error configurando animaciones de entrada: " + e.getMessage());
         }

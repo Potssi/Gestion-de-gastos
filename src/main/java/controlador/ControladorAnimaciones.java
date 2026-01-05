@@ -117,7 +117,7 @@ public class ControladorAnimaciones {
             
         } catch (Exception e) {
             System.err.println("Error aplicando efecto hover: " + e.getMessage());
-            aplicarEfectoHoverSimple(boton); // Fallback simple
+            aplicarEfectoHoverSimple(boton);
         }
     }
     
@@ -163,29 +163,6 @@ public class ControladorAnimaciones {
         });
         
         configurarAnimacionClicSimple(boton);
-    }
-    
-    public void configurarHoverBotonFlecha(Button boton) {
-        if (boton == null) return;
-        
-        boton.setOnMouseEntered(e -> {
-            boton.setStyle("-fx-background-color: #4ECDC4; -fx-text-fill: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-cursor: hand; -fx-font-size: 18px;");
-            animarEscala(boton, 1.0, 1.1, 150);
-        });
-        
-        boton.setOnMouseExited(e -> {
-            boton.setStyle("-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-cursor: hand; -fx-font-size: 16px;");
-            animarEscala(boton, 1.1, 1.0, 150);
-        });
-        
-        // Animación de clic
-        boton.setOnMousePressed(e -> {
-            animarEscala(boton, 1.1, 0.9, 100);
-        });
-        
-        boton.setOnMouseReleased(e -> {
-            animarEscala(boton, 0.9, 1.0, 100);
-        });
     }
     
     // ==================== ANIMACIONES DE CLIC ====================
@@ -279,28 +256,6 @@ public class ControladorAnimaciones {
             shake.play();
         } catch (Exception e) {
             System.err.println("Error en animación shake: " + e.getMessage());
-        }
-    }
-    
-    // ==================== ANIMACIONES DE ROTACIÓN ====================
-    
-    /**
-     * Animación de rotación (para notificaciones u otros elementos)
-     */
-    public void animarRotacion(Node nodo) {
-        animarRotacion(nodo, 360, 400);
-    }
-    
-    /**
-     * Animación de rotación con parámetros personalizados
-     */
-    public void animarRotacion(Node nodo, double angulo, int duracionMs) {
-        try {
-            RotateTransition rotate = new RotateTransition(Duration.millis(duracionMs), nodo);
-            rotate.setByAngle(angulo);
-            rotate.play();
-        } catch (Exception e) {
-            System.err.println("Error en animación de rotación: " + e.getMessage());
         }
     }
     

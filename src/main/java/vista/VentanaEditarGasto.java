@@ -1,5 +1,8 @@
 package vista;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
 import javafx.application.Platform;
@@ -88,9 +91,11 @@ public class VentanaEditarGasto {
             ObservableList<String> categoriasList = FXCollections.observableArrayList();
             
             // Añadir las categorías predefinidas del controlador  
-            for (Categoria categoria : controlador.getCategorias()) {
-                categoriasList.add(categoria.getNombre());
-            }
+            List<String> nombresCategorias = controlador.getCategorias().stream()
+                    .map(Categoria::getNombre)
+                    .collect(Collectors.toList());
+                
+            categoriasList.addAll(nombresCategorias);
             
             // Si no hay categorías en el controlador, usar las predefinidas
             if (categoriasList.isEmpty()) {
@@ -160,7 +165,7 @@ public class VentanaEditarGasto {
             // Crear gasto actualizado CON EL ID ORIGINAL
             Gasto gastoActualizado = new Gasto(cantidad, categoria, descripcion);
             
-            // IMPORTANTE: Mantener la fecha original
+            // Mantener la fecha original
             gastoActualizado.setFecha(gastoAEditar.getFecha());
             
             // Actualizar el gasto
@@ -207,7 +212,7 @@ public class VentanaEditarGasto {
             });
             
         } catch (Exception e) {
-            // Fallback si falla la animación
+            //si falla la animación
             cerrarVentana();
         }
     }

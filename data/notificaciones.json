@@ -22,4 +22,28 @@
   "leida" : false,
   "alertaCodigo" : 2,
   "usuarioId" : 1
+}, {
+  "fechaFormateada" : "04/01/2026 21:04",
+  "codigo" : 4,
+  "mensaje" : "ALERTA MENSUAL: Has superado el límite de 20,00€. Gasto actual: 162,90€.",
+  "fecha" : "2026-01-04T21:04:37",
+  "leida" : true,
+  "alertaCodigo" : 4,
+  "usuarioId" : 2
+}, {
+  "fechaFormateada" : "04/01/2026 21:06",
+  "codigo" : 5,
+  "mensaje" : "ALERTA SEMANAL: Has superado el límite de 25,00€. Gasto actual: 60,00€. Categoría: comida",
+  "fecha" : "2026-01-04T21:06:00",
+  "leida" : true,
+  "alertaCodigo" : 5,
+  "usuarioId" : 2
+}, {
+  "fechaFormateada" : "04/01/2026 21:06",
+  "codigo" : 6,
+  "mensaje" : "ALERTA CATEGORIA: Has superado el límite de 55,00€. Gasto actual: 60,00€. Categoría: comida",
+  "fecha" : "2026-01-04T21:06:00",
+  "leida" : true,
+  "alertaCodigo" : 6,
+  "usuarioId" : 2
 } ]

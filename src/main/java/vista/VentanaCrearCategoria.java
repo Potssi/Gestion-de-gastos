@@ -118,7 +118,7 @@ public class VentanaCrearCategoria {
             });
             
         } catch (Exception e) {
-            // Fallback si falla la animación
+            //si falla la animación
             cerrarVentana();
         }
     }

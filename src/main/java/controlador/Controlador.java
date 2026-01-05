@@ -384,10 +384,9 @@ public class Controlador {
 	        try {
 	            repoNotificaciones.marcarTodasComoLeidas(usuarioActual.getId());
 	            
-	            // También actualizar en memoria
-	            for (Notificacion n : usuarioActual.getNotificaciones()) {
-	                n.marcarComoLeida();
-	            }
+	            // También actualizar en memoria usando Stream
+	            usuarioActual.getNotificaciones().stream()
+	                .forEach(Notificacion::marcarComoLeida);
 	        } catch (Exception e) {
 	            System.out.println("Error al marcar notificaciones: " + e.getMessage());
 	        }
@@ -420,9 +419,8 @@ public class Controlador {
 	        List<Gasto> gastos = getGastos(); // Ahora usa repositorio
 	        List<Alerta> alertasActivas = getAlertasActivas();
 	        
-	        for (Alerta alerta : alertasActivas) {
-	            verificarAlertaIndividual(alerta, gastos);
-	        }
+	        alertasActivas.stream()
+	            .forEach(alerta -> verificarAlertaIndividual(alerta, gastos));
 	    }
 	    
 	    private void verificarAlertaIndividual(Alerta alerta, List<Gasto> gastos) {
@@ -451,11 +449,10 @@ public class Controlador {
 	        try {
 	            CuentaEquitativa cuenta = new CuentaEquitativa(nombre);
 	            
-	            // Crear y agregar personas
-	            for (String nombrePersona : nombresPersonas) {
-	                Persona persona = new Persona(nombrePersona, 0.0);
-	                cuenta.agregarPersona(persona);
-	            }
+	            // Crear y agregar personas usando Stream
+	            nombresPersonas.stream()
+	                .map(nombrePersona -> new Persona(nombrePersona, 0.0))
+	                .forEach(cuenta::agregarPersona);
 	            
 	            repoCuentas.guardarCuenta(cuenta, usuarioActual.getId());
 	            
@@ -477,15 +474,20 @@ public class Controlador {
 	        try {
 	            CuentaProporcional cuenta = new CuentaProporcional(nombre);
 	            
-	            // Crear personas y mapear porcentajes
-	            Map<Persona, Double> porcentajesPersonas = new HashMap<>();
-	            for (Map.Entry<String, Double> entry : porcentajes.entrySet()) {
-	                Persona persona = new Persona(entry.getKey(), 0.0);
-	                // Asignar ID temporal
-	                persona.setId(porcentajesPersonas.size() + 1);
-	                cuenta.agregarPersona(persona);
-	                porcentajesPersonas.put(persona, entry.getValue());
-	            }
+	            // Usando Stream para crear personas y mapear porcentajes
+	            final int[] idCounter = {1}; // Array para contador mutable en lambda
+	            
+	            // Crear mapa de porcentajes usando Stream
+	            Map<Persona, Double> porcentajesPersonas = porcentajes.entrySet().stream()
+	                .collect(Collectors.toMap(
+	                    entry -> {
+	                        Persona persona = new Persona(entry.getKey(), 0.0);
+	                        persona.setId(idCounter[0]++);
+	                        cuenta.agregarPersona(persona);
+	                        return persona;
+	                    },
+	                    Map.Entry::getValue
+	                ));
 	            
 	            // Establecer porcentajes usando el nuevo método
 	            if (cuenta.establecerPorcentajes(porcentajesPersonas)) {
@@ -527,9 +529,6 @@ public class Controlador {
 				// Crear el gasto - NO asignarlo al usuario
 				Gasto gasto = new Gasto(cantidad, categoria, descripcion, pagador, cuenta);
 				gasto.setUsuarioId(usuarioActual.getId());
-				
-				// IMPORTANTE: NO agregar a repoGastos - solo a la cuenta
-				// repoGastos.guardarGasto(gasto, usuarioActual.getId()); // ← ELIMINA ESTA LÍNEA
 				
 				// Solo agregar a la cuenta
 				cuenta.agregarGasto(gasto, pagador);
@@ -578,11 +577,15 @@ public class Controlador {
 	        sb.append("Número de gastos: ").append(cuenta.getGastos().size()).append("\n");
 	        sb.append("\n=== SALDOS ===\n");
 	        
-	        for (Persona persona : cuenta.getPersonas()) {
-	            String saldoFormato = String.format("%.2f", persona.getSaldo());
-	            String estado = persona.getSaldo() > 0 ? " (DEBEN)" : persona.getSaldo() < 0 ? " (DEBE)" : " (A PUNTO)";
-	            sb.append(String.format("- %s: %s€%s\n", persona.getNombre(), saldoFormato, estado));
-	        }
+	        //procesar personas
+	        cuenta.getPersonas().stream()
+	            .map(persona -> {
+	                String saldoFormato = String.format("%.2f", persona.getSaldo());
+	                String estado = persona.getSaldo() > 0 ? " (DEBEN)" : 
+	                               persona.getSaldo() < 0 ? " (DEBE)" : " (A PUNTO)";
+	                return String.format("- %s: %s€%s", persona.getNombre(), saldoFormato, estado);
+	            })
+	            .forEach(sb::append);
 	        
 	        // Información específica según el tipo
 	        if (cuenta instanceof CuentaEquitativa) {
@@ -600,10 +603,16 @@ public class Controlador {
 	        try {
 	            CuentaGasto cuenta = repoCuentas.findCuentaByNombre(nombreCuenta, usuarioActual.getId());
 	            if (cuenta != null) {
-	                // Eliminar los gastos asociados de la cuenta
-	                for (Gasto gasto : cuenta.getGastos()) {
-	                    repoGastos.eliminarGasto(gasto, usuarioActual.getId());
-	                }
+	                // Eliminar los gastos asociados de la cuenta usando Stream
+	                cuenta.getGastos().stream()
+	                    .forEach(gasto -> {
+							try {
+								repoGastos.eliminarGasto(gasto, usuarioActual.getId());
+							} catch (ErrorPersistenciaException e) {
+								// TODO Auto-generated catch block
+								e.printStackTrace();
+							}
+						});
 	                
 	                // Eliminar la cuenta
 	                repoCuentas.eliminarCuenta(cuenta, usuarioActual.getId());
@@ -623,22 +632,9 @@ public class Controlador {
 	    
 
 	  
-	  //////////////////////////BORRAR CUANDO ESTE LA PERSISTENCIA//////////////////////////////////
-		
-		 public void crearGasto(double cantidad, LocalDate fecha, Categoria categoria, String descripcion) {
-		        Gasto gasto = new Gasto(cantidad, fecha, categoria, descripcion);
-		        
-		        // Simplemente añadimos el gasto a la lista del usuario actual
-		        if (usuarioActual != null) {
-		            usuarioActual.getGastos().add(gasto);
-		            System.out.println("Gasto añadido: " + cantidad + "€ en " + categoria.getNombre());
-		        }
-		    }
+	  //////////////////////////Demo para crear un usuario con gastos automaticamente//////////////////////////////////
 		
 	    // ACTUALIZA el método de inicialización:  
-		 
-		 
-		
 	    public void inicializarDatosDemo() {
 	        try {
 	            // Crear usuario

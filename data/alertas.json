@@ -20,4 +20,52 @@
   "activa" : false,
   "fechaCreacion" : "2026-01-02",
   "usuarioId" : 1
+}, {
+  "descripcion" : "Límite: 100,00€ - MENSUAL - comida - ACTIVA",
+  "codigo" : 3,
+  "tipo" : "MENSUAL",
+  "limite" : 100.0,
+  "categoria" : {
+    "codigo" : 1,
+    "nombre" : "comida",
+    "descripcion" : "tanto compras como salir a comer"
+  },
+  "activa" : true,
+  "fechaCreacion" : "2026-01-04",
+  "usuarioId" : 2
+}, {
+  "descripcion" : "Límite: 20,00€ - MENSUAL - INACTIVA",
+  "codigo" : 4,
+  "tipo" : "MENSUAL",
+  "limite" : 20.0,
+  "categoria" : null,
+  "activa" : false,
+  "fechaCreacion" : "2026-01-04",
+  "usuarioId" : 2
+}, {
+  "descripcion" : "Límite: 25,00€ - SEMANAL - comida - ACTIVA",
+  "codigo" : 5,
+  "tipo" : "SEMANAL",
+  "limite" : 25.0,
+  "categoria" : {
+    "codigo" : 1,
+    "nombre" : "comida",
+    "descripcion" : "tanto compras como salir a comer"
+  },
+  "activa" : true,
+  "fechaCreacion" : "2026-01-04",
+  "usuarioId" : 2
+}, {
+  "descripcion" : "Límite: 55,00€ - CATEGORIA - comida - ACTIVA",
+  "codigo" : 6,
+  "tipo" : "CATEGORIA",
+  "limite" : 55.0,
+  "categoria" : {
+    "codigo" : 1,
+    "nombre" : "comida",
+    "descripcion" : "tanto compras como salir a comer"
+  },
+  "activa" : true,
+  "fechaCreacion" : "2026-01-04",
+  "usuarioId" : 2
 } ]

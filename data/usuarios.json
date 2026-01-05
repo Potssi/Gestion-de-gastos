@@ -3,11 +3,10 @@
   "nombre" : "Lucia",
   "password" : "1234",
   "gastos" : [ {
-    "nombreCategoria" : "cosplay",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "35,37€ - cosplay - Tela azul cielo",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "cosplay",
+    "fechaFormateada" : "02/01/2026",
     "id" : 2,
     "cantidad" : 35.37,
     "categoria" : {
@@ -22,11 +21,10 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "nombreCategoria" : "comida",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "14,23€ - comida - menu mcdonals ",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "02/01/2026",
     "id" : 3,
     "cantidad" : 14.23,
     "categoria" : {
@@ -41,11 +39,10 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "nombreCategoria" : "entretenimiento",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "3,25€ - entretenimiento - globos fiesta",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "entretenimiento",
+    "fechaFormateada" : "02/01/2026",
     "id" : 4,
     "cantidad" : 3.25,
     "categoria" : {
@@ -60,11 +57,10 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "nombreCategoria" : "transporte",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "5,62€ - transporte - tren",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "transporte",
+    "fechaFormateada" : "02/01/2026",
     "id" : 5,
     "cantidad" : 5.62,
     "categoria" : {
@@ -79,11 +75,10 @@
     "pagadorId" : null,
     "cuentaId" : null
   }, {
-    "nombreCategoria" : "gato",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "26,31€ - gato - comida gato",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "gato",
+    "fechaFormateada" : "02/01/2026",
     "id" : 6,
     "cantidad" : 26.31,
     "categoria" : {
@@ -97,21 +92,56 @@
     "usuarioId" : 1,
     "pagadorId" : null,
     "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 7,
+    "cantidad" : 2.5,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "desayudo",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "cosplay",
+    "fechaFormateada" : "05/01/2026",
+    "id" : 8,
+    "cantidad" : 14.23,
+    "categoria" : {
+      "codigo" : 5,
+      "nombre" : "cosplay",
+      "descripcion" : "gastos de materiales, pelucas, etc"
+    },
+    "descripcion" : "peluca",
+    "fecha" : "2026-01-05",
+    "pagador" : null,
+    "usuarioId" : 1,
+    "pagadorId" : null,
+    "cuentaId" : null
   } ],
   "alertaIds" : [ 1, 2 ],
   "notificacionIds" : [ 3, 2, 1 ],
-  "cuentaIds" : [ 1 ],
+  "cuentaIds" : [ 1, 2 ],
   "premium" : false
 }, {
   "id" : 2,
   "nombre" : "Juan",
   "password" : "1111",
   "gastos" : [ {
-    "nombreCategoria" : "entretenimiento",
-    "anio" : 2026,
-    "fechaFormateada" : "02/01/2026",
-    "infoCompleta" : "6,24€ - entretenimiento - cine",
     "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "entretenimiento",
+    "fechaFormateada" : "02/01/2026",
     "id" : 1,
     "cantidad" : 6.24,
     "categoria" : {
@@ -125,9 +155,99 @@
     "usuarioId" : 2,
     "pagadorId" : null,
     "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 2,
+    "cantidad" : 12.35,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "carniceria",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "transporte",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 3,
+    "cantidad" : 0.56,
+    "categoria" : {
+      "codigo" : 2,
+      "nombre" : "transporte",
+      "descripcion" : "gasolina cochee, bus, tranvia,..."
+    },
+    "descripcion" : "bus",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 4,
+    "cantidad" : 23.75,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "mercado",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 5,
+    "cantidad" : 60.0,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "algo",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
+  }, {
+    "mes" : 1,
+    "anio" : 2026,
+    "nombreCategoria" : "comida",
+    "fechaFormateada" : "04/01/2026",
+    "id" : 6,
+    "cantidad" : 60.0,
+    "categoria" : {
+      "codigo" : 1,
+      "nombre" : "comida",
+      "descripcion" : "tanto compras como salir a comer"
+    },
+    "descripcion" : "mas cosas",
+    "fecha" : "2026-01-04",
+    "pagador" : null,
+    "usuarioId" : 2,
+    "pagadorId" : null,
+    "cuentaId" : null
   } ],
-  "alertaIds" : [ ],
-  "notificacionIds" : [ ],
+  "alertaIds" : [ 3 ],
+  "notificacionIds" : [ 4 ],
   "cuentaIds" : [ ],
   "premium" : false
 }, {

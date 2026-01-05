@@ -21,9 +21,11 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import modelo.Gasto;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class VentanaEstadisticas {
 
@@ -70,7 +72,7 @@ public class VentanaEstadisticas {
             configurarAnimaciones();
         });
         
-        // Configurar el ToggleGroup programáticamente
+        // Configurar el ToggleGroup
         toggleGroupGraficos = new ToggleGroup();
         toggleBarras.setToggleGroup(toggleGroupGraficos);
         toggleCircular.setToggleGroup(toggleGroupGraficos);
@@ -134,26 +136,26 @@ public class VentanaEstadisticas {
     private void calcularEstadisticas() {
         List<Gasto> gastos = controlador.getGastos();
         
-        // Calcular gastos por categoría
-        for (Gasto gasto : gastos) {
-            String categoria = gasto.getCategoria().getNombre();
-            double cantidad = gasto.getCantidad();
-            
-            gastosPorCategoria.put(categoria, gastosPorCategoria.getOrDefault(categoria, 0.0) + cantidad);
-        }
+        // Calcular gastos por categoría y actualizar el mapa existente
+        gastosPorCategoria.clear();
+        gastos.stream()
+            .forEach(gasto -> gastosPorCategoria.merge(
+                gasto.getCategoria().getNombre(),
+                gasto.getCantidad(),
+                Double::sum
+            ));
         
         // Calcular total
-        double total = gastosPorCategoria.values().stream().mapToDouble(Double::doubleValue).sum();
+        double total = gastosPorCategoria.values().stream()
+            .mapToDouble(Double::doubleValue)
+            .sum();
         
         // Encontrar categoría con mayor gasto
-        String categoriaMayor = "";
-        double maxGasto = 0;
-        for (Map.Entry<String, Double> entry : gastosPorCategoria.entrySet()) {
-            if (entry.getValue() > maxGasto) {
-                maxGasto = entry.getValue();
-                categoriaMayor = entry.getKey();
-            }
-        }
+        Optional<Map.Entry<String, Double>> mayorEntry = gastosPorCategoria.entrySet().stream()
+            .max(Comparator.comparingDouble(Map.Entry::getValue));
+        
+        String categoriaMayor = mayorEntry.map(Map.Entry::getKey).orElse("");
+        double maxGasto = mayorEntry.map(Map.Entry::getValue).orElse(0.0);
         
         // Calcular promedio
         double promedio = gastosPorCategoria.isEmpty() ? 0 : total / gastosPorCategoria.size();
@@ -172,7 +174,6 @@ public class VentanaEstadisticas {
             });
         }
     }
-
     private void configurarGraficos() {
         // Configurar gráfico de barras
         configurarGraficoBarras();
@@ -323,7 +324,7 @@ public class VentanaEstadisticas {
             });
             
         } catch (Exception e) {
-            // Fallback si falla la animación
+            //si falla la animación
             Stage stage = (Stage) barChart.getScene().getWindow();
             stage.close();
         }

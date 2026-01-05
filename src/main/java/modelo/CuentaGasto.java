@@ -84,10 +84,7 @@ public abstract class CuentaGasto {
     // Métodos abstractos que las subclases deben implementar
     @JsonIgnore
     public abstract void agregarGasto(Gasto gasto, Persona pagador);
-    
-    @JsonIgnore
-    public abstract void calcularSaldos();
-    
+     
     
     public abstract String getTipo();
     

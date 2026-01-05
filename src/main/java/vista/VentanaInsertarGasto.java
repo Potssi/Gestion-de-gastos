@@ -1,5 +1,8 @@
 package vista;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
 import javafx.application.Platform;
@@ -76,9 +79,11 @@ public class VentanaInsertarGasto {
         try {
             ObservableList<String> categoriasList = FXCollections.observableArrayList();
             
-            for (Categoria categoria : controlador.getCategorias()) {
-                categoriasList.add(categoria.getNombre());
-            }
+            List<String> nombresCategorias = controlador.getCategorias().stream()
+                    .map(Categoria::getNombre)
+                    .collect(Collectors.toList());
+                
+            categoriasList.addAll(nombresCategorias);
             
             if (categoriasList.isEmpty()) {
                 categoriasList.addAll(
@@ -165,7 +170,6 @@ public class VentanaInsertarGasto {
     private void limpiarCampos() {
         txtCantidad.clear();
         txtDescripcion.clear();
-        // Mantener la categoría seleccionada
     }
     
     @FXML

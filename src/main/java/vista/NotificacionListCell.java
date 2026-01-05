@@ -52,26 +52,7 @@ public class NotificacionListCell extends ListCell<Notificacion> {
     
     private void configurarEfectosHover() {
         // Efecto hover para el botón
-        btnMarcarLeida.setOnMouseEntered(e -> {
-            btnMarcarLeida.setScaleX(1.05);
-            btnMarcarLeida.setScaleY(1.05);
-        });
-        
-        btnMarcarLeida.setOnMouseExited(e -> {
-            btnMarcarLeida.setScaleX(1.0);
-            btnMarcarLeida.setScaleY(1.0);
-        });
-        
-        // Animación de clic
-        btnMarcarLeida.setOnMousePressed(e -> {
-            btnMarcarLeida.setScaleX(0.95);
-            btnMarcarLeida.setScaleY(0.95);
-        });
-        
-        btnMarcarLeida.setOnMouseReleased(e -> {
-            btnMarcarLeida.setScaleX(1.0);
-            btnMarcarLeida.setScaleY(1.0);
-        });
+    	animaciones.aplicarEfectoHoverSimple(btnMarcarLeida);
         
         // Efecto hover para toda la celda
         setOnMouseEntered(e -> {
@@ -93,9 +74,7 @@ public class NotificacionListCell extends ListCell<Notificacion> {
             setText(null);
             setGraphic(null);
         } else {
-            // Formatear la información de la notificación
-
-            
+            // Formatear la información de la notificación           
             notificacionInfo.setText(notificacion.getMensaje());
             fechaInfo.setText(notificacion.getFechaFormateada());
             
@@ -125,14 +104,14 @@ public class NotificacionListCell extends ListCell<Notificacion> {
             
             // Estilo según estado de lectura
             if (!notificacion.isLeida()) {
-                // Notificación no leída - destacada
+                // Notificación no leída
                 content.setStyle("-fx-alignment: center-left; -fx-padding: 12; -fx-background-radius: 8; " +
                                "-fx-background-color: #FFF9C4; -fx-border-color: #FFEAA7; " +
                                "-fx-border-width: 1.5; -fx-border-radius: 8;");
                 notificacionInfo.setStyle("-fx-fill: #2C3E50; -fx-font-family: 'Monospaced'; -fx-font-size: 12px; -fx-font-weight: bold;");
                 fechaInfo.setStyle("-fx-fill: #45B7D1; -fx-font-family: 'Monospaced'; -fx-font-size: 10px;");
             } else {
-                // Notificación leída - normal
+                // Notificación leída
                 content.setStyle("-fx-alignment: center-left; -fx-padding: 12; -fx-background-radius: 8; " +
                                "-fx-background-color: #F8F9FA; -fx-border-color: #E0E0E0; " +
                                "-fx-border-width: 1; -fx-border-radius: 8;");

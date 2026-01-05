@@ -1,5 +1,8 @@
 package vista;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
 import javafx.application.Platform;
@@ -125,13 +128,16 @@ public class VentanaNotificaciones {
             // Animación de clic
             animaciones.animarPulsacionSutil(btnMarcarTodas);
             
-            int contador = 0;
-            for (Notificacion notificacion : notificacionesObservableList) {
-                if (!notificacion.isLeida()) {
-                    controlador.marcarComoLeida(notificacion);
-                    contador++;
-                }
-            }
+         // Filtrar notificaciones no leídas y procesarlas
+            List<Notificacion> notificacionesNoLeidas = notificacionesObservableList.stream()
+                .filter(notificacion -> !notificacion.isLeida())
+                .collect(Collectors.toList());
+            
+            // Marcar cada notificación como leída
+            notificacionesNoLeidas.forEach(controlador::marcarComoLeida);
+            
+            // Obtener contador
+            int contador = notificacionesNoLeidas.size();
             
             // Actualizar la lista
             cargarNotificaciones();

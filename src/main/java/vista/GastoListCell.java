@@ -25,7 +25,7 @@ public class GastoListCell extends ListCell<Gasto> {
         content.setStyle("-fx-alignment: center-left; -fx-padding: 5;");
         
         gastoInfo = new Text();
-        gastoInfo.setFont(Font.font("Monospaced", 12)); // Aplicar fuente Monospaced
+        gastoInfo.setFont(Font.font("Monospaced", 12));
         HBox.setHgrow(gastoInfo, Priority.ALWAYS);
         
         btnEditar = new Button("Editar");
@@ -65,14 +65,14 @@ public class GastoListCell extends ListCell<Gasto> {
             
             gastoInfo.setText(info);
             
-            // Configurar los botones para este gasto específico
+            // Configurar los botones
             btnEditar.setOnAction(e -> ventanaPrincipal.editarGasto(gasto));
             btnBorrar.setOnAction(e -> ventanaPrincipal.borrarGasto(gasto));
             
             setGraphic(content);
-            setText(null); // Importante para evitar texto duplicado
+            setText(null);
             
-            // Aplicar estilo Monospaced a toda la celda
+            // Aplicar estilo Monospaced
             setStyle("-fx-font-family: 'Monospaced'; -fx-font-size: 12px;");
         }
     }

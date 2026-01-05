@@ -70,10 +70,7 @@ public class VentanaLogin {
     private void agregarEfectosInteractivos() {
         try {
             // Efecto hover para los botones
-            animaciones.aplicarEfectoHoverBoton(btnIrPrincipal);
-            
-            // Configurar efecto hover personalizado para el botón de crear cuenta
-            configurarHoverBotonTransparente(btnCrearCuenta);
+            animaciones.aplicarEfectoHoverBoton(btnIrPrincipal);          
             
             // Animaciones de foco para campos de texto
             animaciones.configurarAnimacionesFoco(usuario, "#FF6B6B", "#96CEB4");
@@ -82,18 +79,6 @@ public class VentanaLogin {
         } catch (Exception e) {
             System.err.println("Error agregando efectos interactivos: " + e.getMessage());
         }
-    }
-    
-    private void configurarHoverBotonTransparente(Button boton) {
-        if (boton == null) return;
-        
-        boton.setOnMouseEntered(e -> {
-            boton.setStyle("-fx-background-color: transparent; -fx-text-fill: #FF6B6B; -fx-border-width: 0; -fx-cursor: hand; -fx-padding: 5;");
-        });
-        
-        boton.setOnMouseExited(e -> {
-            boton.setStyle("-fx-background-color: transparent; -fx-text-fill: #45B7D1; -fx-border-width: 0; -fx-cursor: hand; -fx-padding: 5;");
-        });
     }
     
     @FXML

@@ -1,5 +1,8 @@
 package vista;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
 import javafx.application.Platform;
@@ -66,7 +69,6 @@ public class VentanaAgregarGastoCuenta {
             
             // Configurar animaciones de foco para campos
             animaciones.configurarAnimacionesFoco(txtCantidad, "#FF6B6B", "#96CEB4");
-           // animaciones.configurarAnimacionesFoco(txtDescripcion, "#FF6B6B", "#96CEB4");
             
             // Configurar hover para todos los botones en la ventana
             animaciones.configurarHoverParaTodosLosBotones(root);
@@ -101,9 +103,11 @@ public class VentanaAgregarGastoCuenta {
         ObservableList<String> categorias = FXCollections.observableArrayList();
         
         // Agregar categorías del controlador
-        for (Categoria categoria : controlador.getCategorias()) {
-            categorias.add(categoria.getNombre());
-        }
+        List<String> nombresCategorias = controlador.getCategorias().stream()
+                .map(Categoria::getNombre)
+                .collect(Collectors.toList());
+            
+        categorias.addAll(nombresCategorias);
         
         // Si no hay categorías, agregar las predefinidas
         if (categorias.isEmpty()) {
@@ -120,10 +124,11 @@ public class VentanaAgregarGastoCuenta {
     private void cargarPagadores() {
         if (cuenta == null) return;
         
-        ObservableList<String> pagadores = FXCollections.observableArrayList();
-        for (Persona persona : cuenta.getPersonas()) {
-            pagadores.add(persona.getNombre());
-        }
+        ObservableList<String> pagadores = cuenta.getPersonas().stream()
+                .map(Persona::getNombre)
+                .collect(Collectors.toCollection(FXCollections::observableArrayList));
+            
+        comboPagadores.setItems(pagadores);
         
         comboPagadores.setItems(pagadores);
         if (!pagadores.isEmpty()) {
@@ -219,7 +224,7 @@ public class VentanaAgregarGastoCuenta {
             });
             
         } catch (Exception e) {
-            // Fallback si falla la animación
+            //si falla la animación
             cerrarVentana();
         }
     }

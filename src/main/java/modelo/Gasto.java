@@ -209,7 +209,7 @@ public class Gasto {
     public boolean esGastoCompartido() {
         return cuentaId != null || cuenta != null;
     }
-    
+    @JsonIgnore
     public String getInfoCompleta() {
         String info = String.format("%.2f€ - %s - %s", cantidad, categoria.getNombre(), descripcion);
         if (esGastoCompartido()) {

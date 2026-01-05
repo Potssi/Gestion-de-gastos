@@ -3,6 +3,8 @@ package modelo;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import alerta.Alerta;
 import persistencia.repositorio.RepoAlertas;
 import persistencia.repositorio.RepoCuentas;
@@ -140,12 +142,12 @@ public class Usuario {
     
     public void setAlertas(LinkedList<Alerta> alertas) {
         this.alertas = alertas;
-        // Actualizar IDs
+        // Actualizar IDs usando Stream
         this.alertaIds.clear();
         if (alertas != null) {
-            for (Alerta alerta : alertas) {
-                this.alertaIds.add(alerta.getCodigo());
-            }
+            this.alertaIds.addAll(alertas.stream()
+                .map(Alerta::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     
@@ -156,12 +158,12 @@ public class Usuario {
     
     public void setNotificaciones(LinkedList<Notificacion> notificaciones) {
         this.notificaciones = notificaciones;
-        // Actualizar IDs
+        // Actualizar IDs usando Stream
         this.notificacionIds.clear();
         if (notificaciones != null) {
-            for (Notificacion notificacion : notificaciones) {
-                this.notificacionIds.add(notificacion.getCodigo());
-            }
+            this.notificacionIds.addAll(notificaciones.stream()
+                .map(Notificacion::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     
@@ -172,12 +174,12 @@ public class Usuario {
     
     public void setCuentas(LinkedList<CuentaGasto> cuentas) {
         this.cuentas = cuentas;
-        // Actualizar IDs
+        // Actualizar IDs usando Stream
         this.cuentaIds.clear();
         if (cuentas != null) {
-            for (CuentaGasto cuenta : cuentas) {
-                this.cuentaIds.add(cuenta.getCodigo());
-            }
+            this.cuentaIds.addAll(cuentas.stream()
+                .map(CuentaGasto::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     
@@ -208,13 +210,11 @@ public class Usuario {
     
     @JsonIgnore
     public int getNotificacionesNoLeidas() {
-        int count = 0;
-        for (Notificacion n : notificaciones) {
-            if (!n.isLeida()) {
-                count++;
-            }
-        }
-        return count;
+        if (notificaciones == null) return 0;
+        
+        return (int) notificaciones.stream()
+            .filter(notificacion -> !notificacion.isLeida())
+            .count();
     }
     
     public boolean eliminarCuenta(CuentaGasto cuenta) {
@@ -250,33 +250,33 @@ public class Usuario {
     public void cargarAlertasDesdeRepositorio(RepoAlertas repoAlertas) {
         if (this.id != 0) {
             this.alertas = new LinkedList<>(repoAlertas.findAlertasByUsuarioId(this.id));
-            // Sincronizar IDs
+            // Sincronizar IDs usando Stream
             this.alertaIds.clear();
-            for (Alerta alerta : this.alertas) {
-                this.alertaIds.add(alerta.getCodigo());
-            }
+            this.alertaIds.addAll(this.alertas.stream()
+                .map(Alerta::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     
     public void cargarNotificacionesDesdeRepositorio(RepoNotificaciones repoNotificaciones) {
         if (this.id != 0) {
             this.notificaciones = new LinkedList<>(repoNotificaciones.findNotificacionesByUsuarioId(this.id));
-            // Sincronizar IDs
+            // Sincronizar IDs usando Stream
             this.notificacionIds.clear();
-            for (Notificacion notificacion : this.notificaciones) {
-                this.notificacionIds.add(notificacion.getCodigo());
-            }
+            this.notificacionIds.addAll(this.notificaciones.stream()
+                .map(Notificacion::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     
     public void cargarCuentasDesdeRepositorio(RepoCuentas repoCuentas) {
         if (this.id != 0) {
             this.cuentas = new LinkedList<>(repoCuentas.findCuentasByUsuarioId(this.id));
-            // Sincronizar IDs
+            // Sincronizar IDs usando Stream
             this.cuentaIds.clear();
-            for (CuentaGasto cuenta : this.cuentas) {
-                this.cuentaIds.add(cuenta.getCodigo());
-            }
+            this.cuentaIds.addAll(this.cuentas.stream()
+                .map(CuentaGasto::getCodigo)
+                .collect(Collectors.toList()));
         }
     }
     

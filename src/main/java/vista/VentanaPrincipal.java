@@ -148,9 +148,11 @@ public class VentanaPrincipal {
         categorias.add("Todas las categorías"); // Opción por defecto
         
         // Añadir categorías desde el controlador
-        for (Categoria categoria : controlador.getCategorias()) {
-        	categorias.add(categoria.getNombre());
-        }
+        List<String> nombresCategorias = controlador.getCategorias().stream()
+                .map(Categoria::getNombre)
+                .collect(Collectors.toList());
+            
+        categorias.addAll(nombresCategorias);
         
         // Si no hay categorías en el controlador, usar las predefinidas
         if (categorias.size() == 1) { // Solo tiene "Todas las categorías"
@@ -235,13 +237,11 @@ public class VentanaPrincipal {
     
     @FXML
     private void limpiarFiltros() {
-        // Limpiar selección de categorías
+    	// Limpiar selección de categorías
         comboFiltroCategorias.setValue("Todas las categorías");
         
         // Limpiar selección de meses
-        for (CheckBox checkBox : checkBoxMeses) {
-            checkBox.setSelected(false);
-        }
+        checkBoxMeses.forEach(cb -> cb.setSelected(false));
         mesesSeleccionados.clear();
         
         // Mostrar todos los gastos

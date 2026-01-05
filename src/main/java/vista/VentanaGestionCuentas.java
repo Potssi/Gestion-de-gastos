@@ -1,5 +1,7 @@
 package vista;
 
+import java.util.stream.Collectors;
+
 import controlador.Controlador;
 import controlador.ControladorAnimaciones;
 import javafx.application.Platform;
@@ -150,22 +152,18 @@ public class VentanaGestionCuentas {
         // Animación del botón
         animaciones.animarPulsacion(btnVerGastos);
         
-        StringBuilder sb = new StringBuilder();
-        sb.append("=== GASTOS DE ").append(cuentaSeleccionada.getNombre().toUpperCase()).append(" ===\n\n");
+        String contenido = "=== GASTOS DE " + cuentaSeleccionada.getNombre().toUpperCase() + " ===\n\n" +
+            (cuentaSeleccionada.getGastos().isEmpty() 
+                ? "No hay gastos registrados en esta cuenta.\n"
+                : cuentaSeleccionada.getGastos().stream()
+                    .map(gasto -> String.format("- %.2f€ - %s\n  %s (Pagado por: %s)\n\n",
+                        gasto.getCantidad(),
+                        gasto.getCategoria().getNombre(),
+                        gasto.getDescripcion(),
+                        gasto.getPagador().getNombre()))
+                    .collect(Collectors.joining()));
         
-        if (cuentaSeleccionada.getGastos().isEmpty()) {
-            sb.append("No hay gastos registrados en esta cuenta.\n");
-        } else {
-            for (modelo.Gasto gasto : cuentaSeleccionada.getGastos()) {
-                sb.append(String.format("- %.2f€ - %s\n  %s (Pagado por: %s)\n\n",
-                    gasto.getCantidad(),
-                    gasto.getCategoria().getNombre(),
-                    gasto.getDescripcion(),
-                    gasto.getPagador().getNombre()));
-            }
-        }
-        
-        TextArea textArea = new TextArea(sb.toString());
+        TextArea textArea = new TextArea(contenido);
         textArea.setEditable(false);
         textArea.setWrapText(true);
         textArea.setStyle("-fx-font-family: 'Monospaced Regular'; -fx-font-size: 12px; -fx-background-color: #F8F9FA;");

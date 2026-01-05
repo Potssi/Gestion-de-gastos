@@ -137,7 +137,7 @@ public class VentanaGestionAlertas {
             // Obtener valores
             Tipo tipo = comboTipoAlerta.getValue();
             String categoriaNombre = comboCategoriaAlerta.getValue();
-            Categoria categoria = controlador.getCategoriaPorNombre(categoriaNombre);//aqui hay un error
+            Categoria categoria = controlador.getCategoriaPorNombre(categoriaNombre);
             
             if (categoriaNombre != null && !"(Ninguna)".equals(categoriaNombre)) {
             	Categoria categoria1 = controlador.getCategoriaPorNombre(categoriaNombre);
@@ -217,7 +217,7 @@ public class VentanaGestionAlertas {
             });
             
         } catch (Exception e) {
-            // Fallback si falla la animación
+            //si falla la animación
             Stage stage = (Stage) listaAlertas.getScene().getWindow();
             stage.close();
         }

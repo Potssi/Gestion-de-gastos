@@ -28,32 +28,21 @@ public class CuentaEquitativa extends CuentaGasto {
         if (numPersonas > 0) {
             double partePorPersona = cantidad / numPersonas;
             
-            // Actualizar saldos
-            for (Persona persona : getPersonas()) {
-                if (persona.equals(pagador)) {
-                    // El pagador recibe dinero (los demás le deben)
-                    persona.setSaldo(persona.getSaldo() + (cantidad - partePorPersona));
-                } else {
-                    // Los demás deben dinero
-                    persona.setSaldo(persona.getSaldo() - partePorPersona);
-                }
-            }
+            // Actualizar saldos usando Stream
+            getPersonas().stream()
+                .forEach(persona -> {
+                    if (persona.equals(pagador)) {
+                        // El pagador recibe dinero (los demás le deben)
+                        persona.setSaldo(persona.getSaldo() + (cantidad - partePorPersona));
+                    } else {
+                        // Los demás deben dinero
+                        persona.setSaldo(persona.getSaldo() - partePorPersona);
+                    }
+                });
         }
     }
     
-    @Override
-    public void calcularSaldos() {
-        // Reiniciar saldos
-        for (Persona persona : getPersonas()) {
-            persona.setSaldo(0.0);
-        }
-        
-        // Recalcular todos los gastos
-        for (Gasto gasto : getGastos()) {
-            // Necesitamos saber quién pagó cada gasto
-            // Esto debe ser manejado por el controlador
-        }
-    }
+
     @JsonProperty("tipo")
     @Override
     public String getTipo() {
