@@ -2,7 +2,6 @@ module tu.modulo {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
-    requires driverPersistencia;
     
     // Agregar dependencias de Jackson
     requires com.fasterxml.jackson.core;
